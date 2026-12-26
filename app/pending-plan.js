@@ -17,6 +17,8 @@ const observationTool = (name) =>
     "get_desktop_state",
     "get_browser_state",
     "get_window_state",
+    "apps",
+    "computer_read",
     "verify_state",
   ].includes(name);
 
@@ -74,6 +76,10 @@ function operation(action, args) {
 function operations(step) {
   if (step.action !== "cua") return [step];
   const { tool, arguments: args } = JSON.parse(step.text);
+  if (tool === "computer")
+    return liveInputs(args).map(
+      (item) => item && operation(item.tool, item.args),
+    );
   if (
     tool === "run_steps" &&
     Array.isArray(args?.steps) &&
@@ -85,6 +91,29 @@ function operations(step) {
       batchInputs.includes(s?.tool) ? operation(s.tool, s.args) : null,
     );
   return [operation(tool, args)];
+}
+// Normalize only the journal's operation names. The driver receives the
+// original arguments. Keep indices aligned with Cua's attempted count.
+function liveInputs(args) {
+  if (!Array.isArray(args?.actions) || args.actions.length > 12) return [];
+  return args.actions.map((item) => {
+    const [key, value] = Object.entries(item ?? {})[0] ?? [];
+    switch (key) {
+      case "click":
+      case "right_click":
+      case "double_click":
+        return { tool: key, args: value };
+      case "type":
+        return { tool: "type_text", args: { ...value, text: value?.value } };
+      case "set":
+        return { tool: "set_value", args: value };
+      case "key":
+      case "shortcut":
+        return { tool: "press_key", args: { key: value } };
+      default:
+        return null;
+    }
+  });
 }
 
 class PendingPlan {
@@ -147,7 +176,9 @@ class PendingPlan {
       if (duplicate) task.uncertainInput = true;
       if (
         entry?.state === "Sent" &&
-        ["get_window_state", "get_browser_state"].includes(entry.action)
+        ["get_window_state", "get_browser_state", "computer_read"].includes(
+          entry.action,
+        )
       )
         delete task.awaitingReview;
       // A new frame establishes what the model can see. Only a successful
@@ -223,4 +254,4 @@ class PendingPlan {
     this.publish(task);
   }
 }
-module.exports = { PendingPlan, batchInputs, observationTool };
+module.exports = { PendingPlan, batchInputs, observationTool, liveInputs };

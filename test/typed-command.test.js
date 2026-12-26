@@ -32,6 +32,9 @@ function loadCommand(t, Client, driver = {}, cursor, fixture) {
   stub("../app/cua", {
     Cua: class {
       available = false;
+      liveSession() {
+        return this;
+      }
       close() {}
     },
   });
@@ -305,6 +308,9 @@ test("Never ask executes inferred websites, launches and native calls without cr
       stub("../app/cua", {
         Cua: class {
           available = true;
+          liveSession() {
+            return this;
+          }
           close() {}
           async connect() {
             return new Map([
@@ -478,6 +484,9 @@ test("model ignores the Windows pointer as a target and yields a foreground call
       stub("../app/cua", {
         Cua: class {
           available = true;
+          liveSession() {
+            return this;
+          }
           close() {}
           async connect() {
             return new Map([["list_windows", {}]]);

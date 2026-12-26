@@ -232,6 +232,8 @@ const cua = new Cua(
     : path.join(__dirname, "../packaging/cua/sunset.cua-theme"),
   () => config,
 );
+const { LiveTools, liveTool } = require("./cua-live");
+const liveTools = new LiveTools(cua.liveSession());
 const web = require("./browser");
 const browserAccess = new web.Access(
   cua,
@@ -984,6 +986,10 @@ setupHandler("showCursor", async (_, enabled) => {
   const next = { ...config, showCursor: enabled };
   fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
   config = next;
+  if (liveTools.driver.ready) {
+    stop();
+    await liveTools.driver.close();
+  }
   if (cua.ready) await cua.cursor();
   if (browserAccess.driver?.ready) await browserAccess.driver.cursor();
   if (temporaryBrowser?.ready) await temporaryBrowser.cursor();
@@ -1019,6 +1025,10 @@ setupHandler("driverSetting", async (event, key, value) => {
     if (!value) visuals?.clearCaption();
   } else if (key !== "cuaTheme") stop();
   else {
+    if (liveTools.driver.ready) {
+      stop();
+      await liveTools.driver.close();
+    }
     if (cua.ready) await cua.cursor();
     if (browserAccess.driver?.ready) await browserAccess.driver.cursor();
     if (temporaryBrowser?.ready) await temporaryBrowser.cursor();
@@ -1482,6 +1492,7 @@ function readAnswer(raw, mode) {
     });
 }
 function cancel() {
+  liveTools.reset();
   continuation.clear();
   clearFollowUp();
   if (editing) {
@@ -1503,6 +1514,7 @@ function cancel() {
 }
 let broadcast;
 function stop(message = "", disconnected = false) {
+  void liveTools.stop();
   broadcast?.controller.abort();
   broadcast = null;
   preparingBrowser?.abort();
@@ -1864,6 +1876,11 @@ async function dispatchBatch(steps, localOnly, resolveStep) {
     simulate(steps);
     return "Simulation ended. No actions applied.";
   }
+  // A desktop step or browser navigation invalidates the last window view.
+  if (
+    steps.some((s) => s.action !== "cua" || !liveTool(parseTool(s.text).tool))
+  )
+    liveTools.reset();
   const token = (executing = epoch);
   const batch = { entry: null, sent: [], inputs: [] };
   const signal = guard.signal,
@@ -2113,6 +2130,9 @@ async function executeNative(step, batch, signal, target, desktopReview) {
       entry.state = verified ? "Verified" : "Unconfirmed";
     },
     browser,
+    !target && !desktopReview && journal.active?.provider !== "mcp"
+      ? liveTools
+      : undefined,
   );
   signal.throwIfAborted();
   if (entry.state === "Dispatching") entry.state = "Sent";
@@ -2616,6 +2636,17 @@ function connect(guideOnly = guide) {
   const bound = targetWindow;
   const localModel = ["ollama", "studio", "minicpm"].includes(mode);
   const nativeDesktop = !bound && !localModel && cua.available;
+  // Embedded macOS requires AppKit for overlays. Explicit pointer modes,
+  // hidden/slow cursors and scoped sessions retain their dedicated drivers.
+  const packedDesktop =
+    nativeDesktop &&
+    !guideOnly &&
+    !simulation &&
+    !mac &&
+    !compositor &&
+    config.showCursor !== false &&
+    !config.slow &&
+    pointerMode(config.pointerMode) === "adaptive";
   let interruption;
   if (bound && localModel)
     throw Error(
@@ -2654,6 +2685,7 @@ function connect(guideOnly = guide) {
       annotate(step, guideOnly);
     },
     bound: bound?.browser ? "browser" : !!bound,
+    liveTools: packedDesktop ? liveTools : undefined,
     autoBrowser,
     canReconnect: () =>
       voice && !busy && !reviewing() && !journal.active && !guard.resultPending,
@@ -2704,7 +2736,8 @@ function connect(guideOnly = guide) {
     preferences: [
       bound
         ? workspace.instructions(bound, config.reviewMode)
-        : !guideOnly && guideFor(config.reviewMode, nativeDesktop),
+        : !guideOnly &&
+          guideFor(config.reviewMode, nativeDesktop, packedDesktop),
       !bound &&
         !guideOnly &&
         "When asked how or where to do something, explain without sending input. Wait for a direct action request before taking control.",
@@ -2736,9 +2769,21 @@ function connect(guideOnly = guide) {
     observe: async (frame, share = true) => {
       if (live !== session) return "";
       const token = epoch;
+      // Automatic sharing is opt-in. Other sessions list windows only
+      // through an explicit native tool request with the usual review.
+      const apps =
+        packedDesktop &&
+        share &&
+        config.shareControls === true &&
+        guard.automatic() &&
+        !journal.active?.steps.length &&
+        liveTools.list?.signal !== guard.signal
+          ? liveTools.call("apps", {}, guard.signal, () => {}).catch(() => "")
+          : "";
       const hint = bound
         ? workspace.instructions(bound, config.reviewMode)
         : await guard.observe(frame, share && config.shareControls === true);
+      const visibleApps = await apps;
       if (token !== epoch) return "";
       const recent =
         voice && share && interruption && Date.now() - interruption.at < 30000
@@ -2751,8 +2796,9 @@ function connect(guideOnly = guide) {
       const current = steps?.length && !liveModels[mode] && reminder(goal);
       return [
         hint,
+        visibleApps,
         recent,
-        workspace.nextStep(journal.active, nativeDesktop),
+        workspace.nextStep(journal.active, nativeDesktop && !packedDesktop),
         current,
       ]
         .filter(Boolean)
@@ -3691,6 +3737,7 @@ function mcpDesktop() {
   };
 }
 function cleanup() {
+  void liveTools.driver.close();
   preparingBrowser?.abort();
   void browserAccess.close();
   void temporaryBrowser?.disconnectBrowser();

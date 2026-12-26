@@ -1270,6 +1270,35 @@ test("a missing Windows field gets one read in the identical window only", async
   }
 });
 
+test("click to type survives a repaint only in the same writable field and HWND", async () => {
+  const field = { ...button, editable: true };
+  const nativeWindow = { pid: 7, window_id: 42 };
+  for (const scenario of ["repaint", "other window", "other field", "stop"]) {
+    const { guard } = setup();
+    guard.active = () => "editor";
+    guard.observedFocus = "editor";
+    guard.observedWindow = nativeWindow;
+    guard.windowTarget = () => nativeWindow;
+    let reads = 0;
+    guard.access.adapter.keyboard = () => {
+      if (++reads === 1) return { nativeWindow };
+      return {
+        nativeWindow:
+          scenario === "other window"
+            ? { ...nativeWindow, window_id: 43 }
+            : nativeWindow,
+        keyboard:
+          scenario === "other field" ? { ...field, id: "another" } : field,
+      };
+    };
+    if (scenario === "stop") guard.delay = async () => guard.reset();
+    const result = guard.retainedField(click, field, guard.signal);
+    if (scenario === "stop") await assert.rejects(result);
+    else assert.equal(await result, scenario === "repaint" ? field : undefined);
+    assert.equal(reads, scenario === "stop" ? 1 : 2);
+  }
+});
+
 test("keyboard input without a field waits for a matching screen at dispatch", async () => {
   const step = { action: "type", text: "hello" };
   for (const scenario of ["repaint", "changed", "focus", "stop"]) {

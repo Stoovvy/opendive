@@ -214,7 +214,13 @@ Cua can stop a sequence when focus changes. Its `executed` count includes the in
 
 Use `get_window_state` with `include_accessibility_tree` for control details. For direct calls, use `include_screenshot` and `max_image_dimension` for images. OpenDive disables screenshots on model-requested window reads. The previous `get_accessibility_tree`, `install_ffmpeg` and `replay_trajectory` tools are gone. Cua's removal of Computer History does not affect the local OpenDive History list.
 
-OpenDive still uses the individual MCP tools and keeps the existing browser allowlist. Upgrading does not grant access to new browsers or profiles.
+## Live desktop tools
+
+The standard adaptive Drive path on Windows and Linux X11 follows the [Cua real-time agent guide](https://cua.ai/docs/cua-driver/guides/realtime-agent). A persistent MCP connection discovers the installed tools. The model lists visible applications with `apps`, selects a process and reads numbered controls with `computer`. A single-use view can authorize up to 12 predictable actions. Each batch returns receipts and a fresh view. Check the visible outcome before continuing. A delivered click alone cannot prove a save succeeded.
+
+The driver can focus an app on request. Named controls use Cua's default background delivery. Windows can refuse an edit when a Chromium window is covered. Uncover the intended window first. Only the existing desktop capture supplies model images. Point coordinates, drags and launches still use the desktop tool. Browser sessions retain scoped tab commands and their existing permissions. OpenDive withholds raw CDP and page JavaScript from the model.
+
+The embedded macOS service, scoped windows, nonstandard pointer settings and sessions without the live tools retain the individual MCP tools where supported. The same applies when the cursor is hidden or slowed. Local vision models retain their visual controls. Stop cancels outstanding work. It cannot undo completed actions.
 
 ## Updating the bundled driver
 

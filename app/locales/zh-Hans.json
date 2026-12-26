@@ -467,7 +467,7 @@
   "Lengthen Cua’s cursor animation from 180 to 540 ms. This only changes the visual indicator.": "将 Cua 光标动画从 180 毫秒延长至 540 毫秒。此项仅影响视觉提示。",
   "Adaptive · Follow target": "自适应 · 跟随目标",
   "Adaptive lets you move the mouse. If you type or hold a button, OpenDive waits before acting and checks the screen again. Desktop actions can move your pointer. Press Esc to stop.": "自适应模式允许你移动鼠标。如果你打字或按住鼠标键，OpenDive 会在操作前等待并重新检查画面。桌面操作可能会移动你的指针，按 Esc 可随时停止。",
-  "OpenDive checks targets locally. This also sends active window labels, positions and editable focus with screen requests. Labels may include private text you can’t see.": "OpenDive 会在本机核对操作目标。开启后，请求模型分析屏幕时还会发送当前窗口的控件标签、位置和可编辑焦点。标签可能包含屏幕上看不到的私密文本。",
+  "OpenDive checks targets locally. This also sends active window labels, positions and editable focus with screen requests. Labels may include private text you can’t see. With Never ask, live tools may also send the visible app list and window titles.": "OpenDive 会在本机核对操作目标。开启后，请求模型分析屏幕时还会发送当前窗口的控件标签、位置和可编辑焦点。标签可能包含屏幕上看不到的私密文本。选择“从不询问”后，实时工具还可能发送可见的应用列表和窗口标题。",
   "Remember my preferences for this provider": "为此服务商记住我的偏好",
   "I prefer short summaries and dates in day/month order.": "我偏好简短总结，日期按“年/月/日”格式。",
   "Only this note is saved locally and sent to this provider. Leave out secrets. Turn off and save to erase it.": "仅这条备注会保存在本机并发送给此服务商。请勿填入敏感信息。关闭并保存即可清除。",
