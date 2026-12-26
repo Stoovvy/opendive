@@ -1211,16 +1211,31 @@ app
     await checkTranscript();
     await run('status("Ready");companion.paint()');
     assert(await run('$("insertReply").hidden'));
+    // The sun's button can be centered even when the SVG overflows its grid.
+    const sunCentered = `(() => {
+      const button = $("sun").getBoundingClientRect();
+      const icon = $("sun").querySelector("svg").getBoundingClientRect();
+      const row = $("command").getBoundingClientRect();
+      const x = r => (r.left + r.right) / 2;
+      const y = r => (r.top + r.bottom) / 2;
+      return icon.width > 0 && icon.height > 0 &&
+        Math.abs(x(icon) - x(button)) <= 0.5 &&
+        Math.abs(y(icon) - y(button)) <= 0.5 &&
+        Math.abs(y(icon) - y(row)) <= 0.5;
+    })()`;
     await run('status("");$("fold").click()');
     await check('innerWidth===128 && folded && $("go").clientWidth>0');
+    await check(sunCentered);
     await run("voice=true;audioReady=true;refresh()");
     await check(
       'innerWidth===306 && $("micToggle").clientWidth>0 && $("stop").clientWidth>0',
     );
+    await check(sunCentered);
     await run("voice=false;audioReady=false;refresh()");
     await check("innerWidth===128");
     await run('$("sun").click()');
     await check("innerWidth === 472 && innerHeight <= 86");
+    await check(sunCentered);
     await checkTranscript();
     assert.equal(bar.getBounds().width, 472);
     await check(

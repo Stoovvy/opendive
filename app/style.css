@@ -1340,7 +1340,7 @@ button:focus-visible {
   gap: 4px;
 }
 #command.folded #sun {
-  margin: 0;
+  padding: 0;
 }
 #command.folded #sun svg {
   width: 32px;
@@ -1353,7 +1353,6 @@ button:focus-visible {
 #command.folded button:not(#expandBar) {
   width: 34px;
   height: 34px;
-  padding: 6px;
 }
 #command #stop {
   order: 1;
