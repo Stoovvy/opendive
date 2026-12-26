@@ -242,10 +242,9 @@ const companion = (() => {
   }
   function filter() {
     const items = $("windowChoices"),
-      term = $("filterWindow").value.toLocaleLowerCase().trim();
+      matches = filterWindowChoices(choices, $("filterWindow").value);
     items.replaceChildren();
-    for (const w of choices) {
-      if (!w.label.toLocaleLowerCase().includes(term)) continue;
+    for (const w of matches) {
       const b = document.createElement("button");
       b.textContent = w.label;
       b.title = w.label;
