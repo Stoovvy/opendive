@@ -38,7 +38,10 @@ function preview(steps) {
 }
 function toolName(step) {
   try {
-    const name = JSON.parse(step.text)?.tool;
+    const { tool: name, arguments: args = {} } = JSON.parse(step.text);
+    if (name === "apps" && args.focus) return "bring_to_front";
+    if (name === "computer" && !Object.hasOwn(args, "actions"))
+      return "computer_read";
     return /^[a-z_]{1,60}$/.test(name) ? name : "native tool";
   } catch {
     return "native tool";
@@ -302,6 +305,11 @@ function nativeInputs(step, limit) {
     return [];
   }
   const { tool, arguments: args = {} } = request ?? {};
+  if (tool === "computer")
+    return require("./pending-plan")
+      .liveInputs(args)
+      .slice(0, limit)
+      .filter(Boolean);
   const actions =
     tool === "run_steps" && Array.isArray(args.steps)
       ? args.steps

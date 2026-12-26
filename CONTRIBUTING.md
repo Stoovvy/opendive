@@ -42,7 +42,7 @@ Optional tests contact providers. `npm run test:chatgpt` sends a fixed question 
 | --- | --- |
 | Command recognition, tool contract and batch validation | [commands.js](app/commands.js) |
 | Window lifecycle, interruption and action execution | [main.js](app/main.js) |
-| Cua Driver and desktop input | [cua.js](app/cua.js), [cua-actions.js](app/cua-actions.js) and [the input audit](docs/desktop-input-audit.md) |
+| Cua Driver and desktop input | [Live MCP](app/cua-live.js), [transport](app/cua.js), [actions](app/cua-actions.js) and [the input audit](docs/desktop-input-audit.md) |
 | Renderer and trusted bridge | [bar.js](app/bar.js) and [preload.js](app/preload.js) |
 | Audio and speech boundaries | [audio.js](app/audio.js) and [speech.js](app/speech.js) |
 | Model sessions | [gemini.js](app/gemini.js), [gemini-wire.js](app/gemini-wire.js), [codex.js](app/codex.js), [realtime.js](app/realtime.js), [local-vision.js](app/local-vision.js), [minicpm.js](app/minicpm.js) and [openrouter.js](app/openrouter.js) |

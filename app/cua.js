@@ -252,6 +252,9 @@ class Cua {
       this.ready = discovery
         .then(async (tools) => {
           if (this.discovery !== discovery) throw Error("Session ended");
+          // The live MCP surface owns its session. Registry tools such as
+          // start_session are not advertised on this connection.
+          if (this.packed) return tools;
           await this.request("start_session", { session: label });
           if (this.discovery !== discovery) throw Error("Session ended");
           await this.cursor();
@@ -270,22 +273,34 @@ class Cua {
       name: "OpenDive",
       version: require("../package.json").version,
     }));
-    // The default tools are packed. Discovery and per-tool permissions
-    // require the full catalog, as provided by the embedded macOS host.
+    // Keep host utilities and explicitly scoped browser grants separate
+    // from the interactive model's live MCP connection.
     let config = {
       command: this.exe,
-      args: [
-        "mcp",
-        "--direct",
-        "--legacy-mcp",
-        ...(this.browserMode === "existing"
-          ? ["--grant", "existing-profile"]
-          : []),
-      ],
+      args: this.packed
+        ? [
+            "mcp",
+            "--direct",
+            "--allow-foreground",
+            "--image-format",
+            "jpeg",
+            "--image-quality",
+            "75",
+            "--cursor-theme",
+            this.prefs().cuaTheme === "default" ? "cua.default" : sunset,
+          ]
+        : [
+            "mcp",
+            "--direct",
+            "--legacy-mcp",
+            ...(this.browserMode === "existing"
+              ? ["--grant", "existing-profile"]
+              : []),
+          ],
       env,
     };
     // macOS overlays require the driver's AppKit service on the main thread.
-    if (process.platform === "darwin" && !this.browserMode) {
+    if (process.platform === "darwin" && !this.browserMode && !this.packed) {
       const { EmbeddedCuaDriverHost } = await import(embeddedEntry());
       if (this.client !== client) throw Error("Session ended");
       const host = (this.host = new EmbeddedCuaDriverHost(
@@ -439,7 +454,7 @@ class Cua {
         // in that interval. Stop only our live direct transport, never an
         // embedded host, the target app, or a replacement session.
         if (
-          name === "run_steps" &&
+          (name === "run_steps" || (this.packed && name === "computer")) &&
           !this.host &&
           client.transport instanceof StdioClientTransport
         ) {
@@ -465,6 +480,11 @@ class Cua {
   }
   async apps(signal) {
     return appsFrom(await this.call("list_apps", {}, signal));
+  }
+  liveSession() {
+    const child = new Cua(path.dirname(this.exe), this.themeFile, this.prefs);
+    child.packed = true;
+    return child;
   }
   // Never upgrade the shared desktop runtime. A browser grant must not
   // survive a transport loss or be reused by Studio or an external agent.

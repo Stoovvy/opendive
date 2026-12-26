@@ -211,21 +211,43 @@ function catalog(
   budget = 1500,
   bound = false,
   autoBrowser = false,
+  liveTools,
 ) {
   if (!cua.available) return Promise.resolve(bound ? [] : [tool]);
   // A cold or unavailable driver shouldn't hold up the voice connection.
   // The desktop tool still connects on demand.
   let latest;
-  const connection = cua.connect();
+  const packed = !bound && liveTools?.driver;
+  const connection = packed ? packed.connect() : cua.connect();
   connection.catch(() => {}); // an actual tool call reports startup failures
   const tabs =
     autoBrowser === true && !bound && cua.browserTools
       ? cua.browserTools().catch(() => new Map())
       : undefined;
-  const ready = Promise.all([cua.discovery ?? connection, tabs])
-    .then(([tools, tabTools]) =>
-      definitions(tools, live, bound, autoBrowser, tabTools),
-    )
+  const ready = Promise.all([
+    packed ? connection.catch(() => undefined) : (cua.discovery ?? connection),
+    tabs,
+  ])
+    .then(async ([tools, tabTools]) => {
+      if (packed) {
+        const functions = tools && require("./cua-live").definitions(tools);
+        if (functions) {
+          // Raw CDP and eval would bypass tab grants and file pickers.
+          if (autoBrowser && tabTools?.has("browser_click"))
+            functions.push(
+              ...require("./browser").definitions(tabTools, live, true),
+            );
+          functions.push({
+            ...tool,
+            description:
+              "Use desktop for opening sites and apps, visual coordinates, drags and annotations. Send one step at a time. Coordinates use 0–1000 across the whole screen. Prefer computer for numbered controls.",
+          });
+          return functions;
+        }
+        tools = await cua.connect();
+      }
+      return definitions(tools, live, bound, autoBrowser, tabTools);
+    })
     .catch(() => (bound ? [] : [tool]))
     .then((tools) => (latest = tools));
   if (bound) return ready;

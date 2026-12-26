@@ -304,7 +304,7 @@ class Guard {
       "The foreground window changed. Remaining actions were skipped. Inspect the new screen. Do not repeat the input or assume it worked."
     );
   }
-  async keyboardArea(keyboard, check, signal) {
+  async readKeyboard(check, signal) {
     signal.throwIfAborted();
     let snapshot = await this.access.run("keyboard");
     signal.throwIfAborted();
@@ -328,12 +328,15 @@ class Guard {
         if (!matchesWindow(snapshot?.nativeWindow)) snapshot = null;
       }
     }
-    const field =
-      expected &&
+    return expected &&
       snapshot?.nativeWindow &&
       !matchesWindow(snapshot.nativeWindow)
-        ? undefined
-        : snapshot?.keyboard;
+      ? undefined
+      : snapshot?.keyboard;
+  }
+  async keyboardArea(keyboard, check, signal) {
+    const field = await this.readKeyboard(check, signal);
+    signal.throwIfAborted();
     if (!sameField(keyboard, field)) {
       this.diagnostic(
         !field
@@ -720,12 +723,12 @@ class Guard {
       y < field.y + field.height
     ))
       return;
-    const current = await this.access.run("keyboard");
+    const current = await this.readKeyboard(() => {
+      if (this.active() !== this.observedFocus)
+        throw beforeInput("The active window changed.", "window");
+    }, signal);
     signal.throwIfAborted();
-    if (
-      this.active() === this.observedFocus &&
-      sameField(field, current?.keyboard)
-    )
+    if (this.active() === this.observedFocus && sameField(field, current))
       return field;
   }
   // Screen coordinates belong to the view the model actually received.

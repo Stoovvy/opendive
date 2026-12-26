@@ -49,6 +49,29 @@ async function test() {
     process.arch,
   );
   assert.equal(client.version, require("./cua-runtime.json").version);
+  if (!packagedMac && process.platform !== "darwin") {
+    const live = client.liveSession();
+    try {
+      const catalog = await live.connect();
+      const names = require("../app/cua-live")
+        .definitions(catalog)
+        ?.map((t) => t.name);
+      assert.deepEqual(names, ["apps", "computer"]);
+      assert.equal(live.version, client.version);
+      assert(!catalog.has("run_script"));
+      // Check the actual binary and cancellation RPC without reading the desktop.
+      const stopped = await live.request(
+        "computer",
+        { stop: true },
+        undefined,
+        true,
+      );
+      assert(!stopped.isError);
+      assert.equal(stopped._meta["ai.cua/live"].attempted, 0);
+    } finally {
+      await live.close();
+    }
+  }
   for (const name of [
     "list_apps",
     "list_windows",
