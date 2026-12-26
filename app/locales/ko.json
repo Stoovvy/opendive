@@ -467,7 +467,7 @@
   "Lengthen Cua’s cursor animation from 180 to 540 ms. This only changes the visual indicator.": "Cua 커서 애니메이션 시간을 180ms에서 540ms로 늘립니다. 시각적 표시만 변경됩니다.",
   "Adaptive · Follow target": "적응형 · 대상 추적",
   "Adaptive lets you move the mouse. If you type or hold a button, OpenDive waits before acting and checks the screen again. Desktop actions can move your pointer. Press Esc to stop.": "적응형 모드에서는 마우스를 자유롭게 움직일 수 있습니다. 키를 입력하거나 버튼을 누르고 있으면 OpenDive가 잠시 기다렸다가 화면을 다시 확인합니다. 작업 중 포인터가 움직일 수 있으며 Esc로 중지할 수 있습니다.",
-  "OpenDive checks targets locally. This also sends active window labels, positions and editable focus with screen requests. Labels may include private text you can’t see.": "OpenDive는 기기에서 대상을 확인합니다. 이 옵션을 켜면 화면 요청과 함께 활성 창의 컨트롤 이름, 위치, 입력 포커스 정보도 전송됩니다. 화면에 보이지 않는 개인 정보가 포함될 수 있습니다.",
+  "OpenDive checks targets locally. This also sends active window labels, positions and editable focus with screen requests. Labels may include private text you can’t see. With Never ask, live tools may also send the visible app list and window titles.": "OpenDive는 기기에서 대상을 확인합니다. 이 옵션을 켜면 화면 요청과 함께 활성 창의 컨트롤 이름, 위치, 입력 포커스 정보도 전송됩니다. 화면에 보이지 않는 개인 정보가 포함될 수 있습니다. ‘묻지 않음’을 선택하면 실시간 도구가 표시된 앱 목록과 창 제목도 전송할 수 있습니다.",
   "Remember my preferences for this provider": "이 서비스 제공업체에 내 선호 설정 기억",
   "I prefer short summaries and dates in day/month order.": "짧은 요약과 연/월/일 형식의 날짜를 선호합니다.",
   "Only this note is saved locally and sent to this provider. Leave out secrets. Turn off and save to erase it.": "이 메모만 로컬에 저장되어 해당 제공업체로 전송됩니다. 민감한 정보는 적지 마세요. 끄고 저장하면 삭제됩니다.",
