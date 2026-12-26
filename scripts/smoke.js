@@ -1308,6 +1308,31 @@ app
         '!document.querySelector("#answer img,#answer a,#answer script")',
       ),
     );
+    const expenses =
+      "| Item | Qty | Amount |\n| :--- | :---: | ---: |\n| Pen | 2 | 4.00 |\n";
+    const expenseAlign = ["left", "center", "right"];
+    const tableCells =
+      '[...document.querySelectorAll("#answer tr")].map(row=>[...row.cells].map(cell=>getComputedStyle(cell).textAlign))';
+    await run("status(" + JSON.stringify(expenses) + ",false,true)");
+    assert.deepEqual(await run(tableCells), [expenseAlign, expenseAlign]);
+    await run(
+      "status(" + JSON.stringify(expenses + "| Bag | 1 | 120.00 |") + ")",
+    );
+    assert.deepEqual(await run(tableCells), [
+      expenseAlign,
+      expenseAlign,
+      expenseAlign,
+    ]);
+    assert(
+      await run(
+        '[...document.querySelectorAll("#answer th")].every(th=>th.scope==="col") && !document.querySelector("#answer td[scope]")',
+      ),
+    );
+    await run('status("| Note | Total |\\n| --- | ---: |\\n| Tax | 9 |")');
+    assert.deepEqual(await run(tableCells), [
+      ["start", "right"],
+      ["start", "right"],
+    ]);
     await run('status("مرحبا ".repeat(200))');
     await check("innerHeight > 200 && innerHeight < 310");
     // Streaming replies send the full text so far, then the final answer.

@@ -62,6 +62,8 @@ function renderReply(root, value, growing = false) {
           const tr = make("tr");
           for (const cell of row) {
             const td = make(i ? "td" : "th");
+            if (!i) td.scope = "col";
+            if (cell.align) td.className = "align-" + cell.align;
             children(td, cell.tokens);
             tr.append(td);
           }

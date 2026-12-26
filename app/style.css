@@ -443,6 +443,15 @@ main:has(#identity.listening) #answer {
   padding: 0.3em 0.45em;
   text-align: start;
 }
+#answer :is(th, td).align-left {
+  text-align: left;
+}
+#answer :is(th, td).align-center {
+  text-align: center;
+}
+#answer :is(th, td).align-right {
+  text-align: right;
+}
 #whisperHelp {
   flex-basis: 100%;
 }
