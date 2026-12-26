@@ -17,7 +17,8 @@ app.setPath("userData", profile);
 app.disableHardwareAcceleration();
 const model = "gpt-6.3-astra";
 const { scenario, matches } = require("./window-scenarios");
-const kind = process.env.OPENDIVE_CASE || "project";
+const driverOnly = process.argv.includes("--live-driver");
+const kind = driverOnly ? "project" : process.env.OPENDIVE_CASE || "project";
 const idNumber = Number(process.env.OPENDIVE_CASE_ID || 1);
 const getScenario = () => scenario(kind, idNumber);
 
@@ -112,13 +113,84 @@ async function fixture() {
   );
   win.setTitle(process.env.OPENDIVE_FIXTURE_TITLE);
   process.on("message", async (message) => {
-    if (message === "reorder") await run("window.reorder()");
+    if (message === "reorder") {
+      await run("window.reorder()");
+      if (driverOnly) process.send(await run("window.audit"));
+    }
     if (message === "inspect") process.send(await run("window.audit"));
   });
+  if (driverOnly) win.setAlwaysOnTop(true);
   win.showInactive();
+  if (driverOnly)
+    process.send(Number(win.getNativeWindowHandle().readBigUInt64LE()));
 }
 
 let child, bar;
+// Exercise the real packaged protocol in CI, without a model, microphone,
+// global input or credentials. Only the child fixture can be selected.
+async function checkLiveDriver(title, spec) {
+  const { Cua } = require("../app/cua");
+  const { LiveTools } = require("../app/cua-live");
+  const driver = new Cua(
+    join(__dirname, "../vendor/win32-" + process.arch),
+  ).liveSession();
+  const live = new LiveTools(driver);
+  const signal = AbortSignal.timeout(60000);
+  const call = (name, args) =>
+    live.call(
+      name,
+      args,
+      signal,
+      async () => {},
+      (ok) => assert(ok, "Cua reported incomplete input"),
+    );
+  const ask = async (message) => {
+    const pending = once(child, "message", { signal });
+    if (message) child.send(message);
+    return (await pending)[0];
+  };
+  try {
+    const id = await ask();
+    assert(Number.isSafeInteger(id) && id > 0);
+    for (let i = 0; i < 15; i++) {
+      await call("apps", {});
+      if (live.list.ids.has(child.pid)) break;
+      await wait(200);
+    }
+    assert(live.list.ids.has(child.pid), "Fixture missing from Cua apps");
+    await call("apps", { select: child.pid });
+    const view = await call("computer", { window: id });
+    assert(
+      view.includes(title) && view.includes(spec.expected[0]),
+      "Fixture controls unavailable",
+    );
+    // Change the list after Cua returns the view. Do not refresh it or
+    // derive a new list position before dispatching the original intent.
+    assert((await ask("reorder")).reordered);
+    for (const [index, name] of spec.expected.entries()) {
+      await call("computer", {
+        view: live.view,
+        actions: [{ click: { name } }],
+      });
+      let state;
+      for (let i = 0; i < 30; i++) {
+        state = await ask("inspect");
+        if (state.clicks.length > index) break;
+        await wait(100);
+      }
+      assert.deepEqual(state.clicks, spec.expected.slice(0, index + 1));
+    }
+    const final = await ask("inspect");
+    assert(matches(spec, final));
+    assert((await call("computer", {})).includes(String(final.code)));
+    console.log(
+      "Live Cua selected the intended item after reordering and read its confirmation.",
+    );
+  } finally {
+    await live.stop();
+    await driver.close();
+  }
+}
 async function exercise() {
   const spec = getScenario();
   const { request } = spec;
@@ -137,13 +209,19 @@ async function exercise() {
   );
   child = spawn(
     process.execPath,
-    [__filename, "--fixture", "--force-renderer-accessibility"],
+    [
+      __filename,
+      "--fixture",
+      "--force-renderer-accessibility",
+      ...(driverOnly ? ["--live-driver"] : []),
+    ],
     {
       env: { ...process.env, OPENDIVE_FIXTURE_TITLE: title },
       stdio: ["ignore", "inherit", "inherit", "ipc"],
       windowsHide: true,
     },
   );
+  if (driverOnly) return checkLiveDriver(title, spec);
   require("../app/main");
   await app.whenReady();
   const run = (code) => bar.webContents.executeJavaScript(code);
