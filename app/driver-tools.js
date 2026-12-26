@@ -240,7 +240,7 @@ function catalog(
           functions.push({
             ...tool,
             description:
-              "Use desktop for opening sites and apps, visual coordinates, drags and annotations. Send one step at a time. Coordinates use 0–1000 across the whole screen. Prefer computer for numbered controls.",
+              "Use desktop for opening sites and apps, visual coordinates, drags and annotations. Send one step at a time. Coordinates use 0–1000 across the whole screen. Prefer computer with unique exact names for controls.",
           });
           return functions;
         }

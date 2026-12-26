@@ -61,7 +61,7 @@ Type a request or tap the microphone in the [desktop companion](docs/desktop-com
 | **Background work** | Choose **Background** in the companion and select an open window on any display. Review each proposed call. OpenDive stops if the app cannot accept background input. [Supported connections and limits](docs/cua-driver.md#background-windows) |
 | **Browser tasks** | In Settings → Workspace, open a temporary browser or opt in to connecting your signed-in browser for web tasks. [Browser controls and permission limits](docs/cua-driver.md#work-in-a-browser) |
 | **Action review** | Review predictable steps together in a [native Cua sequence](docs/cua-driver.md#native-sequences). With local Whisper, you can optionally answer routine prompts by voice. [Review settings and limits](SECURITY.md) |
-| **Native app control** | In Drive, supported models can [inspect numbered controls](docs/cua-driver.md#live-desktop-tools), work through a form and read the updated window in the same call. |
+| **Native app control** | In Drive, supported models can [target controls by name](docs/cua-driver.md#live-desktop-tools), work through a form and read the updated window in the same call. |
 | **Change request** | Edit a running request or interrupt by voice. OpenDive stops pending work and includes the prior goal and action types in the next request. Completed actions stay in place. |
 | **A window changes** | Before sending input, OpenDive can wait for focus to settle or ask the model to look again. It drops stale coordinates. An uncertain click or changed text field can still stop the task. |
 | **An app name is approximate** | OpenDive asks you to confirm a unique inferred match. If several apps fit, use a more specific name. |

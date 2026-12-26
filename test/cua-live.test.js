@@ -57,8 +57,8 @@ const tools = new Map([
   ["browser", { inputSchema: { properties: { steps: {} } } }],
 ]);
 const step = (name, args) => actions(definitions(tools), name, args)[0];
-const first = { click: { row: 1 } },
-  last = { click: { row: 2 } };
+const first = { click: { name: "First" } },
+  last = { click: { name: "Next" } };
 const batch = { view: 1, actions: [first, last] };
 const meta = (overrides = {}) => ({
   "ai.cua/live": {
@@ -124,6 +124,10 @@ test("live discovery narrows capabilities without modifying the Cua catalog", as
     "focus",
   ]);
   assert.ok(click.properties.point);
+  assert.ok(click.properties.row);
+  const control = list[1].parameters.properties.actions.items.properties.click;
+  assert.deepEqual(Object.keys(control.properties), ["name"]);
+  assert.deepEqual(control.required, ["name"]);
   for (const args of [
     { focus: true },
     { launch: "test" },
@@ -141,6 +145,8 @@ test("live discovery narrows capabilities without modifying the Cua catalog", as
     { ...batch, actions: [] },
     { ...batch, actions: Array(13).fill(first) },
     { ...batch, actions: [{ click: { point: [1, 2] } }] },
+    { ...batch, actions: [{ click: { row: 2 } }] },
+    { ...batch, actions: [{ click: { name: " " } }] },
     { ...batch, actions: [{ click: { row: 2, name: "A" } }] },
     { ...batch, actions: [{ script: "bad" }] },
     { ...batch, actions: [{ ...first, key: "enter" }] },
@@ -154,6 +160,23 @@ test("live discovery narrows capabilities without modifying the Cua catalog", as
   assert.deepEqual(
     (await catalog(host, false, 1500, false, false, live)).map((t) => t.name),
     ["desktop"],
+  );
+});
+test("a stale row cannot reach review or consume the view needed for a named action", async () => {
+  const { call, calls } = fixture();
+  await call("apps", {});
+  await call("apps", { select: 42 });
+  await call("computer", {});
+  await assert.rejects(
+    call("computer", { view: 1, actions: [{ click: { row: 6 } }] }, () =>
+      assert.fail("row reached review"),
+    ),
+    { code: "MCP_NO_INPUT" },
+  );
+  await call("computer", { view: 1, actions: [first] });
+  assert.deepEqual(
+    calls.filter(([, a]) => a.actions),
+    [["computer", { view: 1, actions: [first] }]],
   );
 });
 test("a live view is scoped to the selection, turn and MCP transport", async () => {

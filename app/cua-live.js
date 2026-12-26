@@ -25,12 +25,21 @@ function definitions(tools) {
   const apps = tools.get("apps")?.inputSchema?.properties;
   const computer = tools.get("computer")?.inputSchema?.properties;
   const advertised = computer?.actions?.items?.properties;
-  if (!apps?.select || !computer?.view || !advertised?.click?.properties?.row)
+  if (!apps?.select || !computer?.view || !advertised?.click?.properties?.name)
     return;
   const actions = structuredClone(pick(advertised, names));
-  // Points in a window capture are not normalized desktop coordinates.
-  for (const action of Object.values(actions))
-    if (action.properties) delete action.properties.point;
+  // A row can move between observation and delivery. Cua resolves a name
+  // at each step and refuses ambiguous matches. Never reuse a row's position
+  // or convert a window point to a global click.
+  for (const [key, action] of Object.entries(actions)) {
+    if (action.type !== "object") continue;
+    if (!action.properties?.name) {
+      delete actions[key];
+      continue;
+    }
+    action.properties = pick(action.properties, ["name", "value"]);
+    action.required = [...new Set(["name", ...(action.required || [])])];
+  }
   const fn = (name, description, properties) => ({
     type: "function",
     name,
@@ -45,7 +54,7 @@ function definitions(tools) {
     ),
     fn(
       "computer",
-      'Read the selected window with {}. Example: {"view":1,"actions":[{"set":{"row":3,"value":"Ada"}},{"click":{"row":5}}]}. Use only row OR name, never both. Use one operation per item and up to 12 predictable actions. Stop at decisions. Check the receipts and the new view. Use desktop for image coordinates.',
+      'Read the selected window with {}. Example: {"view":1,"actions":[{"set":{"name":"First name","value":"Ada"}},{"click":{"name":"Save"}}]}. Use a unique exact control name. Never use row numbers. Use one operation per item and up to 12 predictable actions. Stop at decisions. Check receipts, selected item and the new view.',
       {
         ...pick(computer, ["view", "window", "query", "wait_for", "wait_ms"]),
         actions: {
@@ -144,9 +153,13 @@ function validate(tools, tool, args) {
         typeof value !== "object" ||
         Array.isArray(value) ||
         Object.keys(value).some((k) => !Object.hasOwn(field.properties, k)) ||
-        Object.hasOwn(value, "name") === Object.hasOwn(value, "row"))
+        typeof value.name !== "string" ||
+        !value.name.trim() ||
+        (field.required.includes("value") && typeof value.value !== "string"))
     )
-      invalid("Choose one row or exact name from the current view.");
+      invalid(
+        "Use a unique exact control name from the current view. Omit row and point. If ambiguous, inspect again or ask.",
+      );
   }
 }
 function receipt(result, total) {
