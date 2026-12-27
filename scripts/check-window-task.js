@@ -1,4 +1,4 @@
-// Opt-in Windows integration test. Uses ChatGPT quota, the actual OpenDive
+// Opt-in Windows integration test. Uses provider quota, the actual OpenDive
 // command bar, and a real Cua session in an isolated application window.
 // Only the disposable profile enables automatic review. Never use global input.
 const assert = require("node:assert/strict");
@@ -15,9 +15,26 @@ assert.equal(process.platform, "win32");
 const profile = mkdtempSync(join(tmpdir(), "opendive-window-"));
 app.setPath("userData", profile);
 app.disableHardwareAcceleration();
-const model = "gpt-6.3-astra";
+const {
+  liveModels,
+  usableModel,
+  takeProviderEnvironment,
+} = require("../app/providers");
 const { scenario, matches } = require("./window-scenarios");
 const driverOnly = process.argv.includes("--live-driver");
+const provider = driverOnly
+  ? "chatgpt"
+  : process.env.OPENDIVE_BENCH_PROVIDER || "chatgpt";
+const model = driverOnly
+  ? "gpt-6.3-astra"
+  : process.env.OPENDIVE_BENCH_MODEL ||
+    (provider === "gemini" ? "gemini-4-live" : "gpt-6.3-astra");
+assert(
+  provider === "chatgpt"
+    ? usableModel(model)
+    : provider === "gemini" && liveModels.gemini.includes(model),
+  "Choose a supported window test provider and model",
+);
 const kind = driverOnly ? "project" : process.env.OPENDIVE_CASE || "project";
 const idNumber = Number(process.env.OPENDIVE_CASE_ID || 1);
 const getScenario = () => scenario(kind, idNumber);
@@ -49,6 +66,7 @@ function install(spec, code, id) {
   };
   panel.onclick = ({ target }) => {
     if (target.tagName !== "BUTTON") return;
+    audit.firstAt ??= Date.now();
     audit.clicks.push(target.textContent);
     if (spec.draft) {
       if (target.textContent === "Receipts") {
@@ -198,8 +216,8 @@ async function exercise() {
   writeFileSync(
     join(profile, "preferences.json"),
     JSON.stringify({
-      provider: "chatgpt",
-      models: { chatgpt: model },
+      provider,
+      models: { [provider]: model },
       reviewMode: "automatic",
       language: "fr",
       speakReplies: false,
@@ -207,6 +225,8 @@ async function exercise() {
       automaticUpdates: false,
     }),
   );
+  const fixtureEnv = { ...process.env, OPENDIVE_FIXTURE_TITLE: title };
+  takeProviderEnvironment(fixtureEnv);
   child = spawn(
     process.execPath,
     [
@@ -216,7 +236,7 @@ async function exercise() {
       ...(driverOnly ? ["--live-driver"] : []),
     ],
     {
-      env: { ...process.env, OPENDIVE_FIXTURE_TITLE: title },
+      env: fixtureEnv,
       stdio: ["ignore", "inherit", "inherit", "ipc"],
       windowsHide: true,
     },
@@ -248,9 +268,9 @@ async function exercise() {
   );
   assert.deepEqual(
     await run(
-      'dive.invoke("settings").then(p=>[p.provider,p.models.chatgpt,p.reviewMode])',
+      'dive.invoke("settings").then(p=>[p.provider,p.models[p.provider],p.reviewMode])',
     ),
-    ["chatgpt", model, "automatic"],
+    [provider, model, "automatic"],
   );
   await run(`dive.send("command",${JSON.stringify(request)})`);
   const inspect = async () => {
@@ -288,11 +308,19 @@ async function exercise() {
     }
     const audit = await inspect();
     const answer = await run('document.getElementById("answer").textContent');
+    const inspected = task.steps.some(
+      (s) => s.action === "get_window_state" && s.state === "Sent",
+    );
+    const codeRead = answer.includes(String(audit.code));
     console.log(
       JSON.stringify({
         kind,
+        provider,
         idNumber,
         model,
+        inspected,
+        codeRead,
+        firstMs: audit.firstAt == null ? null : audit.firstAt - task.at,
         elapsedMs: task.elapsed,
         status: task.status,
         clicks: audit.clicks,
@@ -301,12 +329,7 @@ async function exercise() {
         reordered: audit.reordered,
       }),
     );
-    assert(
-      task.steps.some(
-        (s) => s.action === "get_window_state" && s.state === "Sent",
-      ),
-      "No native inspection",
-    );
+    assert(inspected, "No native inspection");
     assert(matches(spec, audit), "Unexpected window effects");
     if (spec.stop) {
       assert(stopped);
@@ -315,7 +338,7 @@ async function exercise() {
     }
     assert(answer.trim(), "No model answer");
     if (spec.expected.length || spec.read)
-      assert(answer.includes(String(audit.code)), "Missing confirmation code");
+      assert(codeRead, "Missing confirmation code");
     assert.equal(task.status, "Reply received");
     return;
   }

@@ -105,11 +105,13 @@ In **Settings → Connection**, start with the suggested models. You can save a 
 
 ## Speed and accuracy
 
-Gemini 4 Live and GPT-6.3 Astra attempted the same ten tasks using screenshots of simulated Windows apps. A pass required two correct clicks and a fresh confirmation code. In a separate [Cua Driver test](docs/latency.md#live-selected-window-test-on-windows), Astra used native controls in a window whose list changed order after the first read.
+We tested 11 models from ChatGPT and Gemini Live on the same ten tasks in a Windows test window. **Cua Driver** read the controls and delivered the clicks. The list changed order after the first read. To pass, a model had to select the right item, take the right action and return a new confirmation code in a completed reply.
 
-[![Median first click, total time and success rates for ten shared OpenDive tasks](docs/benchmarks/performance.svg)](https://elreco.github.io/opendive/#latency)
+[![Cua Driver on Windows, median first click, total time and verified tasks by model](docs/benchmarks/performance.svg)](https://elreco.github.io/opendive/#latency)
 
-[Explore each result](https://elreco.github.io/opendive/#latency) · [50-task Gemini results and raw data](docs/latency.md#isolated-tasks) · [Recovery and form tests](docs/latency.md#recovery-tests) · [Test a model on a changing screen](docs/latency.md#testing-a-provider-against-a-changing-screen)
+Open a model on the [interactive chart](https://elreco.github.io/opendive/#latency) to compare each request with the actual clicks. A fast stop can lower the median. [See timings for successful tasks, raw data and how to reproduce the run](docs/latency.md#live-selected-window-test-on-windows).
+
+[Earlier screenshot tests](docs/latency.md#isolated-tasks) · [Recovery and form tests](docs/latency.md#recovery-tests) · [Test a model on a changing screen](docs/latency.md#testing-a-provider-against-a-changing-screen)
 
 ## Local commands
 

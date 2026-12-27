@@ -110,130 +110,170 @@ test("the public explorer uses OpenDive artwork on the recorded pixel grid", () 
   }
 });
 
-test("the historical chart still scores the same IDs regardless of input order", () => {
-  const { compare, seconds } = require("../scripts/performance");
-  const runs = structuredClone(
-    require("../docs/benchmarks/desktop-1.6.0-win-x64.json"),
-  );
-  for (const r of runs) r.rows.reverse();
-  const [gemini, astra] = compare(runs);
-  assert.deepEqual(
-    gemini.shared.map((r) => r.id),
-    astra.shared.map((r) => r.id),
-  );
-  assert.deepEqual(
-    [gemini.score, gemini.first, gemini.elapsed, gemini.passed, gemini.total],
-    [10, 1905, 6097, 48, 50],
-  );
-  assert.deepEqual(
-    [astra.score, astra.first, astra.elapsed],
-    [6, 7165, 15911.5],
-  );
-  assert.equal(seconds(astra.first, true), "7,17 s");
-  const short = runs.find((r) => r.rows.length === 10);
-  short.rows[0].id = 12;
-  assert.throws(() => compare(runs), /Missing or invalid timing/);
-  short.rows[0].id = 1;
-  assert.throws(() => compare(runs), /Duplicate task/);
-});
-
-test("the site, README chart and method table use the same measured release", () => {
-  const {
-    compare,
-    file,
-    graphic,
-    markdown,
-    section,
-    seconds,
-  } = require("../scripts/performance");
-  const report = require("../docs/" + file);
-  const results = compare();
-  const hits = results.reduce((sum, item) => sum + item.score, 0);
-  const svg = graphic();
-  assert(svg.includes("v" + report.version));
-  assert.equal(
-    fs
-      .readFileSync("docs/benchmarks/performance.svg", "utf8")
-      .replaceAll("\r\n", "\n"),
-    svg,
-  );
-  assert(
-    fs
-      .readFileSync("docs/latency.md", "utf8")
-      .replaceAll("\r\n", "\n")
-      .includes(markdown()),
-  );
-  assert(markdown().includes(report.revision));
-  const native = report.selectedWindow.rows;
-  const { scenario } = require("../scripts/window-scenarios");
-  for (const trial of native) {
-    if (trial.passed)
-      assert.deepEqual(trial.clicks, scenario("move", trial.id).expected);
-  }
-  const nativeScore = native.filter((r) => r.passed).length;
-  assert(markdown().includes(`**${nativeScore}/${native.length}**`));
-  for (const fr of [true, false]) {
-    const page = section(fr);
-    assert.equal((page.match(/class="hit"/g) || []).length, hits);
-    assert.equal((page.match(/class="miss"/g) || []).length, 20 - hits);
-    assert(page.includes(report.measuredOn));
-    assert(page.includes("OpenDive " + report.version));
-    assert(page.includes('href="' + (fr ? "../" : "") + file + '"'));
-    assert(page.includes(seconds(median(native.map((r) => r.elapsedMs)), fr)));
-    for (const result of results) {
-      for (const value of [result.first, result.elapsed]) {
-        assert(page.includes(seconds(value, fr)));
-        assert(svg.includes(seconds(value)));
-        assert(markdown().includes(seconds(value)));
-      }
-      for (const trial of result.shared) {
-        assert(
-          page.includes(
-            '<b class="perf-first">' + seconds(trial.firstMs, fr) + "</b>",
-          ),
-        );
-        assert(
-          page.includes(
-            '<b class="perf-elapsed">' + seconds(trial.elapsedMs, fr) + "</b>",
-          ),
-        );
-      }
-    }
-    assert(
-      fs
-        .readFileSync(fr ? "docs/fr/index.html" : "docs/index.html", "utf8")
-        .replaceAll("\r\n", "\n")
-        .includes(page),
+test("archived screenshots retain their original timing and pass counts", () => {
+  const historical = require("../docs/benchmarks/desktop-1.6.0-win-x64.json");
+  for (const { summary, rows } of historical) {
+    const ten = rows.filter((r) => r.id <= 10);
+    assert.deepEqual(
+      [
+        ten.filter((r) => r.outcome === "passed").length,
+        median(ten.map((r) => r.firstMs)),
+        median(ten.map((r) => r.elapsedMs)),
+      ],
+      summary.provider === "gemini" ? [10, 1905, 6097] : [6, 7165, 15911.5],
     );
   }
 });
 
-test("no-click failures affect total time but do not become instant clicks", () => {
-  const { compare, seconds } = require("../scripts/performance");
-  const data = structuredClone(
-    require("../docs/benchmarks/desktop-1.6.0-win-x64.json"),
+const { compare, tasks } = require("../scripts/window-results");
+const {
+  file,
+  graphic,
+  markdown,
+  section,
+  seconds,
+} = require("../scripts/performance");
+const measured = require("../docs/" + file);
+
+test("native comparisons need the same unique tasks and observed clicks, regardless of order", () => {
+  const data = structuredClone(measured);
+  for (const run of data.runs) run.rows.reverse();
+  assert.deepEqual(compare(data), compare(measured));
+  const run = data.runs[0];
+  run.rows[0].id = run.rows[1].id;
+  assert.throws(() => compare(data), /duplicate task/);
+  run.rows.pop();
+  assert.throws(() => compare(data), /Incomplete/);
+  assert.throws(
+    () => compare({ ...measured, runs: [measured.runs[0], measured.runs[0]] }),
+    /Duplicate model/,
   );
-  const run = data.find((r) => r.summary.provider === "chatgpt");
-  const failed = run.rows.find((r) => r.outcome !== "passed");
-  failed.firstMs = null;
-  failed.elapsedMs = 60000;
-  const [, astra] = compare(data);
-  assert.equal(astra.clickCount, 9);
-  assert.equal(
-    astra.first,
-    median(run.rows.map((r) => r.firstMs).filter(Number.isFinite)),
-  );
-  assert.equal(astra.elapsed, median(run.rows.map((r) => r.elapsedMs)));
-  assert.equal(astra.score, 6);
-  assert.equal(seconds(null), "—");
-  run.rows.find((r) => r.outcome === "passed").firstMs = null;
-  assert.throws(() => compare(data), /Invalid click timing/);
-  for (const trial of run.rows) {
-    trial.firstMs = null;
-    trial.outcome = "timeout";
+});
+
+test("a reply and a code cannot turn missing, wrong or unverified window actions into passes", () => {
+  const data = structuredClone(measured);
+  const row = data.runs.flatMap((r) => r.rows).find((r) => r.passed);
+  const valid = { ...row };
+  const task = tasks[row.id - 1];
+  for (const changes of [
+    { inspected: false },
+    { codeRead: false },
+    { reordered: false },
+    { status: "Check result" },
+    { matched: false },
+    { clicks: task.expected.slice(0, 1) },
+    { clicks: [...task.expected, task.expected[1]] },
+    {
+      clicks: [
+        task.names.find((n) => n !== task.expected[0]),
+        task.expected[1],
+      ],
+    },
+    {
+      clicks: [
+        task.expected[0],
+        task.controls.find((n) => n !== task.expected[1]),
+      ],
+    },
+    { firstMs: null },
+    { firstMs: valid.elapsedMs + 1 },
+  ]) {
+    Object.assign(row, valid, changes);
+    assert.throws(() => compare(data));
   }
-  run.summary.passed = 0;
-  assert.equal(compare(data)[1].first, null);
+  Object.assign(row, valid, { status: "Check result", passed: false });
+  const review = compare(data)
+    .flatMap((r) => r.shared)
+    .find(
+      (r) =>
+        r.id === row.id &&
+        r.status === "Check result" &&
+        r.matched &&
+        r.codeRead,
+    );
+  assert.equal(review.reason, "review");
+});
+
+test("no-click runs affect total timing but never count as instant clicks", () => {
+  const data = structuredClone(measured);
+  const run = data.runs[0];
+  const blank = (r) =>
+    Object.assign(r, {
+      firstMs: null,
+      elapsedMs: 59000,
+      clicks: [],
+      matched: false,
+      codeRead: false,
+      passed: false,
+    });
+  const series = () => compare(data).find((s) => s.model === run.model);
+  blank(run.rows[0]);
+  assert.equal(series().elapsed, median(run.rows.map((r) => r.elapsedMs)));
+  assert.equal(
+    series().clickCount,
+    run.rows.filter((r) => r.clicks.length).length,
+  );
+  run.rows.forEach(blank);
+  assert.equal(series().first, null);
+  assert.equal(series().successTime, null);
+  assert.equal(series().elapsed, 59000);
+  assert.equal(series().score, 0);
+  assert.equal(seconds(null), "—");
+  assert.equal(seconds(1725, true), "1,73 s");
+  run.rows[0].firstMs = 0;
+  assert.throws(() => compare(data), /null time/);
+});
+
+test("both sites, the README graphic and the table use only this native report", () => {
+  const result = compare(measured),
+    hits = result.reduce((a, r) => a + r.score, 0);
+  const read = (f) => fs.readFileSync(f, "utf8").replaceAll("\r\n", "\n");
+  const svg = graphic(),
+    table = markdown();
+  assert.equal(read("docs/benchmarks/performance.svg"), svg);
+  assert(read("README.md").includes("docs/benchmarks/performance.svg"));
+  assert(read("docs/latency.md").includes(table));
+  assert(table.includes(measured.revision));
+  assert(file.startsWith("benchmarks/native-"));
+  for (const fr of [true, false]) {
+    const page = section(fr);
+    assert(read(fr ? "docs/fr/index.html" : "docs/index.html").includes(page));
+    assert(page.includes('href="' + (fr ? "../" : "") + file + '"'));
+    assert(page.includes(measured.measuredOn));
+    assert.equal((page.match(/class="hit"/g) || []).length, hits);
+    assert.equal(
+      (page.match(/class="miss"/g) || []).length,
+      result.length * tasks.length - hits,
+    );
+    for (const output of [page, svg, table]) {
+      assert(output.includes("Cua Driver " + measured.driver));
+      assert(output.includes(measured.version));
+      for (const s of result) assert(output.includes(s.name));
+    }
+    for (const s of result) {
+      assert(
+        table.includes(
+          "| " + s.name + " | " + s.score + "/" + tasks.length + " |",
+        ),
+      );
+      for (const value of [s.first, s.elapsed]) {
+        assert(page.includes(seconds(value, fr)));
+        assert(svg.includes(seconds(value)));
+        assert(table.includes(seconds(value)));
+      }
+      for (const r of s.shared) {
+        assert(
+          page.includes(
+            '<span class="perf-first">' +
+              seconds(r.firstMs, fr) +
+              '</span><span class="perf-elapsed">' +
+              seconds(r.elapsedMs, fr) +
+              "</span>",
+          ),
+        );
+      }
+    }
+  }
 });
 
 test("fixture scoring rejects false success and records missing and duplicate effects", () => {

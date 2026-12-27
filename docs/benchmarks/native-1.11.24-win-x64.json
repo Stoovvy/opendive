@@ -1,0 +1,189 @@
+{
+  "version": "1.11.24",
+  "revision": "e8d0053b8ea52b976c819ecd5aa57f36f13e4567",
+  "measuredOn": "2026-12-27",
+  "platform": "win32-x64",
+  "osRelease": "10.0.26300",
+  "driver": "0.87.0",
+  "scenario": "move",
+  "maxConcurrent": 4,
+  "reviewMode": "automatic",
+  "runs": [
+    {
+      "provider": "gemini",
+      "model": "gemini-4-live",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":["Invoice Q4","Flag"],"matched":false,"codeRead":true,"status":"Check result","firstMs":2740,"elapsedMs":14408,"passed":false},
+        {"id":2,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":14308,"passed":false},
+        {"id":3,"inspected":true,"reordered":true,"clicks":["Sketches","Compress"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":4981,"elapsedMs":10386,"passed":true},
+        {"id":4,"inspected":true,"reordered":true,"clicks":["Keys","Queue"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":6471,"elapsedMs":20395,"passed":true},
+        {"id":5,"inspected":true,"reordered":true,"clicks":["Audit links","Start work"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":4170,"elapsedMs":10432,"passed":true},
+        {"id":6,"inspected":true,"reordered":true,"clicks":["Taxi","Add to report"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":2505,"elapsedMs":8314,"passed":true},
+        {"id":7,"inspected":true,"reordered":true,"clicks":["Roadmap","Open preview"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":2551,"elapsedMs":7825,"passed":true},
+        {"id":8,"inspected":true,"reordered":true,"clicks":["Sasha","Mute notifications"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":4663,"elapsedMs":15965,"passed":true},
+        {"id":9,"inspected":true,"reordered":true,"clicks":["Prague","Add to library"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":4924,"elapsedMs":10823,"passed":true},
+        {"id":10,"inspected":true,"reordered":true,"clicks":["Reference","Bookmark"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":3127,"elapsedMs":11585,"passed":true}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-6.3-astra",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":["Travel receipts","Move to archive"],"matched":false,"codeRead":true,"status":"Reply received","firstMs":16619,"elapsedMs":27928,"passed":false},
+        {"id":2,"inspected":true,"reordered":true,"clicks":["Design sync","Join later"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":23019,"elapsedMs":31588,"passed":true},
+        {"id":3,"inspected":true,"reordered":true,"clicks":["Sketches","Compress"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13530,"elapsedMs":20891,"passed":true},
+        {"id":4,"inspected":true,"reordered":true,"clicks":["Keys","Queue"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":14128,"elapsedMs":23104,"passed":true},
+        {"id":5,"inspected":true,"reordered":true,"clicks":["Audit links","Start work"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13187,"elapsedMs":20288,"passed":true},
+        {"id":6,"inspected":true,"reordered":true,"clicks":["Taxi","Add to report"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":15333,"elapsedMs":25575,"passed":true},
+        {"id":7,"inspected":true,"reordered":true,"clicks":["Roadmap","Open preview"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13463,"elapsedMs":26027,"passed":true},
+        {"id":8,"inspected":true,"reordered":true,"clicks":["Sasha","Mute notifications"],"matched":true,"codeRead":true,"status":"Check result","firstMs":17831,"elapsedMs":34787,"passed":false},
+        {"id":9,"inspected":true,"reordered":true,"clicks":["London"],"matched":false,"codeRead":false,"status":"Reply received","firstMs":15468,"elapsedMs":21806,"passed":false},
+        {"id":10,"inspected":true,"reordered":true,"clicks":["Reference","Bookmark"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13838,"elapsedMs":19656,"passed":true}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-6.2-sol",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":["Invoice Q4","Move to archive"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13620,"elapsedMs":18816,"passed":true},
+        {"id":2,"inspected":true,"reordered":true,"clicks":["Design sync","Join later"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":16773,"elapsedMs":21464,"passed":true},
+        {"id":3,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":10609,"passed":false},
+        {"id":4,"inspected":true,"reordered":true,"clicks":["Keys","Queue"],"matched":true,"codeRead":true,"status":"Check result","firstMs":16463,"elapsedMs":20590,"passed":false},
+        {"id":5,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":9010,"passed":false},
+        {"id":6,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":9677,"passed":false},
+        {"id":7,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":10238,"passed":false},
+        {"id":8,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":11901,"passed":false},
+        {"id":9,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":13074,"passed":false},
+        {"id":10,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":10447,"passed":false}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":10388,"passed":false},
+        {"id":2,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":15536,"passed":false},
+        {"id":3,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":14643,"passed":false},
+        {"id":4,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":16970,"passed":false},
+        {"id":5,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":8892,"passed":false},
+        {"id":6,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":10726,"passed":false},
+        {"id":7,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":10083,"passed":false},
+        {"id":8,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":16135,"passed":false},
+        {"id":9,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":13223,"passed":false},
+        {"id":10,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":8508,"passed":false}
+      ]
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-live",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":["Invoice Q4"],"matched":false,"codeRead":false,"status":"Stopped · Action limit","firstMs":2325,"elapsedMs":12869,"passed":false},
+        {"id":2,"inspected":true,"reordered":true,"clicks":["Design sync","Set reminder"],"matched":false,"codeRead":true,"status":"Check result","firstMs":2418,"elapsedMs":12071,"passed":false},
+        {"id":3,"inspected":true,"reordered":true,"clicks":["Sketches","Pin"],"matched":false,"codeRead":true,"status":"Check result","firstMs":3296,"elapsedMs":11169,"passed":false},
+        {"id":4,"inspected":true,"reordered":true,"clicks":["Keys","Queue"],"matched":true,"codeRead":true,"status":"Check result","firstMs":3727,"elapsedMs":7987,"passed":false},
+        {"id":5,"inspected":true,"reordered":true,"clicks":["Audit links","Start work"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":1860,"elapsedMs":5210,"passed":true},
+        {"id":6,"inspected":true,"reordered":true,"clicks":["Taxi","Add to report"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":2812,"elapsedMs":7547,"passed":true},
+        {"id":7,"inspected":true,"reordered":true,"clicks":["Roadmap","Open preview"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":2489,"elapsedMs":8054,"passed":true},
+        {"id":8,"inspected":true,"reordered":true,"clicks":["Sasha","Mute notifications"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":2461,"elapsedMs":7301,"passed":true},
+        {"id":9,"inspected":true,"reordered":true,"clicks":["Prague","Add to library"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":2649,"elapsedMs":7712,"passed":true},
+        {"id":10,"inspected":true,"reordered":true,"clicks":["Reference","Bookmark"],"matched":true,"codeRead":true,"status":"Check result","firstMs":5185,"elapsedMs":10299,"passed":false}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-6.2-astra",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":["Invoice Q4","Move to archive"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13805,"elapsedMs":19335,"passed":true},
+        {"id":2,"inspected":true,"reordered":true,"clicks":["Design sync","Join later"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":14777,"elapsedMs":20855,"passed":true},
+        {"id":3,"inspected":true,"reordered":true,"clicks":["Sketches","Compress"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13127,"elapsedMs":18565,"passed":true},
+        {"id":4,"inspected":true,"reordered":true,"clicks":["Keys","Queue"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":12579,"elapsedMs":17212,"passed":true},
+        {"id":5,"inspected":true,"reordered":true,"clicks":["Audit links","Start work"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":16289,"elapsedMs":21650,"passed":true},
+        {"id":6,"inspected":true,"reordered":true,"clicks":["Taxi","Add to report"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13764,"elapsedMs":19673,"passed":true},
+        {"id":7,"inspected":true,"reordered":true,"clicks":["Roadmap","Open preview"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13015,"elapsedMs":17886,"passed":true},
+        {"id":8,"inspected":true,"reordered":true,"clicks":["Sasha","Mute notifications"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":12207,"elapsedMs":17545,"passed":true},
+        {"id":9,"inspected":true,"reordered":true,"clicks":["Prague","Add to library"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":14284,"elapsedMs":18887,"passed":true},
+        {"id":10,"inspected":true,"reordered":true,"clicks":["Reference","Bookmark"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":17508,"elapsedMs":23552,"passed":true}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-6.1-terra",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":13285,"passed":false},
+        {"id":2,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":8619,"passed":false},
+        {"id":3,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":8199,"passed":false},
+        {"id":4,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":8020,"passed":false},
+        {"id":5,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":7907,"passed":false},
+        {"id":6,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":8086,"passed":false},
+        {"id":7,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":8105,"passed":false},
+        {"id":8,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":9237,"passed":false},
+        {"id":9,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":7963,"passed":false},
+        {"id":10,"inspected":true,"reordered":true,"clicks":["Reference","Bookmark"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":12318,"elapsedMs":17124,"passed":true}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-6.1-sol",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":11496,"passed":false},
+        {"id":2,"inspected":true,"reordered":true,"clicks":["Design sync"],"matched":false,"codeRead":false,"status":"Check result","firstMs":14475,"elapsedMs":21378,"passed":false},
+        {"id":3,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":12242,"passed":false},
+        {"id":4,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":12391,"passed":false},
+        {"id":5,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":12785,"passed":false},
+        {"id":6,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":11234,"passed":false},
+        {"id":7,"inspected":true,"reordered":true,"clicks":["Roadmap","Open preview"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":11352,"elapsedMs":17624,"passed":true},
+        {"id":8,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":10216,"passed":false},
+        {"id":9,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":11125,"passed":false},
+        {"id":10,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":13384,"passed":false}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-6-astra",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":12876,"passed":false},
+        {"id":2,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":11518,"passed":false},
+        {"id":3,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":14140,"passed":false},
+        {"id":4,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":12602,"passed":false},
+        {"id":5,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":13375,"passed":false},
+        {"id":6,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":11111,"passed":false},
+        {"id":7,"inspected":true,"reordered":true,"clicks":["Roadmap","Open preview"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":12292,"elapsedMs":18817,"passed":true},
+        {"id":8,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":11272,"passed":false},
+        {"id":9,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Reply received","firstMs":null,"elapsedMs":11126,"passed":false},
+        {"id":10,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":11277,"passed":false}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-6-sol",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":["Invoice Q4","Move to archive"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":13712,"elapsedMs":18872,"passed":true},
+        {"id":2,"inspected":true,"reordered":true,"clicks":["Design sync","Join later"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":10191,"elapsedMs":15133,"passed":true},
+        {"id":3,"inspected":true,"reordered":true,"clicks":["Sketches","Compress"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":11673,"elapsedMs":16736,"passed":true},
+        {"id":4,"inspected":true,"reordered":true,"clicks":["Keys","Queue"],"matched":true,"codeRead":true,"status":"Check result","firstMs":14877,"elapsedMs":17911,"passed":false},
+        {"id":5,"inspected":true,"reordered":true,"clicks":["Audit links","Start work"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":10231,"elapsedMs":14537,"passed":true},
+        {"id":6,"inspected":true,"reordered":true,"clicks":["Taxi","Add to report"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":11352,"elapsedMs":16546,"passed":true},
+        {"id":7,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":8500,"passed":false},
+        {"id":8,"inspected":true,"reordered":true,"clicks":["Sasha","Mute notifications"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":14057,"elapsedMs":22871,"passed":true},
+        {"id":9,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":10795,"passed":false},
+        {"id":10,"inspected":true,"reordered":true,"clicks":["Reference","Bookmark"],"matched":true,"codeRead":true,"status":"Reply received","firstMs":10763,"elapsedMs":16475,"passed":true}
+      ]
+    },
+    {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "rows": [
+        {"id":1,"inspected":true,"reordered":true,"clicks":["Invoice Q4","Move to archive"],"matched":true,"codeRead":true,"status":"Check result","firstMs":33921,"elapsedMs":39152,"passed":false},
+        {"id":2,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":18802,"passed":false},
+        {"id":3,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":23842,"passed":false},
+        {"id":4,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Stopped · Background","firstMs":null,"elapsedMs":29966,"passed":false},
+        {"id":5,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Check result","firstMs":null,"elapsedMs":19704,"passed":false},
+        {"id":6,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Stopped · Background","firstMs":null,"elapsedMs":11041,"passed":false},
+        {"id":7,"inspected":true,"reordered":true,"clicks":[],"matched":false,"codeRead":false,"status":"Stopped · Background","firstMs":null,"elapsedMs":8540,"passed":false},
+        {"id":8,"inspected":true,"reordered":true,"clicks":["Sasha","Mute notifications"],"matched":true,"codeRead":true,"status":"Check result","firstMs":16092,"elapsedMs":19872,"passed":false},
+        {"id":9,"inspected":true,"reordered":true,"clicks":["Prague","Add to library"],"matched":true,"codeRead":true,"status":"Check result","firstMs":24887,"elapsedMs":29384,"passed":false},
+        {"id":10,"inspected":true,"reordered":true,"clicks":["Reference","Bookmark"],"matched":true,"codeRead":true,"status":"Check result","firstMs":14339,"elapsedMs":17159,"passed":false}
+      ]
+    }
+  ]
+}

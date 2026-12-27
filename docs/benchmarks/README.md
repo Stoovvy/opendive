@@ -4,11 +4,13 @@
 
 ## Windows desktop tests
 
-[Compare the ten shared tasks](https://elreco.github.io/opendive/#latency) · [Measurements and reproduction steps](../latency.md#isolated-tasks) · [Window control with Cua](../latency.md#live-selected-window-test-on-windows)
+[Compare the ten shared tasks](https://elreco.github.io/opendive/#latency) · [Method and reproduction steps](../latency.md#live-selected-window-test-on-windows) · [Earlier screenshot experiments](../latency.md#isolated-tasks)
 
-Each versioned desktop report records the tested source separately from the latest app release. The screenshot trials use a private Electron window. A missing first click is recorded as `null`. The separate window trials use real Cua input on synthetic data. A matching click trace alone cannot pass the test. The answer must also contain the new reference code.
+The public comparison uses the latest `native-<version>-win-x64.json` report. Each model gets one attempt per task with Cua Driver. The test window records the actual clicks and their timing. A missing first click is recorded as `null`. The earlier `desktop-*.json` files include screenshot-only trials and remain available as historical data.
 
-The site generator loads the highest versioned `desktop-<version>-win-x64.json` report and rejects incomplete data. Run `npm run site` to refresh the English and French charts, the README graphic and the table in the latency guide together. Run `npm run site:check` to verify the generated files.
+Keep the application tag and revision separate from the date of the measurements. For each model record all ten `move` audits from `npm run test:window-task`. Group by provider and model, rename `idNumber` to `id`, and record `passed` from the process exit code. Keep the synthetic button labels. Exclude credentials, screenshots, window identifiers, random codes and model replies.
+
+Run `npm run site` to refresh both homepages, the README graphic and the table in the latency guide. Run `npm run site:check` and `node --test test/benchmarks.test.js` to check the publication.
 
 ## Historical voice and pointing tests
 
