@@ -1,7 +1,5 @@
-@font-face {
-  font-family: DM;
-  src: url("../assets/dm-sans.woff2");
-}
+@import url("typography.css");
+
 * {
   box-sizing: border-box;
   scrollbar-width: thin;
@@ -19,9 +17,8 @@ body {
   background:
     radial-gradient(ellipse at 85% 4%, #40232a, transparent 60%), #1d171f;
   color: #fff6ed;
-  font:
-    14px/1.48 DM,
-    system-ui;
+  font-size: 14px;
+  line-height: 1.48;
 }
 header,
 nav,

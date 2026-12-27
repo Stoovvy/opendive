@@ -1370,6 +1370,13 @@ app
     assert(await run(atEnd));
     await run('$("dismiss").click()');
     await check('innerHeight <= 86 && $("response").hidden');
+    assert(
+      await run(`document.fonts.ready.then(() =>
+        [...document.fonts].some(face => face.family.includes("DM Sans") && face.status === "loaded") &&
+        [input, $("answer"), $("compactText")].every(node =>
+          getComputedStyle(node).fontFamily.split(",")[0].includes("DM Sans")))`),
+      "The prompt, replies and compact bar should use the bundled UI font",
+    );
     // Send keyboard events only into this isolated Chromium renderer.
     const debuggerApi = bar.webContents.debugger;
     debuggerApi.attach();
@@ -1418,6 +1425,25 @@ app
         await preferences.webContents.executeJavaScript(
           'document.body.classList.contains("preferences") && !$("settings").hidden',
         ),
+      );
+      assert(
+        await preferences.webContents
+          .executeJavaScript(`document.fonts.ready.then(() => {
+          const header = document.querySelector("#settings header");
+          const title = $("title");
+          if (![title, $("tabConnection"), $("provider")].every(node =>
+            getComputedStyle(node).fontFamily.split(",")[0].includes("DM Sans"))) return false;
+          if (prefs.platform !== "win32") return header.offsetHeight === 0;
+          const overlay = navigator.windowControlsOverlay;
+          const area = overlay.getTitlebarAreaRect();
+          return overlay.visible && area.height > 0 &&
+            getComputedStyle(header).webkitAppRegion === "drag" &&
+            header.offsetHeight === area.height &&
+            title.getBoundingClientRect().right <= area.right &&
+            $("settingsTabs").getBoundingClientRect().top >= area.bottom &&
+            !$("back").offsetWidth && !$("quit").offsetWidth;
+        })`),
+        "Settings should leave system window controls unobstructed",
       );
       preferences.close();
       await check(
