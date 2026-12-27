@@ -229,7 +229,7 @@ class Guard {
     this.awaitingScreen = this.newPlan = false;
     this.observedFocus = this.active();
     acknowledge?.();
-    return `Cua window view ${view}. Use computer with this view. Coordinates are 0–1000 per axis on this image, center [500,500]. Choose a name OR a point, never both.`;
+    return `Cua window view ${view}. Use computer with this view. Coordinates are 0–1000 per axis on this image, center [500,500]. Choose a name OR a point. Use insert only in edit mode. A drag or a selected object is not a text caret. Use the editing gesture supported by the target. For example, some objects accept double_click, insert, then escape. Check the actual result.`;
   }
   // Start a read only for a command, never for idle live video. Without
   // permission to share labels, model inference starts without waiting for it.

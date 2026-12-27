@@ -44,6 +44,14 @@ const tools = new Map([
             items: {
               properties: {
                 click,
+                type: {
+                  type: "object",
+                  properties: {
+                    ...click.properties,
+                    value: { type: "string" },
+                  },
+                  required: ["value"],
+                },
                 script: {},
                 drag: {
                   type: "array",
@@ -140,6 +148,27 @@ async function selected() {
   assert.doesNotMatch(reply, /private image/);
   return f;
 }
+test("Cua waits for a bounded repaint after input and honors explicit model waits", async () => {
+  const { live, driver, controller, call, calls } = await selected();
+  const catalog = structuredClone(tools);
+  Object.assign(catalog.get("computer").inputSchema.properties, {
+    wait_for: { type: "string", enum: ["window", "change"] },
+    wait_ms: integer,
+  });
+  driver.connect = async () => catalog;
+  await call("computer", {});
+  assert.deepEqual(calls.at(-1), ["computer", {}]);
+  live.takeFrame(controller.signal);
+  await call("computer", batch);
+  assert.deepEqual(calls.at(-1)[1], {
+    ...batch,
+    wait_for: "change",
+    wait_ms: 180,
+  });
+  const explicit = { ...batch, view: 2, wait_for: "window", wait_ms: 450 };
+  await call("computer", explicit);
+  assert.deepEqual(calls.at(-1)[1], explicit);
+});
 test("window coordinates use the actual Cua JPEG, independently of monitor and DPI", async () => {
   const { live, controller, call, calls } = await selected();
   const { signal } = controller;
@@ -207,6 +236,7 @@ test("invalid visual calls never consume a view or reach review", async () => {
   const { live, controller, call, calls } = await selected();
   live.takeFrame(controller.signal);
   for (const action of [
+    { type: { point: [400, 500], value: "no field" } },
     { click: { point: [3, 4], name: "A" } },
     { click: { row: 42 } },
     { drag: [5, 6, 7] },

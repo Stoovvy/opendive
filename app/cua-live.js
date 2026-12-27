@@ -52,7 +52,7 @@ function definitions(tools, visual = false) {
       additionalProperties: false,
     });
     actions[key] =
-      visual && action.properties.point
+      visual && key !== "type" && action.properties.point
         ? {
             anyOf: [target("name"), target("point")],
             description: "Use either a name or an [x,y] point. Never both.",
@@ -68,14 +68,14 @@ function definitions(tools, visual = false) {
   return [
     fn(
       "apps",
-      "List visible apps and PIDs with {}. Select with {select: PID} before computer. Add focus:true only to show the intended window when needed. Selection resets the view. Use desktop for launches.",
+      "List visible apps and PIDs with {}. Select with {select: PID} before computer. For foreground interaction use {select: PID, focus: true}. After every selection read computer({}) to get a new view. Use desktop for launches.",
       pick(apps, ["select", "focus"]),
     ),
     fn(
       "computer",
       "First call apps to list and select a PID. Then call computer with {} and no view. Use only a view returned by computer for input, one operation per item and up to 12 predictable actions. Stop at decisions. Check receipts and the returned view. Prefer unique exact control names. " +
         (visual
-          ? 'Use the returned window image. All points, scroll and drag coordinates are normalized 0–1000 on each axis. Example: {"view":1,"actions":[{"click":{"point":[120,48]}},{"drag":[200,220,400,320]}]}. Use insert only after a caret is visible.'
+          ? 'Use the window image with 0–1000 per axis. Group predictable actions. Example for a visual editor: {"view":1,"actions":[{"click":{"name":"Move"}},{"drag":[200,220,400,320]}]}. Skip tool selection if already active. Type targets named text fields only. For unnamed fields, activate editing before insert or the keys may trigger shortcuts. Example for an object editable by double-click: [{"double_click":{"point":[320,240]}},{"insert":"Title"},{"key":"escape"}]. Check the result before continuing.'
           : 'Example: {"view":1,"actions":[{"set":{"name":"First name","value":"Ada"}},{"click":{"name":"Save"}}]}.'),
       {
         ...pick(computer, ["view", "window", "query", "wait_for", "wait_ms"]),
@@ -306,7 +306,20 @@ class LiveTools {
         "No matching image. Focus the selected app on the shared display and read computer({}) first.",
       );
     const before = this.image;
-    const request = visual ? pixels(args, before) : args;
+    let request = visual ? pixels(args, before) : args;
+    // Let Cua observe the first repaint after delivery, within a small
+    // bound. Never delay reads or override an explicit wait from the model.
+    if (
+      batch &&
+      this.canShare &&
+      args.wait_for == null &&
+      args.wait_ms == null &&
+      tools
+        .get("computer")
+        .inputSchema.properties.wait_for?.enum?.includes("change") &&
+      tools.get("computer").inputSchema.properties.wait_ms
+    )
+      request = { ...request, wait_for: "change", wait_ms: 180 };
     await review(tool + "\n" + JSON.stringify(request, null, 2));
     signal.throwIfAborted();
     if (
