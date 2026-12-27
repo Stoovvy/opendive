@@ -41,6 +41,32 @@ test("window search keeps non-Latin titles searchable", () => {
   );
 });
 
+test("window search keeps distinct non-Latin letters and syllables separate", () => {
+  assert.equal(matchesWindow("が", "か"), false);
+  assert.equal(matchesWindow("강", "가"), false);
+  assert.equal(matchesWindow("ї", "і"), false);
+  const distinct = [
+    { label: "が", value: "kana-ga" },
+    { label: "か", value: "kana-ka" },
+    { label: "강", value: "hangul-gang" },
+    { label: "가", value: "hangul-ga" },
+    { label: "ї", value: "cyrillic-yi" },
+    { label: "і", value: "cyrillic-i" },
+  ];
+  assert.deepEqual(
+    filterWindowChoices(distinct, "か").map((w) => w.value),
+    ["kana-ka"],
+  );
+  assert.deepEqual(
+    filterWindowChoices(distinct, "가").map((w) => w.value),
+    ["hangul-ga"],
+  );
+  assert.deepEqual(
+    filterWindowChoices(distinct, "і").map((w) => w.value),
+    ["cyrillic-i"],
+  );
+});
+
 test("window search trims whitespace, keeps empty queries and reports no match", () => {
   assert.deepEqual(filterWindowChoices(windows, "   "), windows);
   assert.deepEqual(filterWindowChoices(windows, ""), windows);

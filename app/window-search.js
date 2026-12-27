@@ -3,7 +3,8 @@ function normalizeWindowSearch(value) {
   return value
     .toLocaleLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC");
 }
 function matchesWindow(label, query) {
   return normalizeWindowSearch(label).includes(
