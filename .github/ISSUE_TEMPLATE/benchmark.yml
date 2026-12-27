@@ -1,0 +1,34 @@
+name: Share a local benchmark
+description: Compare the six isolated desktop tasks on your hardware
+title: "[Benchmark] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow the [test protocol](https://github.com/elreco/opendive/blob/main/docs/benchmarks/local-vision.md).
+        Only include synthetic results. Remove keys, local paths and identifying details.
+  - type: input
+    id: revision
+    attributes:
+      label: OpenDive commit and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Hardware, model, quantization and server
+      description: Include CPU, GPU if present, memory, hint setting and timeout.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Task results including failures
+      description: For each task from 51 to 56 give the outcome, elapsedMs and repeat count. Include both hint settings if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: Optional observations
+      description: Anything different about the run, memory sampling method or costs.

@@ -22,6 +22,8 @@ In **Drive** mode, GPT-Live 1.2 passes the spoken task to ChatGPT via Codex. Cua
 
 > **Help build an open-source alternative to OpenAI Skydive.** Can you help an agent tell when a task is really finished? We welcome JavaScript tests, accessibility fixes and reports from macOS and Linux. You can start without an API key.
 >
+> [Compare Qwen3-VL 2B and 4B on six tasks](https://elreco.github.io/opendive/benchmarks/) · [Watch the moving target test](https://elreco.github.io/opendive/benchmarks/reorder.mp4) · [Try three experiments without API keys](https://elreco.github.io/opendive/community/)
+>
 > [Try a broken Save button in your browser](https://elreco.github.io/opendive/guides/vibe-coding/#draft-lab) · [Watch a Windows test (21s)](https://elreco.github.io/opendive/demo/draft-check.mp4) · [How to verify the result](https://elreco.github.io/opendive/guides/verify-ai-actions/)
 >
 > [Good first issues](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Help wanted](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Roadmap](https://github.com/elreco/opendive/milestone/1) · [Meet the community](https://github.com/elreco/opendive/discussions/51)

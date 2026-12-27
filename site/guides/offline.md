@@ -16,6 +16,10 @@ ollama pull qwen3-vl:2b-instruct
 
 In **Settings → Connection**, select **Ollama**, choose the installed model and save. With a visible menu on a test page, type “What options are in this menu?” A screen question exercises vision. A command like `scroll down` can succeed even when the vision model is unavailable.
 
+## Can I run Ollama on a CPU?
+
+Yes. Set `OLLAMA_NO_CLOUD=1` for the Ollama service and restart it. After your first request, run `ollama ps` and check the PROCESSOR column. A CPU-only setup relies on system RAM. Try a small model and measure time to the first correct click on your own hardware. See the [Ollama FAQ](https://docs.ollama.com/faq) and our [Qwen3-VL comparison on a GPU](../../benchmarks/) for the test method.
+
 ## 2. Connect local speech recognition
 
 Use the [Whisper server setup instructions](https://github.com/elreco/opendive/blob/main/docs/local.md#add-voice-with-whisper). The helper requires a separate build and model download. Its build instructions have been tested on Apple silicon. Windows and Linux builds may need extra setup.

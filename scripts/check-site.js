@@ -303,6 +303,13 @@ for (const [file, lang] of [
     checkCaptions(video, file, lang);
   }
   assert(playNames[lang], file + " demo play control has no accessible name");
+  const report = file.replace("index.html", "benchmarks/index.html");
+  const clips = findAll(
+    parse(read(report)),
+    (node) => node.nodeName === "video",
+  );
+  assert.equal(clips.length, 1, report);
+  checkCaptions(clips[0], report, lang);
 }
 console.log(
   count + " local references checked across " + visited.size + " linked pages",

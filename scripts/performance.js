@@ -263,7 +263,9 @@ function section(fr = false) {
           "</strong>, dont ces dix. Les tests utilisent des applications simulées, sans micro, contrôle natif du bureau ni délai de validation.",
       ) +
       "</p>",
-    '<div class="perf-links"><a href="https://github.com/elreco/opendive/blob/main/docs/latency.md#isolated-tasks">' +
+    '<div class="perf-links"><a href="benchmarks/">' +
+      t("Qwen3-VL 2B vs 4B · 72 attempts", "Qwen3-VL 2B et 4B · 72 essais") +
+      ' →</a><a href="https://github.com/elreco/opendive/blob/main/docs/latency.md#isolated-tasks">' +
       t("Method and limitations", "Méthode et limites") +
       ' ↗</a><a href="' +
       (fr ? "../" : "") +

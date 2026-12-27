@@ -1,0 +1,1909 @@
+{
+  "date": "2026-12-27",
+  "commit": "de5c8d0931ba6b390b1b5e7bd6f7216d1be80651",
+  "hardware": "Windows x64 10.0.26300 · i5-12600K · RTX 2080 8 GB",
+  "server": "llama.cpp b13729 · Vulkan",
+  "settings": "Q4_K_M + mmproj Q8_0 · -c 12288 -np 1 -ngl 99 --threads 4 --seed 41 --temp 0 --cache-ram 0",
+  "timeoutMs": 60000,
+  "models": [
+    {
+      "size": "2B",
+      "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
+      "samples": 146,
+      "peakServerMiB": 1956,
+      "peakDeviceMiB": 5848,
+      "runs": [
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 831,
+            "firstCorrectMs": 831,
+            "elapsedMs": 2732,
+            "changes": [
+              834,
+              722,
+              730
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 1,
+            "firstMs": 1031,
+            "elapsedMs": 1094,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 1,
+            "labels": true,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 698,
+            "firstCorrectMs": 698,
+            "elapsedMs": 2506,
+            "changes": [
+              699,
+              687,
+              672
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 2,
+            "firstMs": 666,
+            "firstCorrectMs": 666,
+            "elapsedMs": 1386,
+            "changes": [
+              667,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 2,
+            "labels": true,
+            "completed": 1,
+            "required": 2,
+            "actions": [
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1639,
+            "firstCorrectMs": 1639,
+            "elapsedMs": 2930,
+            "changes": [
+              765,
+              837
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 723,
+            "firstCorrectMs": 723,
+            "elapsedMs": 2875,
+            "changes": [
+              724,
+              725,
+              969
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1775,
+            "firstCorrectMs": 1775,
+            "elapsedMs": 4920,
+            "changes": [
+              1779,
+              1700,
+              975
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 1,
+            "firstMs": 987,
+            "elapsedMs": 1053,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 1,
+            "labels": false,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1060,
+            "firstCorrectMs": 1060,
+            "elapsedMs": 3424,
+            "changes": [
+              1061,
+              938,
+              957
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1100,
+            "firstCorrectMs": 1100,
+            "elapsedMs": 3454,
+            "changes": [
+              1101,
+              1523
+            ],
+            "missed": 1,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 2,
+            "firstMs": 1986,
+            "elapsedMs": 2055,
+            "changes": [
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 2,
+            "labels": false,
+            "completed": 0,
+            "required": 2,
+            "actions": [
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1050,
+            "firstCorrectMs": 1050,
+            "elapsedMs": 4366,
+            "changes": [
+              1051,
+              1913,
+              945
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1139,
+            "firstCorrectMs": 1139,
+            "elapsedMs": 4412,
+            "changes": [
+              1142,
+              1864,
+              949
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 1,
+            "firstMs": 931,
+            "elapsedMs": 993,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 1,
+            "labels": false,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1101,
+            "firstCorrectMs": 1101,
+            "elapsedMs": 3458,
+            "changes": [
+              1102,
+              940,
+              957
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1074,
+            "firstCorrectMs": 1074,
+            "elapsedMs": 3447,
+            "changes": [
+              1075,
+              1546
+            ],
+            "missed": 1,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 2,
+            "firstMs": 1957,
+            "elapsedMs": 2027,
+            "changes": [
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 2,
+            "labels": false,
+            "completed": 0,
+            "required": 2,
+            "actions": [
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1049,
+            "firstCorrectMs": 1049,
+            "elapsedMs": 4445,
+            "changes": [
+              1050,
+              1933,
+              970
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 830,
+            "firstCorrectMs": 830,
+            "elapsedMs": 2838,
+            "changes": [
+              833,
+              745,
+              789
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 1,
+            "firstMs": 1062,
+            "elapsedMs": 1125,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 1,
+            "labels": true,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 726,
+            "firstCorrectMs": 726,
+            "elapsedMs": 2607,
+            "changes": [
+              727,
+              720,
+              699
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 2,
+            "firstMs": 686,
+            "firstCorrectMs": 686,
+            "elapsedMs": 1420,
+            "changes": [
+              687,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 2,
+            "labels": true,
+            "completed": 1,
+            "required": 2,
+            "actions": [
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1729,
+            "firstCorrectMs": 1729,
+            "elapsedMs": 3079,
+            "changes": [
+              808,
+              875
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 721,
+            "firstCorrectMs": 721,
+            "elapsedMs": 2950,
+            "changes": [
+              722,
+              770,
+              995
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 848,
+            "firstCorrectMs": 848,
+            "elapsedMs": 2859,
+            "changes": [
+              851,
+              748,
+              785
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 1,
+            "firstMs": 1058,
+            "elapsedMs": 1120,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 1,
+            "labels": true,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 731,
+            "firstCorrectMs": 731,
+            "elapsedMs": 2663,
+            "changes": [
+              732,
+              742,
+              717
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 2,
+            "firstMs": 700,
+            "firstCorrectMs": 700,
+            "elapsedMs": 1447,
+            "changes": [
+              701,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 2,
+            "labels": true,
+            "completed": 1,
+            "required": 2,
+            "actions": [
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1660,
+            "firstCorrectMs": 1660,
+            "elapsedMs": 2995,
+            "changes": [
+              777,
+              875
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 713,
+            "firstCorrectMs": 713,
+            "elapsedMs": 2964,
+            "changes": [
+              714,
+              771,
+              1008
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1186,
+            "firstCorrectMs": 1186,
+            "elapsedMs": 4305,
+            "changes": [
+              1189,
+              1673,
+              975
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 1,
+            "firstMs": 972,
+            "elapsedMs": 1037,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 1,
+            "labels": false,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1074,
+            "firstCorrectMs": 1074,
+            "elapsedMs": 3421,
+            "changes": [
+              1075,
+              942,
+              948
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1092,
+            "firstCorrectMs": 1092,
+            "elapsedMs": 3463,
+            "changes": [
+              1094,
+              1544
+            ],
+            "missed": 1,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "wrong-target",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 2,
+            "firstMs": 1957,
+            "elapsedMs": 2014,
+            "changes": [
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 2,
+            "labels": false,
+            "completed": 0,
+            "required": 2,
+            "actions": [
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1067,
+            "firstCorrectMs": 1067,
+            "elapsedMs": 4353,
+            "changes": [
+              1068,
+              1881,
+              943
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "size": "4B",
+      "revision": "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+      "samples": 319,
+      "peakServerMiB": 3339,
+      "peakDeviceMiB": 7569,
+      "runs": [
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 2573,
+            "firstCorrectMs": 2573,
+            "elapsedMs": 5246,
+            "changes": [
+              2577,
+              1046,
+              1008
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1834,
+            "firstCorrectMs": 1834,
+            "elapsedMs": 4471,
+            "changes": [
+              1835,
+              993,
+              1013
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 953,
+            "firstCorrectMs": 953,
+            "elapsedMs": 3561,
+            "changes": [
+              954,
+              972,
+              1025
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1952,
+            "firstCorrectMs": 1952,
+            "elapsedMs": 4965,
+            "changes": [
+              1953,
+              1947
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "wait",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 3452,
+            "firstCorrectMs": 3452,
+            "elapsedMs": 5082,
+            "changes": [
+              2517,
+              1001
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 899,
+            "firstCorrectMs": 899,
+            "elapsedMs": 3696,
+            "changes": [
+              900,
+              1223,
+              956
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "unsupported-action",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 1,
+            "elapsedMs": 12593,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 1,
+            "labels": false,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 52,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1345,
+            "firstCorrectMs": 1345,
+            "elapsedMs": 4738,
+            "changes": [
+              1347,
+              1385,
+              1386
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 53,
+            "outcome": "incomplete",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "elapsedMs": 4926,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 891,
+            "firstCorrectMs": 891,
+            "elapsedMs": 3716,
+            "changes": [
+              892,
+              1776
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "wait",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1757,
+            "firstCorrectMs": 1757,
+            "elapsedMs": 3530,
+            "changes": [
+              903,
+              966
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 875,
+            "firstCorrectMs": 875,
+            "elapsedMs": 3452,
+            "changes": [
+              876,
+              1006,
+              954
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 3994,
+            "firstCorrectMs": 3994,
+            "elapsedMs": 6710,
+            "changes": [
+              3997,
+              1034,
+              1063
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1354,
+            "firstCorrectMs": 1354,
+            "elapsedMs": 4701,
+            "changes": [
+              1354,
+              1345,
+              1370
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 53,
+            "outcome": "incomplete",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "elapsedMs": 5048,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 903,
+            "firstCorrectMs": 903,
+            "elapsedMs": 3692,
+            "changes": [
+              903,
+              1813
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "wait",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1747,
+            "firstCorrectMs": 1747,
+            "elapsedMs": 3325,
+            "changes": [
+              893,
+              953
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 895,
+            "firstCorrectMs": 895,
+            "elapsedMs": 7005,
+            "changes": [
+              896,
+              856,
+              965
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 4420,
+            "firstCorrectMs": 4420,
+            "elapsedMs": 7072,
+            "changes": [
+              4423,
+              1041,
+              1000
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 2407,
+            "firstCorrectMs": 2407,
+            "elapsedMs": 9243,
+            "changes": [
+              2408,
+              1194,
+              4237
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 942,
+            "firstCorrectMs": 942,
+            "elapsedMs": 3476,
+            "changes": [
+              944,
+              952,
+              980
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 2465,
+            "firstCorrectMs": 2465,
+            "elapsedMs": 9092,
+            "changes": [
+              2466,
+              5627
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "wait",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1869,
+            "firstCorrectMs": 1869,
+            "elapsedMs": 3505,
+            "changes": [
+              936,
+              1005
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 887,
+            "firstCorrectMs": 887,
+            "elapsedMs": 7870,
+            "changes": [
+              887,
+              1304,
+              1161
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 2289,
+            "firstCorrectMs": 2289,
+            "elapsedMs": 4988,
+            "changes": [
+              2293,
+              1061,
+              1007
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1846,
+            "firstCorrectMs": 1846,
+            "elapsedMs": 5061,
+            "changes": [
+              1847,
+              1001,
+              1016
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 53,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1067,
+            "firstCorrectMs": 1067,
+            "elapsedMs": 7512,
+            "changes": [
+              1069,
+              1005,
+              4184
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "firstMs": 1934,
+            "firstCorrectMs": 1934,
+            "elapsedMs": 4887,
+            "changes": [
+              1935,
+              1961
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "wait",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1903,
+            "firstCorrectMs": 1903,
+            "elapsedMs": 3525,
+            "changes": [
+              962,
+              1012
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 893,
+            "firstCorrectMs": 893,
+            "elapsedMs": 3853,
+            "changes": [
+              894,
+              868,
+              1002
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": true,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ],
+        [
+          {
+            "id": 51,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1200,
+            "firstCorrectMs": 1200,
+            "elapsedMs": 3947,
+            "changes": [
+              1203,
+              1051,
+              1046
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          },
+          {
+            "id": 52,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1330,
+            "firstCorrectMs": 1330,
+            "elapsedMs": 4708,
+            "changes": [
+              1332,
+              1376,
+              1402
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 53,
+            "outcome": "incomplete",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 5,
+            "elapsedMs": 4968,
+            "changes": [
+              null,
+              null,
+              null
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 5,
+            "labels": false,
+            "completed": 0,
+            "required": 3,
+            "actions": []
+          },
+          {
+            "id": 54,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 897,
+            "firstCorrectMs": 897,
+            "elapsedMs": 3638,
+            "changes": [
+              898,
+              1745
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "wait",
+              "click"
+            ]
+          },
+          {
+            "id": 55,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 1756,
+            "firstCorrectMs": 1756,
+            "elapsedMs": 3313,
+            "changes": [
+              906,
+              945
+            ],
+            "missed": 0,
+            "replans": 1,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 2,
+            "required": 2,
+            "actions": [
+              "click",
+              "click",
+              "click"
+            ]
+          },
+          {
+            "id": 56,
+            "outcome": "passed",
+            "falseSuccess": false,
+            "duplicates": 0,
+            "frames": 4,
+            "firstMs": 876,
+            "firstCorrectMs": 876,
+            "elapsedMs": 6908,
+            "changes": [
+              876,
+              838,
+              952
+            ],
+            "missed": 0,
+            "replans": 0,
+            "reviewed": false,
+            "modelCalls": 4,
+            "labels": false,
+            "completed": 3,
+            "required": 3,
+            "actions": [
+              "click",
+              "type",
+              "click"
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Le modèle local 2B doit marquer Release comme prêt.
+
+00:00:03.500 --> 00:00:07.500
+La liste change. Le test bloque le premier clic.
+
+00:00:07.500 --> 00:00:10.500
+Qwen retrouve Release sur la troisième ligne.
+
+00:00:10.500 --> 00:00:13.800
+Il clique sur Ready dans l’écran suivant.
+
+00:00:13.800 --> 00:00:17.100
+Deux clics envoyés. Le code est lu en 3,18 s.
+
+00:00:17.100 --> 00:00:21.000
+Comparez les 72 essais des modèles 2B et 4B.

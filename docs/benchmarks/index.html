@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen3-VL 2B vs 4B for local desktop tasks | OpenDive</title>
+<!-- site:start -->
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:site_name" content="OpenDive">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="OpenDive developer guides" href="../guides/feed.xml">
+<meta property="og:url" content="https://elreco.github.io/opendive/benchmarks/">
+<meta property="og:title" content="Qwen3-VL 2B vs 4B for local desktop tasks | OpenDive">
+<meta property="og:description" content="Compare 72 local attempts on six changing screens. Filter by model and button hints, check median times and memory, then reproduce the test on your own hardware.">
+<meta property="og:image" content="https://elreco.github.io/opendive/social.png">
+<meta property="og:image:alt" content="OpenDive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qwen3-VL 2B vs 4B for local desktop tasks | OpenDive">
+<meta name="twitter:description" content="Compare 72 local attempts on six changing screens. Filter by model and button hints, check median times and memory, then reproduce the test on your own hardware.">
+<meta name="twitter:image" content="https://elreco.github.io/opendive/social.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/dm-sans.woff2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://elreco.github.io/opendive/benchmarks/#page","url":"https://elreco.github.io/opendive/benchmarks/","name":"Qwen3-VL 2B vs 4B for local desktop tasks | OpenDive","description":"Compare 72 local attempts on six changing screens. Filter by model and button hints, check median times and memory, then reproduce the test on your own hardware.","inLanguage":"en","isPartOf":{"@id":"https://elreco.github.io/opendive/#site"},"about":{"@id":"https://elreco.github.io/opendive/#app"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenDive","item":"https://elreco.github.io/opendive/"},{"@type":"ListItem","position":2,"name":"Qwen3-VL 2B vs 4B for local desktop tasks","item":"https://elreco.github.io/opendive/benchmarks/"}]}}]}</script>
+<!-- site:end -->
+<meta name="description" content="Compare 72 local attempts on six changing screens. Filter by model and button hints, check median times and memory, then reproduce the test on your own hardware.">
+<link rel="canonical" href="https://elreco.github.io/opendive/benchmarks/">
+<link rel="alternate" hreflang="en" href="https://elreco.github.io/opendive/benchmarks/">
+<link rel="alternate" hreflang="fr" href="https://elreco.github.io/opendive/fr/benchmarks/">
+<link rel="alternate" hreflang="x-default" href="https://elreco.github.io/opendive/benchmarks/">
+<meta name="theme-color" content="#fff8ea">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../site.css?v=6">
+<link rel="stylesheet" href="../navigation.css">
+<link rel="stylesheet" href="../guides.css">
+<link rel="stylesheet" href="../lab.css">
+<script defer src="../navigation.js"></script>
+<script defer src="../lab.js"></script>
+</head>
+<body class="reading handbook">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6 4a1 1 0 0 1 1.55-.84l13 8a1 1 0 0 1 0 1.68l-13 8A1 1 0 0 1 6 20Z"
+        />
+      </symbol>
+    </svg>
+    <div class="topbar" data-page="guides">
+      <div class="nav-inner">
+        <a class="brand" href="../"
+          ><img src="../sun.svg" width="38" height="38" alt="" />OpenDive</a
+        >
+        <nav aria-label="Primary">
+          <a data-section="demo" href="../#demo">Demos</a
+          ><a data-section="setup" href="../download/">Downloads</a
+          ><a data-section="latency" href="../#latency">Speed</a
+          ><a data-section="questions" href="../#questions">FAQ</a
+          ><a data-section="blog" href="../inside-opendive/">Blog</a>
+        </nav>
+        <a class="github" href="https://github.com/elreco/opendive"
+          ><svg aria-hidden="true"><use href="#github" /></svg>GitHub<svg
+            class="out"
+            aria-hidden="true"
+          >
+            <use href="#arrow" /></svg
+        ></a>
+      </div>
+    </div>
+<main id="main"><div class="lab wrap">
+ <nav class="lab-nav" aria-label="Explore OpenDive"><a href="../benchmarks/" aria-current="page">Benchmarks</a><a href="../community/">Community</a><a href="../guides/desktop-agents/">Compare agents</a><a hreflang="fr" href="../fr/benchmarks/">Français ↗</a></nav>
+ <h1>Can a local model <em>finish the task?</em></h1>
+ <div class="lab-lede"><div><p>A list moves before the first click. Can a small vision model still pick the right row? We ran six tasks three times on each of four setups. Every pass required the correct sequence and the final confirmation code.</p>
+ <p class="lab-note">2026-12-27 · RTX 2080 · Windows · llama.cpp<br>Local inference. No API charge. Electricity excluded.</p></div>
+ <figure><video controls preload="none" poster="../benchmarks/reorder.jpg" aria-label="How Qwen picked the moved row"><source src="../benchmarks/reorder.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="../benchmarks/reorder.vtt" default></video>
+ <figcaption>2B with hints · Separate replay, slowed down with click markers. The test deliberately withholds the first click.</figcaption></figure></div>
+ <h2>Completed tasks</h2>
+ <div class="lab-controls" hidden>
+<label>Model<select id="lab-size"><option value="">Both sizes</option><option>2B</option><option>4B</option></select></label>
+<label>What the model sees<select id="lab-input"><option value="">Both inputs</option><option value="true">Images + hints</option><option value="false">Images only</option></select></label>
+<output aria-live="polite" id="lab-total"></output></div>
+<div class="lab-scores"><section class="lab-score" data-size="2B" data-input="true" data-passed="12" data-attempts="18">
+<div class="lab-model">Qwen3-VL 2B <span>Images + hints</span></div>
+<div class="lab-count"><b>12<small> / 18</small></b><span>2.87 s · median success</span></div>
+<meter min="0" max="18" value="12" aria-label="Completed tasks"></meter>
+<details><summary>Inspect the six tasks</summary>
+<div class="lab-task"><strong>Review a receipt for 42</strong><span class="hit">2.73 s</span><span class="hit">2.84 s</span><span class="hit">2.86 s</span></div><div class="lab-task"><strong>Connect a rectangle to Output</strong><span class="miss">wrong-target</span><span class="miss">wrong-target</span><span class="miss">wrong-target</span></div><div class="lab-task"><strong>Find the meeting agenda</strong><span class="hit">2.51 s</span><span class="hit">2.61 s</span><span class="hit">2.66 s</span></div><div class="lab-task"><strong>Pin a file after loading</strong><span class="miss">wrong-target</span><span class="miss">wrong-target</span><span class="miss">wrong-target</span></div><div class="lab-task"><strong>Find Release after a reorder</strong><span class="hit">2.93 s</span><span class="hit">3.08 s</span><span class="hit">3.00 s</span></div><div class="lab-task"><strong>Preview a draft for Paris</strong><span class="hit">2.88 s</span><span class="hit">2.95 s</span><span class="hit">2.96 s</span></div>
+</details></section><section class="lab-score" data-size="4B" data-input="true" data-passed="18" data-attempts="18">
+<div class="lab-model">Qwen3-VL 4B <span>Images + hints</span></div>
+<div class="lab-count"><b>18<small> / 18</small></b><span>4.98 s · median success</span></div>
+<meter min="0" max="18" value="18" aria-label="Completed tasks"></meter>
+<details><summary>Inspect the six tasks</summary>
+<div class="lab-task"><strong>Review a receipt for 42</strong><span class="hit">5.25 s</span><span class="hit">7.07 s</span><span class="hit">4.99 s</span></div><div class="lab-task"><strong>Connect a rectangle to Output</strong><span class="hit">4.47 s</span><span class="hit">9.24 s</span><span class="hit">5.06 s</span></div><div class="lab-task"><strong>Find the meeting agenda</strong><span class="hit">3.56 s</span><span class="hit">3.48 s</span><span class="hit">7.51 s</span></div><div class="lab-task"><strong>Pin a file after loading</strong><span class="hit">4.96 s</span><span class="hit">9.09 s</span><span class="hit">4.89 s</span></div><div class="lab-task"><strong>Find Release after a reorder</strong><span class="hit">5.08 s</span><span class="hit">3.50 s</span><span class="hit">3.52 s</span></div><div class="lab-task"><strong>Preview a draft for Paris</strong><span class="hit">3.70 s</span><span class="hit">7.87 s</span><span class="hit">3.85 s</span></div>
+</details></section><section class="lab-score" data-size="2B" data-input="false" data-passed="12" data-attempts="18">
+<div class="lab-model">Qwen3-VL 2B <span>Images only</span></div>
+<div class="lab-count"><b>12<small> / 18</small></b><span>3.88 s · median success</span></div>
+<meter min="0" max="18" value="12" aria-label="Completed tasks"></meter>
+<details><summary>Inspect the six tasks</summary>
+<div class="lab-task"><strong>Review a receipt for 42</strong><span class="hit">4.92 s</span><span class="hit">4.41 s</span><span class="hit">4.30 s</span></div><div class="lab-task"><strong>Connect a rectangle to Output</strong><span class="miss">wrong-target</span><span class="miss">wrong-target</span><span class="miss">wrong-target</span></div><div class="lab-task"><strong>Find the meeting agenda</strong><span class="hit">3.42 s</span><span class="hit">3.46 s</span><span class="hit">3.42 s</span></div><div class="lab-task"><strong>Pin a file after loading</strong><span class="hit">3.45 s</span><span class="hit">3.45 s</span><span class="hit">3.46 s</span></div><div class="lab-task"><strong>Find Release after a reorder</strong><span class="miss">wrong-target</span><span class="miss">wrong-target</span><span class="miss">wrong-target</span></div><div class="lab-task"><strong>Preview a draft for Paris</strong><span class="hit">4.37 s</span><span class="hit">4.45 s</span><span class="hit">4.35 s</span></div>
+</details></section><section class="lab-score" data-size="4B" data-input="false" data-passed="14" data-attempts="18">
+<div class="lab-model">Qwen3-VL 4B <span>Images only</span></div>
+<div class="lab-count"><b>14<small> / 18</small></b><span>3.83 s · median success</span></div>
+<meter min="0" max="18" value="14" aria-label="Completed tasks"></meter>
+<details><summary>Inspect the six tasks</summary>
+<div class="lab-task"><strong>Review a receipt for 42</strong><span class="miss">unsupported-action</span><span class="hit">6.71 s</span><span class="hit">3.95 s</span></div><div class="lab-task"><strong>Connect a rectangle to Output</strong><span class="hit">4.74 s</span><span class="hit">4.70 s</span><span class="hit">4.71 s</span></div><div class="lab-task"><strong>Find the meeting agenda</strong><span class="miss">incomplete</span><span class="miss">incomplete</span><span class="miss">incomplete</span></div><div class="lab-task"><strong>Pin a file after loading</strong><span class="hit">3.72 s</span><span class="hit">3.69 s</span><span class="hit">3.64 s</span></div><div class="lab-task"><strong>Find Release after a reorder</strong><span class="hit">3.53 s</span><span class="hit">3.33 s</span><span class="hit">3.31 s</span></div><div class="lab-task"><strong>Preview a draft for Paris</strong><span class="hit">3.45 s</span><span class="hit">7.00 s</span><span class="hit">6.91 s</span></div>
+</details></section></div>
+ <div class="lab-copy"><p>Hints add visible button names, coordinates and input focus to the screenshot. The 2B result stayed at 12/18, but it found the moved row with hints and missed the delayed file. The 4B model finished 18/18 with hints and 14/18 without.</p>
+ <p>Times include the model’s final reply on successful attempts only. Different tasks can pass in each group. A wrong target, unsupported action or unfinished sequence counts as a failure. Repeating six layouts does not measure reliability across arbitrary apps.</p>
+ <h2>What ran locally</h2>
+ <p>OpenDive sent screenshots from a hidden 900 × 600 Electron test window to a local model. The test injected input into that window. It bypassed native Cua Driver input, voice, application startup and approvals.</p>
+ <p>Windows x64 10.0.26300 · i5-12600K · RTX 2080 8 GB · llama.cpp b13729 · Vulkan · Q4_K_M · mmproj Q8_0</p>
+ <p><a href="https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/tree/52d6c8ffea26cc873ac5ad116f8631268d7eb503">Qwen3-VL 2B</a> · 1956 MiB server RAM · 5848 MiB whole GPU</p><p><a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/tree/1cd86afb9a95c410a6038ab3b40d8b578c892266">Qwen3-VL 4B</a> · 3339 MiB server RAM · 7569 MiB whole GPU</p>
+ <p class="lab-note">Sampled peaks during the runs. RAM is the llama-server working set. GPU memory includes Windows and other processes. These values are not minimum requirements.</p>
+ <h2>Try your hardware</h2>
+ <p>Start a local vision server, follow the reproduction guide, then share the six anonymous task results. You can also run the fixture check without downloading a model.</p>
+ <div class="lab-links"><a href="../benchmarks/local-vision.json">Raw results ↓</a><a href="https://github.com/elreco/opendive/blob/main/docs/benchmarks/local-vision.md">Reproduction guide ↗</a><a href="https://github.com/elreco/opendive/issues/new?template=benchmark.yml">Share a run ↗</a><a href="../community/">More projects →</a></div></div></div></main>
+<footer class="wrap"><a class="brand" href="../"><img src="../sun.svg" width="32" height="32" alt="">OpenDive</a>
+<a href="../download/">Downloads</a>
+<a href="../guides/">Guides</a>
+<a href="../privacy/">Privacy</a>
+<a lang="fr" href="../fr/benchmarks/">Français</a>
+<a href="https://github.com/elreco/opendive">Star on GitHub ↗</a></footer>
+</body>
+</html>

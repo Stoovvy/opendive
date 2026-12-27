@@ -4,6 +4,17 @@ Connect a coding assistant to OpenDive over stdio. Request a screenshot, approve
 
 OpenDive is an open-source desktop MCP server for Windows, macOS and Linux. It lets an MCP client request a screenshot and a reviewed action through Cua Driver. The server runs locally over standard input and output. Your client can still send the approved screenshot to its model.
 
+## How do I connect Claude Code?
+
+Prepare the source checkout below first. Quit the desktop app. From your test project, replace the example path with the absolute path to the launcher. Use the [Claude Code stdio command](https://code.claude.com/docs/en/mcp).
+
+```sh
+claude mcp add --transport stdio opendive -- node "/path/to/opendive/bin/opendive.cjs" mcp
+claude mcp get opendive
+```
+
+Ask for `session_status` before sharing your screen. Use an isolated workspace with fictional data for your first test.
+
 ## When should you use desktop MCP?
 
 Use it when the question depends on a visible desktop window. For example, after exporting a file from a web app, does the installed viewer show the right page? For pure browser checks, a browser test can inspect elements and make repeatable assertions more directly. For a database write, check storage separately.
