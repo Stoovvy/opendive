@@ -34,7 +34,7 @@ async function test() {
     env: { ...process.env, DO_NOT_TRACK: "1" },
   };
   execFileSync(
-    client.exe,
+    client.browserSession("catalog").exe,
     ["cursor-theme", "inspect", client.themeFile],
     exeGuards,
   );
@@ -83,7 +83,7 @@ async function test() {
     "get_desktop_state",
     "get_window_state",
     "run_steps",
-    "verify_state",
+    "hover",
     "scroll",
     "set_agent_cursor",
     "get_agent_cursor_state",
@@ -114,7 +114,8 @@ async function test() {
       "allow_launch",
     ],
     get_browser_state: ["pid", "window_id"],
-    set_agent_cursor: ["enabled", "theme", "motion", "session"],
+    set_agent_cursor: ["enabled", "badge", "session"],
+    hover: ["scope", "x", "y"],
     press_key: ["key", "modifiers", "scope"],
     click: ["count", "button", "scope", "x", "y"],
     get_desktop_state: ["metadata_only"],
@@ -147,7 +148,7 @@ async function test() {
       .inputSchema.properties.metadata_only.enum.includes("display"),
   );
   assert(
-    tools.get("click").inputSchema.properties.button.enum.includes("none"),
+    tools.get("click").inputSchema.properties.button.enum.includes("left"),
   );
   const browser = client.browserSession("catalog");
   try {
@@ -180,10 +181,10 @@ async function test() {
   let cursor;
   for (let i = 0; i < 20; i++) {
     cursor = await state();
-    if (cursor.theme?.id === "app.opendive.halo") break;
+    if (cursor.enabled === true) break;
     await wait(100);
   }
-  assert.equal(cursor.theme?.id, "app.opendive.halo");
+  assert.equal(cursor.enabled, true);
   const display = await client.call(
     "get_desktop_state",
     { metadata_only: "display" },
@@ -196,7 +197,7 @@ async function test() {
       display.structuredContent?.height > 0,
   );
   assert(!display.content.some((block) => block.type === "image"));
-  console.log("Native theme, permissions and command catalog passed.");
+  console.log("Native cursor, permissions and command catalog passed.");
   const apps = await client.apps();
   console.log("Launchable apps", apps.length);
   for (const app of apps) assert.equal(typeof app.name, "string");

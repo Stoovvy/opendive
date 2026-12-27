@@ -64,10 +64,9 @@ function unpack(os, arch, runtime) {
   // A previous full SDK archive may still be cached in vendor. Check the
   // new archive itself for all helpers before using the staged directory.
   const prefix = exe.slice(0, exe.lastIndexOf("/") + 1);
-  const required =
-    os === "win32"
-      ? ["cua-cursor-theme.exe", "cua-driver-uia.exe"]
-      : ["cua-cursor-theme"];
+  const required = os === "win32" ? ["cua-driver-uia.exe"] : [];
+  if (runtime === browser)
+    required.push(os === "win32" ? "cua-cursor-theme.exe" : "cua-cursor-theme");
   if (os === "linux") required.push("wayland-helper/winrects@cua/extension.js");
   for (const helper of required)
     if (!entries.includes(prefix + helper))

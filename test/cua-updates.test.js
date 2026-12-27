@@ -70,9 +70,17 @@ test("driver help and the integration guide point to the bundled release", () =>
   const path = require("node:path");
   for (const file of ["app/studio-main.js", "docs/cua-driver.md"]) {
     const source = fs.readFileSync(path.resolve(__dirname, "..", file), "utf8");
-    const pins = [...source.matchAll(/cua-driver-rs-v(\d+\.\d+\.\d+)/g)];
+    const pins = [
+      ...source.matchAll(/cua-driver-rs-v(\d+\.\d+\.\d+)([^)"\s]*)/g),
+    ];
     assert(pins.length > 0, file);
-    for (const [, value] of pins) assert.equal(value, runtime.version, file);
+    const browser = require("../scripts/cua-browser-runtime.json");
+    for (const [, value, path] of pins)
+      assert.equal(
+        value,
+        path.endsWith("/cursor-themes.md") ? browser.version : runtime.version,
+        file,
+      );
   }
 });
 

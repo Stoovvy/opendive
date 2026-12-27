@@ -106,7 +106,7 @@ function instructions(target, reviewMode) {
     target.pid +
     " and window_id " +
     target.window_id +
-    ". Inspect controls first. Use names or fresh tokens. Never use global input or shortcuts. Compare every part of the original request with visible controls after each batch. Continue unfinished steps now. Inside run_steps, expect and wait_for need a name, role or text. For verify_state use element.selector.label_contains or role with exists:true or value_equals. Omit expect when unsure. Never guess a future label or enabled state. Only report an outcome present in the latest visible state. If evidence is missing, read the window again. Return the final observed status in your answer. Do not narrate future actions instead of executing them. If unsupported, explain and stop." +
+    ". Inspect controls first. Use fresh element tokens from this read. Never use global input or shortcuts. Compare every part of the original request with visible controls after each batch. Continue unfinished steps now. End a batch before a new control appears. Read get_window_state again to get fresh tokens. Never guess a future label or enabled state. Only report an outcome present in the latest visible state. If evidence is missing, read the window again. Return the final observed status in your answer. Do not narrate future actions instead of executing them. If unsupported, explain and stop." +
     reviewGuidance(reviewMode)
   );
 }
@@ -119,9 +119,9 @@ function nextStep(task, nativeDesktop = false) {
       ". Check the original goal against the new screen. Use current targets only. Drop obsolete steps, preserve user edits and ask if uncertain. Never replay sent input or claim a skipped action succeeded. "
     : "";
   const verify = task.interruptedInput
-    ? "A previous input was interrupted after dispatch. Check its effect with verify_state when available. Do not repeat it or assume it worked. "
+    ? "A previous input was interrupted after dispatch. Check its effect with get_window_state. Do not repeat it or assume it worked. "
     : needsVerification
-      ? "The target moved. A selection can open another step. Use the current controls to finish the original request. Never repeat sent input. Check the final effect with verify_state when available, otherwise look for visible confirmation. "
+      ? "The target moved. A selection can open another step. Use the current controls to finish the original request. Never repeat sent input. Check the final effect with get_window_state, otherwise look for visible confirmation. "
       : "";
   if (!steps?.length) return discarded + verify;
   const last = steps.at(-1);

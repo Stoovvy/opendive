@@ -39,7 +39,7 @@ For speech, check microphone access separately in **Settings → Permissions**. 
 
 ## How can I see the AI cursor?
 
-Under **Settings → Cursor**, enable **Show agent cursor** and choose a cursor theme. **Slower agent cursor** makes a path easier to follow. The indicator can disappear between actions. The system pointer can move, and a window can come to the front.
+Under **Settings → Cursor**, enable **Show agent cursor** to see Cua’s native indicator. In connected tabs, **Browser cursor theme** and **Slower browser cursor** let you adjust its appearance and speed. The indicator can disappear between actions. The system pointer can move, and a window can come to the front.
 
 ## Can I preview or change a request?
 

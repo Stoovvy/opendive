@@ -286,8 +286,6 @@ class Cua {
             "jpeg",
             "--image-quality",
             "75",
-            "--cursor-theme",
-            this.prefs().cuaTheme === "default" ? "cua.default" : sunset,
           ]
         : [
             "mcp",
@@ -348,11 +346,13 @@ class Cua {
       slow = false,
       cuaTheme = "sunset",
     } = this.prefs();
-    const style = JSON.stringify([showCursor, slow, cuaTheme]);
+    const style = this.browserMode
+      ? JSON.stringify([showCursor, slow, cuaTheme])
+      : String(showCursor);
     if (style === this.style) return;
     try {
       const options = { session: label, enabled: showCursor };
-      if (showCursor) {
+      if (showCursor && this.browserMode) {
         this.themeError = false;
         if (cuaTheme === "sunset") {
           try {
@@ -399,6 +399,7 @@ class Cua {
           });
         }
       } else {
+        if (showCursor) options.badge = { show_session_label: true };
         await this.request("set_agent_cursor", options);
       }
     } catch (e) {
