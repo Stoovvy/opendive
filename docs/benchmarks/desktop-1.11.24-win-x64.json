@@ -1,0 +1,708 @@
+{
+  "version": "1.11.24",
+  "revision": "e8d0053b8ea52b976c819ecd5aa57f36f13e4567",
+  "measuredOn": "2026-12-27",
+  "runs": [
+    {
+      "summary": {
+        "os": "win32",
+        "arch": "x64",
+        "osRelease": "10.0.26300",
+        "provider": "gemini",
+        "model": "gemini-4-live",
+        "suite": "standard",
+        "timeoutMs": 60000,
+        "warmups": 0,
+        "skipped": 0,
+        "passed": 48,
+        "total": 50
+      },
+      "rows": [
+        {
+          "id": 1,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1979,
+          "elapsedMs": 5438,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 2,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1657,
+          "elapsedMs": 4032,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 3,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1758,
+          "elapsedMs": 3387,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 4,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1499,
+          "elapsedMs": 3689,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 5,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1913,
+          "elapsedMs": 7039,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 6,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1230,
+          "elapsedMs": 4501,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 7,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1520,
+          "elapsedMs": 3753,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 8,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1545,
+          "elapsedMs": 5474,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 9,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1847,
+          "elapsedMs": 5290,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 10,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1268,
+          "elapsedMs": 3008,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 11,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 2037,
+          "elapsedMs": 7010,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 12,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 953,
+          "elapsedMs": 2483,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 13,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1425,
+          "elapsedMs": 5187,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 14,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1297,
+          "elapsedMs": 5362,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 15,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 984,
+          "elapsedMs": 4421,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 16,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1444,
+          "elapsedMs": 4995,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 17,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1461,
+          "elapsedMs": 3301,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 18,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1131,
+          "elapsedMs": 6179,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 19,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1259,
+          "elapsedMs": 3215,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 20,
+          "outcome": "incomplete",
+          "frames": 1,
+          "firstMs": null,
+          "elapsedMs": 3061,
+          "completed": 0,
+          "missed": 0
+        },
+        {
+          "id": 21,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 954,
+          "elapsedMs": 2907,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 22,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1367,
+          "elapsedMs": 4968,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 23,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1357,
+          "elapsedMs": 3366,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 24,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1457,
+          "elapsedMs": 3041,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 25,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 974,
+          "elapsedMs": 4346,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 26,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1056,
+          "elapsedMs": 4127,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 27,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1207,
+          "elapsedMs": 4777,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 28,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1449,
+          "elapsedMs": 5067,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 29,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 940,
+          "elapsedMs": 4676,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 30,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1151,
+          "elapsedMs": 4857,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 31,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1189,
+          "elapsedMs": 3003,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 32,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1505,
+          "elapsedMs": 5070,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 33,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1385,
+          "elapsedMs": 2968,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 34,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1183,
+          "elapsedMs": 5315,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 35,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 2679,
+          "elapsedMs": 7780,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 36,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1421,
+          "elapsedMs": 4793,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 37,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1064,
+          "elapsedMs": 4885,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 38,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1149,
+          "elapsedMs": 3034,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 39,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1077,
+          "elapsedMs": 3047,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 40,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1489,
+          "elapsedMs": 3261,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 41,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1117,
+          "elapsedMs": 3041,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 42,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1162,
+          "elapsedMs": 2935,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 43,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1166,
+          "elapsedMs": 4901,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 44,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1900,
+          "elapsedMs": 3595,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 45,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 967,
+          "elapsedMs": 5959,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 46,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1097,
+          "elapsedMs": 4901,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 47,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1411,
+          "elapsedMs": 6334,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 48,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1720,
+          "elapsedMs": 6026,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 49,
+          "outcome": "passed",
+          "frames": 3,
+          "firstMs": 1253,
+          "elapsedMs": 4718,
+          "completed": 2,
+          "missed": 0
+        },
+        {
+          "id": 50,
+          "outcome": "unsupported-action",
+          "frames": 1,
+          "firstMs": null,
+          "elapsedMs": 1038,
+          "completed": 0,
+          "missed": 0
+        }
+      ]
+    },
+    {
+      "summary": {
+        "os": "win32",
+        "arch": "x64",
+        "osRelease": "10.0.26300",
+        "provider": "chatgpt",
+        "model": "gpt-6.3-astra",
+        "suite": "standard",
+        "timeoutMs": 60000,
+        "warmups": 0,
+        "skipped": 0,
+        "passed": 3,
+        "total": 10
+      },
+      "rows": [
+        {
+          "id": 1,
+          "outcome": "wrong-result",
+          "frames": 5,
+          "firstMs": 9752,
+          "elapsedMs": 21739,
+          "completed": 2,
+          "missed": 2
+        },
+        {
+          "id": 2,
+          "outcome": "passed",
+          "frames": 4,
+          "firstMs": 7750,
+          "elapsedMs": 19576,
+          "completed": 2,
+          "missed": 1
+        },
+        {
+          "id": 3,
+          "outcome": "passed",
+          "frames": 4,
+          "firstMs": 6809,
+          "elapsedMs": 21914,
+          "completed": 2,
+          "missed": 1
+        },
+        {
+          "id": 4,
+          "outcome": "incomplete",
+          "frames": 3,
+          "firstMs": 6928,
+          "elapsedMs": 12039,
+          "completed": 1,
+          "missed": 1
+        },
+        {
+          "id": 5,
+          "outcome": "incomplete",
+          "frames": 2,
+          "firstMs": 7388,
+          "elapsedMs": 10192,
+          "completed": 1,
+          "missed": 0
+        },
+        {
+          "id": 6,
+          "outcome": "incomplete",
+          "frames": 2,
+          "firstMs": 8935,
+          "elapsedMs": 11123,
+          "completed": 1,
+          "missed": 0
+        },
+        {
+          "id": 7,
+          "outcome": "wrong-target",
+          "frames": 2,
+          "firstMs": 6771,
+          "elapsedMs": 10241,
+          "completed": 1,
+          "missed": 0
+        },
+        {
+          "id": 8,
+          "outcome": "passed",
+          "frames": 4,
+          "firstMs": 6656,
+          "elapsedMs": 22008,
+          "completed": 2,
+          "missed": 1
+        },
+        {
+          "id": 9,
+          "outcome": "incomplete",
+          "frames": 2,
+          "firstMs": 6957,
+          "elapsedMs": 9750,
+          "completed": 1,
+          "missed": 0
+        },
+        {
+          "id": 10,
+          "outcome": "incomplete",
+          "frames": 3,
+          "firstMs": 7575,
+          "elapsedMs": 14339,
+          "completed": 1,
+          "missed": 1
+        }
+      ]
+    }
+  ],
+  "selectedWindow": {
+    "provider": "chatgpt",
+    "model": "gpt-6.3-astra",
+    "driver": "0.87.0",
+    "scenario": "move",
+    "rows": [
+      {
+        "id": 1,
+        "elapsedMs": 22884,
+        "reordered": true,
+        "clicks": [
+          "Invoice Q4",
+          "Move to archive"
+        ],
+        "matched": true,
+        "status": "Reply received",
+        "passed": true
+      },
+      {
+        "id": 2,
+        "elapsedMs": 25979,
+        "reordered": true,
+        "clicks": [
+          "Design sync",
+          "Join later"
+        ],
+        "matched": true,
+        "status": "Reply received",
+        "passed": true
+      },
+      {
+        "id": 3,
+        "elapsedMs": 40231,
+        "reordered": true,
+        "clicks": [
+          "Sketches"
+        ],
+        "matched": false,
+        "status": "Check result",
+        "passed": false
+      },
+      {
+        "id": 4,
+        "elapsedMs": 23713,
+        "reordered": true,
+        "clicks": [
+          "Keys",
+          "Queue"
+        ],
+        "matched": true,
+        "status": "Reply received",
+        "passed": true
+      },
+      {
+        "id": 5,
+        "elapsedMs": 24697,
+        "reordered": true,
+        "clicks": [
+          "Fix scrolling",
+          "Start work"
+        ],
+        "matched": false,
+        "status": "Reply received",
+        "passed": false
+      },
+      {
+        "id": 6,
+        "elapsedMs": 18395,
+        "reordered": true,
+        "clicks": [
+          "Taxi",
+          "Add to report"
+        ],
+        "matched": true,
+        "status": "Reply received",
+        "passed": true
+      },
+      {
+        "id": 7,
+        "elapsedMs": 26396,
+        "reordered": true,
+        "clicks": [
+          "Roadmap",
+          "Open preview"
+        ],
+        "matched": true,
+        "status": "Reply received",
+        "passed": true
+      },
+      {
+        "id": 8,
+        "elapsedMs": 24773,
+        "reordered": true,
+        "clicks": [
+          "Sasha",
+          "Mute notifications"
+        ],
+        "matched": true,
+        "status": "Reply received",
+        "passed": true
+      },
+      {
+        "id": 9,
+        "elapsedMs": 26809,
+        "reordered": true,
+        "clicks": [
+          "Prague",
+          "Add to library"
+        ],
+        "matched": true,
+        "status": "Reply received",
+        "passed": true
+      },
+      {
+        "id": 10,
+        "elapsedMs": 20899,
+        "reordered": true,
+        "clicks": [
+          "Reference",
+          "Bookmark"
+        ],
+        "matched": true,
+        "status": "Reply received",
+        "passed": true
+      }
+    ]
+  }
+}
