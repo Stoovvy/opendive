@@ -118,6 +118,16 @@
 <details><summary>Inspect the six tasks</summary>
 <div class="lab-task"><strong>Review a receipt for 42</strong><span class="miss">unsupported-action</span><span class="hit">6.71 s</span><span class="hit">3.95 s</span></div><div class="lab-task"><strong>Connect a rectangle to Output</strong><span class="hit">4.74 s</span><span class="hit">4.70 s</span><span class="hit">4.71 s</span></div><div class="lab-task"><strong>Find the meeting agenda</strong><span class="miss">incomplete</span><span class="miss">incomplete</span><span class="miss">incomplete</span></div><div class="lab-task"><strong>Pin a file after loading</strong><span class="hit">3.72 s</span><span class="hit">3.69 s</span><span class="hit">3.64 s</span></div><div class="lab-task"><strong>Find Release after a reorder</strong><span class="hit">3.53 s</span><span class="hit">3.33 s</span><span class="hit">3.31 s</span></div><div class="lab-task"><strong>Preview a draft for Paris</strong><span class="hit">3.45 s</span><span class="hit">7.00 s</span><span class="hit">6.91 s</span></div>
 </details></section></div>
+ <section class="lab-copy lab-outcome-guide" aria-labelledby="benchmark-outcome-guide-title">
+<h2 id="benchmark-outcome-guide-title">What do these failure labels mean?</h2>
+<dl>
+<dt><code>wrong-target</code></dt>
+<dd>A click selected a different target from the expected step. <strong>Example:</strong> The task expected “Settings,” but the run clicked “Help.”</dd>
+<dt><code>incomplete</code></dt>
+<dd>The task did not finish its expected sequence or show the final confirmation. <strong>Example:</strong> It made the first of two required selections, then stopped.</dd>
+<dt><code>unsupported-action</code></dt>
+<dd>This fixture accepts up to six clicks with valid screen coordinates, and no other action types. <strong>Example:</strong> The run tried to type or sent a seventh click. This label describes the fixture’s limit, not what OpenDive can do.</dd>
+</dl></section>
  <div class="lab-copy"><p>Hints add visible button names, coordinates and input focus to the screenshot. The 2B result stayed at 12/18, but it found the moved row with hints and missed the delayed file. The 4B model finished 18/18 with hints and 14/18 without.</p>
  <p>Times include the model’s final reply on successful attempts only. Different tasks can pass in each group. A wrong target, unsupported action or unfinished sequence counts as a failure. Repeating six layouts does not measure reliability across arbitrary apps.</p>
  <h2>What ran locally</h2>

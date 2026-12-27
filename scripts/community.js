@@ -56,6 +56,18 @@ ${groups.map((runs, i) => `<div class="lab-task"><strong>${tasks[i][+fr]}</stron
     )
     .join("")}</div>`;
 }
+function outcomeGlossary(t) {
+  return `<section class="lab-copy lab-outcome-guide" aria-labelledby="benchmark-outcome-guide-title">
+<h2 id="benchmark-outcome-guide-title">${t("What do these failure labels mean?", "Que signifient ces libellés d’échec ?")}</h2>
+<dl>
+<dt><code>wrong-target</code></dt>
+<dd>${t("A click selected a different target from the expected step.", "Un clic a sélectionné une autre cible que celle prévue.")} <strong>${t("Example:", "Exemple :")}</strong> ${t("The task expected “Settings,” but the run clicked “Help.”", "La tâche attendait « Paramètres », mais le test a cliqué sur « Aide ».")}</dd>
+<dt><code>incomplete</code></dt>
+<dd>${t("The task did not finish its expected sequence or show the final confirmation.", "Le scénario n’a pas terminé la séquence prévue ou n’a pas affiché la confirmation finale.")} <strong>${t("Example:", "Exemple :")}</strong> ${t("It made the first of two required selections, then stopped.", "Il a fait la première de deux sélections requises, puis s’est arrêté.")}</dd>
+<dt><code>unsupported-action</code></dt>
+<dd>${t("This fixture accepts up to six clicks with valid screen coordinates, and no other action types.", "Ce scénario accepte jusqu’à six clics avec des coordonnées d’écran valides, et aucun autre type d’action.")} <strong>${t("Example:", "Exemple :")}</strong> ${t("The run tried to type or sent a seventh click. This label describes the fixture’s limit, not what OpenDive can do.", "Le test a essayé de saisir du texte ou a envoyé un septième clic. Ce libellé décrit la limite du scénario, pas ce qu’OpenDive peut faire.")}</dd>
+</dl></section>`;
+}
 function build({ render, repo, base }) {
   for (const fr of [false, true]) {
     const t = (en, frText) => (fr ? frText : en);
@@ -106,6 +118,7 @@ function build({ render, repo, base }) {
  <figcaption>${t("2B with hints · Separate replay, slowed down with click markers. The test deliberately withholds the first click.", "2B avec indices · Prise distincte, ralentie avec repères de clics. Le test bloque volontairement le premier clic.")}</figcaption></figure></div>
  <h2>${t("Completed tasks", "Tâches réussies")}</h2>
  ${comparison(fr, t)}
+ ${outcomeGlossary(t)}
  <div class="lab-copy"><p>${t("Hints add visible button names, coordinates and input focus to the screenshot. The 2B result stayed at 12/18, but it found the moved row with hints and missed the delayed file. The 4B model finished 18/18 with hints and 14/18 without.", "Les indices ajoutent le nom et les coordonnées des boutons visibles ainsi que l’état du champ actif. Le 2B reste à 12/18 mais retrouve la ligne déplacée avec les indices et rate le fichier retardé. Le 4B réussit 18/18 avec les indices et 14/18 sans.")}</p>
  <p>${t("Times include the model’s final reply on successful attempts only. Different tasks can pass in each group. A wrong target, unsupported action or unfinished sequence counts as a failure. Repeating six layouts does not measure reliability across arbitrary apps.", "Les durées comprennent la réponse finale sur les essais réussis. Les tâches réussies peuvent varier selon le groupe. Une cible incorrecte, une action non prise en charge ou un parcours incomplet comptent comme un échec. Six scénarios répétés ne suffisent pas à prédire les performances dans toutes les applications.")}</p>
  <h2>${t("What ran locally", "Le matériel et le protocole")}</h2>
