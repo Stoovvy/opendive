@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  --ui-font: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--ui-font);
+}

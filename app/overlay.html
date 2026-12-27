@@ -9,12 +9,6 @@
     />
     <link rel="stylesheet" href="label.css" />
     <style>
-      @font-face {
-        font-family: "DM Sans";
-        src: url("../assets/dm-sans.woff2") format("woff2");
-        font-weight: 100 1000;
-        font-display: optional;
-      }
       body {
         margin: 0;
         overflow: hidden;
@@ -74,7 +68,7 @@
         color: #fffaf4;
         border: 2px solid var(--ink, #ff9854);
         border-radius: 50%;
-        font: 700 16px/26px system-ui;
+        font: 700 16px/26px var(--ui-font);
         text-align: center;
       }
       .guide.label svg {
@@ -132,11 +126,7 @@
         border: 1px solid rgba(255, 255, 255, 0.12);
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
         color: #fff8f1;
-        font:
-          500 16px/23px "DM Sans",
-          "Segoe UI",
-          system-ui,
-          sans-serif;
+        font: 500 16px/23px var(--ui-font);
         text-align: center;
         text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
         pointer-events: none;

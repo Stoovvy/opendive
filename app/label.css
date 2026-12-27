@@ -1,3 +1,5 @@
+@import url("typography.css");
+
 .number {
   width: 32px;
   height: 28px;
@@ -6,7 +8,7 @@
   border: 2px solid white;
   border-radius: 9px;
   color: white;
-  font: 700 16px/24px system-ui;
+  font: 700 16px/24px var(--ui-font);
   font-variant-numeric: tabular-nums;
   text-align: center;
   box-shadow: 0 1px 3px #351d2caa;
@@ -39,7 +41,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  font: 600 17px/1.4 system-ui;
+  font: 600 17px/1.4 var(--ui-font);
   color: white;
   border-radius: 14px;
   padding: 8px 14px;

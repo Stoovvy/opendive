@@ -163,7 +163,7 @@
   }
 }
 
-/* Native frame supplies the title and close button in the standalone view. */
+/* Only Windows uses an overlay. Other platforms keep their own title bar. */
 .preferences main:has(#settings:not([hidden])) {
   margin: 0;
   border: 0;
@@ -175,9 +175,40 @@
 .preferences #settings.workspace {
   height: 100vh;
   max-height: 100vh;
-  grid-template-rows: 0 minmax(0, 1fr) auto auto;
+  --caption-height: env(titlebar-area-height, 0px);
+  grid-template-rows: var(--caption-height) minmax(0, 1fr) auto auto;
 }
 .preferences #settings.workspace header {
+  height: var(--caption-height);
+  overflow: hidden;
+  flex-wrap: nowrap;
+  gap: 9px;
+  padding: 0;
+  padding-left: calc(env(titlebar-area-x, 0px) + 16px);
+  padding-right: calc(
+    100% - env(titlebar-area-width, 100%) - env(titlebar-area-x, 0px) + 16px
+  );
+  background: var(--companion-background);
+  border: 0;
+  box-shadow: inset 0 -1px var(--line);
+  font-size: 14px;
+  letter-spacing: -0.25px;
+}
+.preferences #settings.workspace header img {
+  width: 24px;
+  margin: 0;
+}
+.preferences #settings.workspace header div {
+  min-width: 0;
+}
+.preferences #settings.workspace header strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 650;
+}
+.preferences #settings.workspace header :is(small, button) {
   display: none;
 }
 .preferences #settings.workspace > :is(section, footer, #setupError) {
@@ -205,7 +236,7 @@
 }
 @media (max-width: 640px) {
   .preferences #settings.workspace {
-    grid-template-rows: 0 auto minmax(0, 1fr) auto auto;
+    grid-template-rows: var(--caption-height) auto minmax(0, 1fr) auto auto;
   }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {

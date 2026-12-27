@@ -10,11 +10,8 @@ body {
   border: 1px solid var(--line);
   background: var(--companion-background);
   color: var(--ink);
-  font:
-    14px/1.5 "DM Sans",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
 }
 header,
 footer {

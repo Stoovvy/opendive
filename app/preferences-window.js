@@ -1,10 +1,14 @@
-const { BrowserWindow } = require("electron");
+const { BrowserWindow, nativeTheme, systemPreferences } = require("electron");
 const path = require("node:path");
 const os = require("node:os");
 
-// Use the OS frame for dragging, resizing, close shortcuts and accessibility.
-// Apply materials only to this rectangular surface, not the transparent corners
-// of the floating bar or the mouse-transparent overlay.
+// Paint the whole strip in CSS, including the area behind Electron's buttons.
+function captionSymbols() {
+  if (nativeTheme.shouldUseHighContrastColors)
+    return systemPreferences.getColor("window-text");
+  return nativeTheme.shouldUseDarkColors ? "#fff8f1" : "#301d2a";
+}
+
 module.exports = function preferencesWindow(bar, screen, title) {
   const area = screen.getDisplayMatching(bar.getBounds()).workArea;
   const width = Math.min(780, area.width);
@@ -19,6 +23,14 @@ module.exports = function preferencesWindow(bar, screen, title) {
     minHeight: Math.min(420, height),
     show: false,
     autoHideMenuBar: true,
+    ...(process.platform === "win32" && {
+      titleBarStyle: "hidden",
+      titleBarOverlay: {
+        height: 44,
+        color: "#00000000",
+        symbolColor: captionSymbols(),
+      },
+    }),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       sandbox: true,
@@ -26,6 +38,12 @@ module.exports = function preferencesWindow(bar, screen, title) {
     },
   });
   win.setMenu(null);
+  if (process.platform === "win32") {
+    const updateCaption = () =>
+      win.setTitleBarOverlay({ symbolColor: captionSymbols() });
+    nativeTheme.on("updated", updateCaption);
+    win.once("closed", () => nativeTheme.off("updated", updateCaption));
+  }
   win.setContentProtection(true);
   win.on("page-title-updated", (event) => event.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
