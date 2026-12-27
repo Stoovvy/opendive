@@ -2,7 +2,7 @@
 
 Use the expanded, idle command bar in standard desktop mode after setup. Start with an empty field and no reply playing. No account is needed. If setup is open, press Escape. Leave the microphone off.
 
-Begin with the caret in the Command field. If focus is elsewhere, press Shift+Tab until the sun button, named Preferences, is focused.
+Begin with the caret in the Command field. If focus is elsewhere, press Shift+Tab until the sun button, named Preferences, is focused. Then press Tab once to reach Command.
 
 | Keys                                              | Expected focus and result                                                                  |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
