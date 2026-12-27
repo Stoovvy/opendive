@@ -65,7 +65,7 @@ function outcomeGlossary(t) {
 <dt><code>incomplete</code></dt>
 <dd>${t("The task did not finish its expected sequence or show the final confirmation.", "Le scénario n’a pas terminé la séquence prévue ou n’a pas affiché la confirmation finale.")} <strong>${t("Example:", "Exemple :")}</strong> ${t("It made the first of two required selections, then stopped.", "Il a fait la première de deux sélections requises, puis s’est arrêté.")}</dd>
 <dt><code>unsupported-action</code></dt>
-<dd>${t("This fixture accepts up to six clicks with valid screen coordinates, and no other action types.", "Ce scénario accepte jusqu’à six clics avec des coordonnées d’écran valides, et aucun autre type d’action.")} <strong>${t("Example:", "Exemple :")}</strong> ${t("The run tried to type or sent a seventh click. This label describes the fixture’s limit, not what OpenDive can do.", "Le test a essayé de saisir du texte ou a envoyé un septième clic. Ce libellé décrit la limite du scénario, pas ce qu’OpenDive peut faire.")}</dd>
+<dd>${t("An action was outside what this task accepted at that step, or the run reached its action limit.", "Une action n’était pas autorisée par cette tâche à cette étape, ou le test a atteint sa limite d’actions.")} <strong>${t("Example:", "Exemple :")}</strong> ${t("The task expected a button click, but the run tried to scroll. This is a limit of the benchmark fixture, not a limit on what OpenDive can do.", "La tâche attendait un clic sur un bouton, mais le test a essayé de faire défiler l’écran. Cette limite appartient au scénario de test, pas aux capacités d’OpenDive.")}</dd>
 </dl></section>`;
 }
 function build({ render, repo, base }) {

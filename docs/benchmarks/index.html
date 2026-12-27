@@ -126,7 +126,7 @@
 <dt><code>incomplete</code></dt>
 <dd>The task did not finish its expected sequence or show the final confirmation. <strong>Example:</strong> It made the first of two required selections, then stopped.</dd>
 <dt><code>unsupported-action</code></dt>
-<dd>This fixture accepts up to six clicks with valid screen coordinates, and no other action types. <strong>Example:</strong> The run tried to type or sent a seventh click. This label describes the fixture’s limit, not what OpenDive can do.</dd>
+<dd>An action was outside what this task accepted at that step, or the run reached its action limit. <strong>Example:</strong> The task expected a button click, but the run tried to scroll. This is a limit of the benchmark fixture, not a limit on what OpenDive can do.</dd>
 </dl></section>
  <div class="lab-copy"><p>Hints add visible button names, coordinates and input focus to the screenshot. The 2B result stayed at 12/18, but it found the moved row with hints and missed the delayed file. The 4B model finished 18/18 with hints and 14/18 without.</p>
  <p>Times include the model’s final reply on successful attempts only. Different tasks can pass in each group. A wrong target, unsupported action or unfinished sequence counts as a failure. Repeating six layouts does not measure reliability across arbitrary apps.</p>

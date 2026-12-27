@@ -206,9 +206,9 @@ const attr = (node, name) =>
   node.attrs.find((entry) => entry.name === name)?.value;
 const hasClass = (node, name) =>
   (attr(node, "class") || "").split(/\s+/).includes(name);
-for (const [url, exampleLabel] of [
-  [base + "benchmarks/", "Example:"],
-  [base + "fr/benchmarks/", "Exemple :"],
+for (const [url, exampleLabel, requiredPhrases] of [
+  [base + "benchmarks/", "Example:", ["at that step", "action limit"]],
+  [base + "fr/benchmarks/", "Exemple :", ["à cette étape", "limite d’actions"]],
 ]) {
   const html = pages.get(url)?.html;
   assert(html, "Missing benchmark results page: " + url);
@@ -230,6 +230,12 @@ for (const [url, exampleLabel] of [
     assert(
       pageText(definition).includes(exampleLabel),
       url + " needs a plain-language example for each label",
+    );
+  const unsupportedText = pageText(definitions[2]).toLowerCase();
+  for (const phrase of requiredPhrases)
+    assert(
+      unsupportedText.includes(phrase),
+      url + " needs to explain the current-step and action-limit conditions",
     );
 }
 const play = elements.find((node) => hasClass(node, "dp-play"));

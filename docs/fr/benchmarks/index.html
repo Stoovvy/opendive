@@ -126,7 +126,7 @@
 <dt><code>incomplete</code></dt>
 <dd>Le scénario n’a pas terminé la séquence prévue ou n’a pas affiché la confirmation finale. <strong>Exemple :</strong> Il a fait la première de deux sélections requises, puis s’est arrêté.</dd>
 <dt><code>unsupported-action</code></dt>
-<dd>Ce scénario accepte jusqu’à six clics avec des coordonnées d’écran valides, et aucun autre type d’action. <strong>Exemple :</strong> Le test a essayé de saisir du texte ou a envoyé un septième clic. Ce libellé décrit la limite du scénario, pas ce qu’OpenDive peut faire.</dd>
+<dd>Une action n’était pas autorisée par cette tâche à cette étape, ou le test a atteint sa limite d’actions. <strong>Exemple :</strong> La tâche attendait un clic sur un bouton, mais le test a essayé de faire défiler l’écran. Cette limite appartient au scénario de test, pas aux capacités d’OpenDive.</dd>
 </dl></section>
  <div class="lab-copy"><p>Les indices ajoutent le nom et les coordonnées des boutons visibles ainsi que l’état du champ actif. Le 2B reste à 12/18 mais retrouve la ligne déplacée avec les indices et rate le fichier retardé. Le 4B réussit 18/18 avec les indices et 14/18 sans.</p>
  <p>Les durées comprennent la réponse finale sur les essais réussis. Les tâches réussies peuvent varier selon le groupe. Une cible incorrecte, une action non prise en charge ou un parcours incomplet comptent comme un échec. Six scénarios répétés ne suffisent pas à prédire les performances dans toutes les applications.</p>
