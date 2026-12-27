@@ -9,14 +9,34 @@ const { spawn } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const { createInterface } = require("node:readline");
 const { homedir, tmpdir } = require("node:os");
-const { join, dirname, delimiter } = require("node:path");
-const { existsSync, realpathSync } = require("node:fs");
+const { join, dirname, delimiter, resolve } = require("node:path");
+const { existsSync, readFileSync, realpathSync } = require("node:fs");
 const { tool, validate, maxSteps, LocalCommands } = require("./commands");
 const { ready, transcribe } = require("./local-services");
 const { instructions } = require("./realtime");
 const { Speech, noTranscript, beginUtterance } = require("./speech");
 const { takeProviderEnvironment } = require("./providers");
 const turnTimeout = 90000;
+
+// npm and pnpm on Windows install a codex.cmd shim that runs bin\codex.js with
+// Node. pnpm keeps the package outside the shim folder, so read the target
+// from the shim and accept only the Codex package entry point.
+function shimTarget(dir) {
+  let text;
+  try {
+    text = readFileSync(join(dir, "codex.cmd"), "utf8");
+  } catch {
+    return;
+  }
+  for (const [, path] of text.matchAll(/"%~?dp0%?\\?([^"%]*codex\.js)"/gi)) {
+    const file = resolve(dir, path);
+    if (
+      /[\\/]@openai[\\/]codex[\\/]bin[\\/]codex\.js$/i.test(file) &&
+      existsSync(file)
+    )
+      return file;
+  }
+}
 
 function command() {
   const win = process.platform === "win32";
@@ -43,6 +63,11 @@ function command() {
     }
     const js = join(dir, "node_modules", "@openai", "codex", "bin", "codex.js");
     if (win && existsSync(js)) return ["node.exe", [js]];
+    const target = win && shimTarget(dir);
+    if (target) {
+      const node = join(dir, "node.exe");
+      return [existsSync(node) ? node : "node.exe", [target]];
+    }
   }
   throw Error(
     "Install Codex CLI, then reopen Settings and sign in with ChatGPT.",
