@@ -81,9 +81,11 @@ const {
   modelSettings,
   credentials,
   readKey,
+  deepseekCatalogKey,
   saveConfig,
   codexModels,
   liveModels,
+  realtimeModels,
   replyVoices,
   replyVoice,
   defaults,
@@ -1119,6 +1121,8 @@ function settings() {
     fallbackProvider: availableKey(config, providerEnv) || "gemini",
     defaults,
     models: modelSettings(config, providerEnv),
+    savedModels: Object.keys(config.models || {}),
+    realtimeModels,
     liveModels,
     credentials: credentials(config, providerEnv),
     customBaseUrl: config.customBaseUrl || "",
@@ -1165,12 +1169,14 @@ function settings() {
     permissions: permissionState(),
   };
 }
-setupHandler("gatewayModels", async (_, id) => {
+setupHandler("gatewayModels", async (_, id, draft) => {
   const list = {
     trustedrouter: trustedRouterModels,
     vercel: gatewayModels,
     deepseek: async () =>
-      deepseekModels(readKey("deepseek", config, safeStorage, providerEnv)),
+      deepseekModels(
+        deepseekCatalogKey(draft, config, safeStorage, providerEnv),
+      ),
   }[id];
   const [models, speech] = await Promise.all([
     list ? list().catch(() => []) : [],
@@ -1183,7 +1189,7 @@ setupHandler("gatewayModels", async (_, id) => {
 });
 let routerList;
 setupHandler("routerModels", async () => {
-  routerList = await catalog();
+  routerList = await catalog().catch(() => []);
   return routerList;
 });
 const openMicrophone = () =>
@@ -3081,12 +3087,16 @@ setupHandler("getKey", (_, id) => {
     return shell.openExternal("https://platform.openai.com/api-keys");
 });
 setupHandler("save", (event, prefs) => {
+  if (targetWindow && ["ollama", "studio", "minicpm"].includes(prefs.provider))
+    throw Error(
+      "Background window · Choose a connection with native tool support.",
+    );
   const next = saveConfig(config, prefs, safeStorage, providerEnv);
   next.holdToTalk = !!driver.talkHeld && !mcpMode && prefs.holdToTalk === true;
   next.appNotes = appNotes.save(config, next, prefs.appNotes);
   if (prefs.provider === "openrouter") {
     const entry = routerList?.find((m) => m.id === prefs.model);
-    next.routerAudio = entry?.audio ?? prefs.model === defaults.openrouter;
+    next.routerAudio = entry?.audio === true;
     // Do not carry consent to send microphone clips across a change of voice path.
     if (
       prefs.model === config.models?.openrouter &&

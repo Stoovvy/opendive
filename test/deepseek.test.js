@@ -5,6 +5,7 @@ const {
   availableKey,
   saveConfig,
   readKey,
+  deepseekCatalogKey,
   credentials,
   defaults,
 } = require("../app/providers");
@@ -164,6 +165,20 @@ test("model list keeps only image models and sends the key", async () => {
   );
 });
 
+test("DeepSeek discovery checks a draft key without replacing a saved one", () => {
+  const saved = { deepseekSecret: Buffer.from("previous").toString("base64") };
+  assert.equal(deepseekCatalogKey("sk-new", saved, storage, {}), "sk-new");
+  assert.equal(deepseekCatalogKey("", saved, storage, {}), "previous");
+  assert.throws(
+    () => deepseekCatalogKey("sk-proj-wrong", saved, storage, {}),
+    /OpenAI/,
+  );
+  assert.throws(
+    () =>
+      deepseekCatalogKey("sk-new", saved, storage, { DEEPSEEK_API_KEY: "set" }),
+    /environment/,
+  );
+});
 test("DeepSeek saves its own key and rejects keys for other services", () => {
   const prefs = {
     provider: "deepseek",

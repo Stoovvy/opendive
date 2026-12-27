@@ -160,7 +160,13 @@ test("Ollama and Studio still check the model and return ordinary text without a
           return Response.json({ capabilities: ["vision"] });
         if (url.endsWith("/v1/models"))
           return Response.json({
-            data: [{ owned_by: "monstarx-studio", id: "sample:vision" }],
+            data: [
+              {
+                owned_by: "monstarx-studio",
+                id: "sample:vision",
+                capabilities: { vision: true },
+              },
+            ],
           });
         const body = JSON.parse(options.body);
         assert.equal("format" in body, false);

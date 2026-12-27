@@ -12,14 +12,14 @@ Once the models are downloaded, all of these routes can run with the internet di
 2. Run `ollama pull qwen3-vl:2b-instruct`. This was the quickest model in my [pointing test](latency.md#local-models).
 3. Open **Settings → Connection** in OpenDive. Select **Ollama**, choose the installed model, and save. Try `point to the mute button` while the call controls are visible. This phrasing draws a label. It won’t click a guessed coordinate.
 
-OpenDive checks the model’s local metadata and vision support before sending an image. A text-only model, a cloud tag or an alias that points to a remote model won’t work. For speech, add Whisper below.
+OpenDive checks [Ollama’s model metadata](https://docs.ollama.com/api/show) during discovery and before sending an image. The picker excludes text-only models, cloud tags and aliases that point to remote models. Refresh after installing a model. Local models return [structured actions](https://docs.ollama.com/capabilities/structured-outputs) for Cua Driver, so they can work without native tool calls. For speech, add Whisper below.
 
 I’d try [Qwen3-VL 2B Instruct](https://ollama.com/library/qwen3-vl:2b-instruct) first. It placed the marker inside all seven controls in my [screenshot test](latency.md#pointing-at-controls). [4B Instruct](https://ollama.com/library/qwen3-vl:4b-instruct) matched that result and took longer. Gemma 3 4B found one of seven. Check the labels in your own apps before asking a model to click. These results cover seven images and say little about longer tasks.
 
 ## MonstarX Studio
 
 1. Open [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) on Mac or Windows. Load a model that accepts pictures. I tested **Qwen4 35B-A3B 4-bit** on Apple silicon. Leave network sharing off.
-2. Keep the local API on port `8080`. In OpenDive choose **MonstarX Studio** and refresh the list. Check that you see the model you loaded. If you change models in Studio, refresh here too.
+2. Keep the local API on port `8080`. In OpenDive choose **MonstarX Studio** and refresh the list. Studio must report `capabilities.vision: true` for the loaded model. If the field is missing, update Studio. If you change models in Studio, refresh here too.
 3. Save and try `highlight the Save button`. For a first test, use a window with sample data.
 
 For fast responses, keep Qwen4 in memory if it fits. In the latest Studio source the 10 GB Memory Saver preset can also read screenshots with compatible Qwen4 weights. It was much slower on my Mac. The 5 GB preset is for text. With Studio 0.6.0, switch Memory Saver off for images.

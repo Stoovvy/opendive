@@ -47,7 +47,7 @@ Type a request or tap the microphone in the [desktop companion](docs/desktop-com
 **Optional live video** · With ChatGPT selected, enable **GPT-Live 1.2** under **Settings → Voice & language** for continuous main-screen video and two-way voice. Start manually with the microphone. This preview requires a separately billed OpenAI API key. [How sharing and actions work](https://elreco.github.io/opendive/guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt).
 
 1. **Try the bar.** Choose **Skip for now**, enter `label Hello` and press Enter. Try `open downloads`. Both work without an account.
-2. **Choose a connection** for a request like “Where is the export button?” Open **Settings → Connection**, select a model and check **Permissions** before speaking.
+2. **Choose a connection** for a request like “Where is the export button?” Open **Settings → Connection**, select a model and check **Permissions** before speaking. The picker uses each provider’s capabilities. If a catalog is empty, refresh it. For DeepSeek, enter your key before refreshing. Only a custom OpenAI-compatible endpoint takes an unverified model ID.
 3. **Preview an action.** Select **Dry run** and ask for a change. Check the first proposed steps, then switch to **Drive** to send input. OpenDive automatically offers [native Cua tools](docs/cua-driver.md#native-sequences) to compatible models.
 
 ![Preview a proposed action in the OpenDive bar](docs/screenshots/simulation.png)
