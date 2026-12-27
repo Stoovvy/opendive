@@ -233,7 +233,32 @@ const cua = new Cua(
   () => config,
 );
 const { LiveTools, liveTool } = require("./cua-live");
-const liveTools = new LiveTools(cua.liveSession());
+// Window pixels must come from the same foreground window and display the
+// user already shares. Background and scoped sessions retain their own paths.
+const windowImages = process.platform === "win32";
+const liveTools = new LiveTools(
+  cua.liveSession({ foreground: windowImages }),
+  windowImages
+    ? (pid, id) => {
+        const handle = driver.active();
+        const target = driver.windowTarget(handle);
+        if (!target || target.pid !== pid || target.window_id !== id)
+          return false;
+        const bounds = driver.windowBounds(handle);
+        if (!bounds) return false;
+        const area = screen.screenToDipRect(null, bounds);
+        const b = primary().bounds;
+        return (
+          area.x >= b.x &&
+          area.y >= b.y &&
+          area.x + area.width <= b.x + b.width &&
+          area.y + area.height <= b.y + b.height
+        );
+      }
+    : undefined,
+  windowImages ? withWindowInput : undefined,
+  (frame) => nativeImage.createFromDataURL(frame).getSize(),
+);
 const web = require("./browser");
 const browserAccess = new web.Access(
   cua,
@@ -451,6 +476,7 @@ function allowRevision(text) {
   ui("editable", true);
 }
 function endTask(state) {
+  liveTools.reset();
   if (journal.active)
     journal.active.hint = workspace.diagnostic({
       ...journal.active,
@@ -1426,6 +1452,31 @@ function watchEscape() {
     });
 }
 
+// Windows delivers a foreground Escape to the registered global shortcut
+// before the target receives it. Only release the shortcut during that call.
+async function withWindowInput(actions, send) {
+  const token = epoch;
+  const bounds = driver.windowBounds(driver.active());
+  const restore =
+    bounds &&
+    visibility.avoid(
+      actions,
+      screen.screenToDipRect(null, bounds),
+      primary().workArea,
+      () => barFocused(bar, driver),
+    );
+  const escape =
+    actions.some((a) => a.key === "escape") &&
+    globalShortcut.isRegistered("Escape");
+  if (escape) globalShortcut.unregister("Escape");
+  try {
+    return await send();
+  } finally {
+    if (escape && token === epoch && (busy || voice)) watchEscape();
+    restore?.();
+  }
+}
+
 function excludeFromCapture(win) {
   if (
     process.platform !== "win32" ||
@@ -1879,8 +1930,18 @@ async function dispatchBatch(steps, localOnly, resolveStep) {
   // A desktop step or browser navigation invalidates the last window view.
   if (
     steps.some((s) => s.action !== "cua" || !liveTool(parseTool(s.text).tool))
-  )
+  ) {
+    const cropped = liveTools.image?.delivered;
     liveTools.reset();
+    if (
+      cropped &&
+      !localOnly &&
+      steps.some((s) => s.x != null || s.y != null)
+    ) {
+      guard.requireObservation();
+      return "No desktop input sent. The previous image was window-local. Inspect the new full desktop before choosing desktop coordinates.";
+    }
+  }
   const token = (executing = epoch);
   const batch = { entry: null, sent: [], inputs: [] };
   const signal = guard.signal,
@@ -2117,9 +2178,10 @@ async function executeNative(step, batch, signal, target, desktopReview) {
       journal.dispatch(entry);
       showStep(entry);
     },
-    (ok, report) => {
+    (ok, report, changed) => {
       signal.throwIfAborted();
       entry.sequence = report;
+      if (changed) entry.observedChange = true;
       if (!ok) {
         entry.state = "Unconfirmed";
         recovery.partial(step, report);
@@ -2780,9 +2842,15 @@ function connect(guideOnly = guide) {
         liveTools.list?.signal !== guard.signal
           ? liveTools.call("apps", {}, guard.signal, () => {}).catch(() => "")
           : "";
-      const hint = bound
-        ? workspace.instructions(bound, config.reviewMode)
-        : await guard.observe(frame, share && config.shareControls === true);
+      const windowView =
+        packedDesktop &&
+        liveTools.image?.delivered &&
+        liveTools.image.frame === frame;
+      const hint = windowView
+        ? guard.observeWindow(liveTools.view, journal.observation())
+        : bound
+          ? workspace.instructions(bound, config.reviewMode)
+          : await guard.observe(frame, share && config.shareControls === true);
       const visibleApps = await apps;
       if (token !== epoch) return "";
       const recent =
@@ -2861,6 +2929,13 @@ function connect(guideOnly = guide) {
       }
       if (token !== epoch || reviewing()) return "";
       if (bound) return scopedImage();
+      if (packedDesktop) {
+        if (background && liveTools.image) return "";
+        if (!background) {
+          const next = liveTools.takeFrame(guard.signal);
+          if (next) return next;
+        }
+      }
       const count = reviewCount();
       const frame = guideOnly
         ? await media("frame")

@@ -222,6 +222,15 @@ class Guard {
       return frame;
     }
   }
+  // Cua has already captured and checked this window. A desktop control
+  // map or a full-screen click must never be based on the cropped image.
+  observeWindow(view, acknowledge) {
+    this.requireObservation();
+    this.awaitingScreen = this.newPlan = false;
+    this.observedFocus = this.active();
+    acknowledge?.();
+    return `Cua window view ${view}. Use computer with this view. Coordinates are 0–1000 per axis on this image, center [500,500]. Choose a name OR a point, never both.`;
+  }
   // Start a read only for a command, never for idle live video. Without
   // permission to share labels, model inference starts without waiting for it.
   async observe(frame, share = false) {

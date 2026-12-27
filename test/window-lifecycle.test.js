@@ -41,6 +41,32 @@ function fakeWindow() {
   };
 }
 
+test("a mixed Escape and pointer batch leaves Stop visible and respects a user move", () => {
+  const win = fakeWindow();
+  const visibility = new Visibility(win, true);
+  const bounds = win.getBounds();
+  win.getBounds = () => ({ ...bounds });
+  win.setPosition = (x, y) => Object.assign(bounds, { x, y });
+  const area = { x: 0, y: 0, width: 1280, height: 800 };
+  const target = { x: 50, y: 0, width: 800, height: 640 };
+  const actions = [{ key: "escape" }, { double_click: { point: [250, 100] } }];
+  assert.equal(
+    visibility.avoid([{ drag: [900, 0, 800, 400] }], target, area),
+    undefined,
+  );
+  // Electron can still report focus after Windows has activated the target.
+  win.setFocused(true);
+  const restore = visibility.avoid(actions, target, area, () => false);
+  assert.ok(win.isVisible());
+  assert.equal(bounds.y, 706);
+  restore();
+  assert.equal(bounds.y, 0);
+  win.setFocused(false);
+  const later = visibility.avoid(actions, target, area);
+  win.setPosition(120, 300);
+  later();
+  assert.equal(bounds.y, 300);
+});
 test("Windows first paint after voice startup keeps the target focused", () => {
   const win = fakeWindow();
   const visibility = new Visibility(win);

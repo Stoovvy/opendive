@@ -58,6 +58,9 @@ function windows() {
     "int SetWindowPos(void *, intptr_t, int, int, int, int, unsigned int)",
   );
   const rect = lib.func("int GetWindowRect(void *, void *)");
+  const frameBounds = ffi
+    .load("dwmapi.dll")
+    .func("int DwmGetWindowAttribute(void *, uint32_t, void *, uint32_t)");
   const point = ffi.struct({ x: "int32_t", y: "int32_t" });
   const owner = lib.func(
     "uint32_t GetWindowThreadProcessId(void *, _Out_ uint32_t *)",
@@ -80,6 +83,18 @@ function windows() {
       const display = monitor(handle, 0);
       if (!display || display !== monitorAt({ x: 0, y: 0 }, 0)) return;
       return { pid: pid[0], window_id: Number(handle) };
+    },
+    windowBounds(handle) {
+      const bounds = Buffer.alloc(16);
+      // DWMWA_EXTENDED_FRAME_BOUNDS excludes invisible resize margins
+      // that can otherwise put a maximized window on a second monitor.
+      if (!handle || frameBounds(handle, 9, bounds, bounds.length) !== 0)
+        return;
+      const x = bounds.readInt32LE(0),
+        y = bounds.readInt32LE(4);
+      const width = bounds.readInt32LE(8) - x,
+        height = bounds.readInt32LE(12) - y;
+      if (width > 0 && height > 0) return { x, y, width, height };
     },
     focus,
     raiseReview(handle) {
