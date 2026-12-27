@@ -495,12 +495,11 @@ test("model ignores the Windows pointer as a target and yields a foreground call
           async call(name, args) {
             if (name === "get_desktop_state")
               return { width: 1280, height: 800 };
-            assert.equal(name, "click");
+            assert.equal(name, "hover");
             assert.deepEqual(args, {
               scope: "window",
               x: 640,
               y: 400,
-              button: "none",
             });
           }
         },

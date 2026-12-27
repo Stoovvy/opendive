@@ -43,6 +43,7 @@ const tools = new Map([
       items: {
         properties: {
           args: { type: "object" },
+          expect: { type: "array" },
           tool: { type: "string", enum: ["click"] },
         },
       },
@@ -103,6 +104,68 @@ test("reject nested session, file, foreground and scope overrides before approva
       ),
       /background actions|other sessions/,
     );
+  }
+});
+test("token-only batches reject obsolete selectors and checks before review", async () => {
+  const fields = {
+    pid: { type: "integer" },
+    window_id: { type: "integer" },
+    delivery_mode: { enum: ["background", "foreground"] },
+    steps: {
+      type: "array",
+      items: {
+        properties: {
+          tool: { type: "string", enum: ["click", "hover"] },
+          args: { type: "object" },
+        },
+      },
+    },
+  };
+  const schema = new Map([
+    entry("click", {
+      element_token: { type: "string" },
+      button: { type: "string" },
+    }),
+    entry("hover", { x: { type: "number" }, y: { type: "number" } }),
+    entry("run_steps", fields),
+  ]);
+  const target = { pid: 42, window_id: 7 };
+  const step = { tool: "click", args: { element_token: "s00000001:4" } };
+  for (const live of [true, false]) {
+    const list = definitions(schema, live);
+    const { parameters, description } = list.find(
+      (t) => t.name === "run_steps",
+    );
+    const { properties } = parameters.properties.steps.items;
+    assert.deepEqual(parameters.required, ["pid", "window_id"]);
+    assert.deepEqual(Object.keys(properties), ["tool", "args"]);
+    assert.deepEqual(properties.tool.enum, ["click"]);
+    assert.deepEqual(properties.args.required, ["element_token"]);
+    assert.equal(properties.args.properties.name, undefined);
+    assert.doesNotMatch(description, /wait_for|expect/);
+    for (const bad of [
+      click,
+      { ...step, expect: [{ name: "Saved" }] },
+      { ...step, wait_for: { name: "Ready" } },
+      { ...step, timeout_ms: 100 },
+      { ...step, args: { ...step.args, role: "button" } },
+      { ...step, args: { ...step.args, nth: 1 } },
+      { ...step, tool: "hover" },
+    ]) {
+      const [input] = actions(list, "run_steps", {
+        ...target,
+        steps: [step, bad],
+      });
+      await assert.rejects(
+        modelTool(
+          { connect: async () => schema, call: assert.fail },
+          input,
+          new AbortController().signal,
+          assert.fail,
+        ),
+        { code: "INVALID_BATCH_TARGET" },
+      );
+    }
   }
 });
 test("Stop during approval prevents native dispatch", async () => {

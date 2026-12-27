@@ -509,7 +509,7 @@ function planFeedback(error) {
       " Correct only this call. Do not replay earlier actions."
     );
   if (error.code === "MULTIPLE_DESKTOP_STEPS")
-    return "No actions ran in this call. Send exactly one desktop step now. Inspect its result before planning the next step. For a known window use run_steps with named controls when available. Do not replay earlier calls.";
+    return "No actions ran in this call. Send exactly one desktop step now. Inspect its result before planning the next step. For a known window use run_steps with fresh element tokens when available. Do not replay earlier calls.";
   if (error.code !== "INVALID_SHORTCUT") throw error;
   return "No actions ran in this call. Invalid press shortcut. Use one key or modifiers joined with + (primary, ctrl, alt, shift, meta), then one letter, digit, F1-F12 or named key such as enter, tab, escape, space, left, right, up or down. Use separate steps for a sequence, type for literal text, or a visible control. Do not retry the same shortcut or replay previous calls.";
 }

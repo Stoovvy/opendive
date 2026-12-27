@@ -20,12 +20,16 @@ module.exports = async ({
       : join(appOutDir, "resources");
   const required =
     electronPlatformName === "win32"
-      ? ["cua-driver.exe", "cua-cursor-theme.exe", "cua-driver-uia.exe"]
-      : ["cua-driver", "cua-cursor-theme"];
+      ? ["cua-driver.exe", "cua-driver-uia.exe"]
+      : ["cua-driver"];
   if (electronPlatformName === "linux")
     required.push("wayland-helper/winrects@cua/extension.js");
   required.push(...required.map((file) => "browser/" + file));
   required.push(
+    electronPlatformName === "win32"
+      ? "browser/cua-cursor-theme.exe"
+      : "browser/cua-cursor-theme",
+    "notices/browser/THIRD_PARTY_NOTICES.md",
     "notices/sunset.cua-theme",
     "notices/LICENSE.md",
     "notices/THIRD_PARTY_NOTICES.md",

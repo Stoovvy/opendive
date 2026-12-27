@@ -117,7 +117,7 @@ Focus a scratch document before testing. Commands use the active application's k
 
 ## OpenDive cursor
 
-In **Settings → Cursor**, use **Show agent cursor**, **Cursor theme** and **Slower mouse movement**. [Cua Driver](cua-driver.md) draws the cursor and click effects. Visibility depends on your graphical session. The indicator can disappear when idle. Actions may move your system pointer.
+In **Settings → Cursor**, use **Show agent cursor**, **Browser cursor theme** and **Slower browser cursor**. The last two options apply only to connected browser tabs. [Cua Driver](cua-driver.md) draws the cursor and click effects. Visibility depends on your graphical session. The indicator can disappear when idle. Actions may move your system pointer.
 
 On Windows 10 version 2004 and later, OpenDive requests that Windows exclude its bar and annotations from capture. The bar can move aside when an action targets the area underneath it.
 

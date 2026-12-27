@@ -10,115 +10,89 @@ const { confirmTarget, restricted } = require("../app/workspace");
 const { Recovery } = require("../app/tasks");
 const { actions, definitions } = require("../app/driver-tools");
 const { modelTool, windowTool } = require("../app/cua-actions");
+async function snapshot(driver, target) {
+  const view = await driver.call("get_window_state", {
+    ...target,
+    include_screenshot: false,
+    include_accessibility_tree: true,
+    full_output: true,
+  });
+  assert.equal(view.pid, target.pid);
+  assert.equal(view.window_id, target.window_id);
+  return view.elements;
+}
+function token(elements, name) {
+  const row = elements.find((e) => e.label === name);
+  assert(row?.element_token, "Missing control " + name);
+  return row.element_token;
+}
+function clicks(elements, ...labels) {
+  return labels.map((label) => ({
+    tool: "click",
+    args: { element_token: token(elements, label) },
+  }));
+}
 async function checkDraft(driver, win, target) {
-  // Compare the driver's postconditions with independent state in our own
-  // window. No model, global input, account or real draft is involved.
-  const html = `<title>Draft fixture</title><input aria-label="Reference" value="Before">
-    <button onclick="window.saves++;document.querySelector('p').textContent='Saved 84'">Save draft</button>
-    <p>Unsaved</p><script>window.saves=0</script>`;
+  const html =
+    '<title>Draft fixture</title><input aria-label="Reference" value="Before">' +
+    "<button onclick=\"window.saves++;document.querySelector('p').textContent='Saved 84'\">Save draft</button>" +
+    "<p>Unsaved</p><script>window.saves=0</script>";
   const catalog = definitions(await driver.connect(), false, true);
   const state = () =>
     win.webContents.executeJavaScript(
       "[document.querySelector('input').value, window.saves, document.querySelector('p').textContent]",
     );
-  for (const fail of [false, true]) {
-    await win.loadURL("data:text/html," + encodeURIComponent(html));
-    win.showInactive();
-    const [step] = actions(catalog, "run_steps", {
-      ...target,
-      steps: [
-        {
-          tool: "set_value",
-          args: { role: "Edit", name: "Reference", value: "After" },
-          wait_for: { name: "Reference", timeout_ms: 3000 },
-          expect: [{ role: "Edit", name: "Reference", value: "After" }],
-        },
-      ],
-    });
-    const review = async (text) => {
-      const args = JSON.parse(text.slice(text.indexOf("\n") + 1));
-      assert.equal(args.pid, target.pid);
-      assert.equal(args.window_id, target.window_id);
-      assert.equal(args.delivery_mode, "background");
-    };
-    const dispatch = (input, onBatch) =>
-      modelTool(
-        driver,
-        input,
-        AbortSignal.timeout(12000),
-        review,
-        onBatch,
-        false,
-      );
-    const edited = await dispatch(step, (ok) => assert.equal(ok, true));
-    assert.match(edited, /Unsaved/);
-    assert.deepEqual(await state(), ["After", 0, "Unsaved"]);
-    const verify = async (afterSave) => {
-      const [check] = actions(catalog, "verify_state", {
-        ...target,
-        timeout_ms: 500,
-        expect: [
-          {
-            element: { selector: { label_contains: "Saved 84" }, exists: true },
-          },
-        ],
-      });
-      let verified;
-      const feedback = await modelTool(
-        driver,
-        check,
-        AbortSignal.timeout(6000),
-        async () => {},
-        undefined,
-        false,
-        (ok) => {
-          verified = ok;
-        },
-      );
-      // A matching label on untrusted web content can still be unknown.
-      // Even if the driver starts trusting this fixture, never accept it
-      // before Save or contradict the driver's uncertainty.
-      assert.equal(typeof verified, "boolean");
-      if (!afterSave || feedback.includes('"status":"unknown"'))
-        assert.equal(verified, false);
-      assert.equal(feedback.includes("Result not verified"), !verified);
-      assert.equal((await state())[1], Number(afterSave));
-    };
-    await verify(false);
-    const [save] = actions(catalog, "run_steps", {
-      ...target,
-      steps: [
-        {
-          tool: "click",
-          args: { role: "Button", name: "Save draft" },
-          expect: [
-            {
-              role: "Text",
-              name: fail ? "Missing confirmation" : "Saved 84",
-              timeout_ms: 1200,
-            },
-          ],
-        },
-      ],
-    });
-    const recovery = new Recovery();
-    const output = await dispatch(save, (ok, report) => {
-      assert.equal(ok, !fail);
-      if (fail) {
-        assert(report.failedExpectation);
-        recovery.partial(save, report);
-      }
-    });
-    if (fail)
-      assert.throws(() => recovery.assertFresh(save), { code: "ALREADY_SENT" });
-    await verify(true);
-    assert.match(output, /Saved 84/);
-    assert.deepEqual(await state(), ["After", 1, "Saved 84"]);
-    console.log("Draft saved once, postcondition", fail ? "failed" : "passed");
-  }
+  await win.loadURL("data:text/html," + encodeURIComponent(html));
+  win.showInactive();
+  await wait(320);
+  const dispatch = async (steps) => {
+    const [step] = actions(catalog, "run_steps", { ...target, steps });
+    let report;
+    const out = await modelTool(
+      driver,
+      step,
+      AbortSignal.timeout(12000),
+      async (text) => {
+        const args = JSON.parse(text.slice(text.indexOf("\n") + 1));
+        assert.equal(args.pid, target.pid);
+        assert.equal(args.window_id, target.window_id);
+        assert.equal(args.delivery_mode, "background");
+      },
+      (ok, entry) => {
+        report = { ok, ...entry };
+      },
+      false,
+    );
+    assert.match(out, /"observation":/);
+    assert.equal(report.ok, true);
+    assert.equal(report.checked, false);
+    return out;
+  };
+  const initial = await snapshot(driver, target);
+  await dispatch([
+    {
+      tool: "set_value",
+      args: { element_token: token(initial, "Reference"), value: "After" },
+    },
+  ]);
+  const edited = await snapshot(driver, target);
+  assert.deepEqual(await state(), ["After", 0, "Unsaved"]);
+  assert(edited.some((e) => e.label === "Unsaved"));
+  assert(!edited.some((e) => e.label === "Saved 84"));
+  const save = clicks(edited, "Save draft");
+  await assert.rejects(
+    dispatch([{ ...save[0], expect: [{ name: "Saved 84" }] }]),
+    { code: "INVALID_BATCH_TARGET" },
+  );
+  assert.deepEqual(await state(), ["After", 0, "Unsaved"]);
+  await dispatch(save);
+  await wait(200);
+  assert((await snapshot(driver, target)).some((e) => e.label === "Saved 84"));
+  assert.deepEqual(await state(), ["After", 1, "Saved 84"]);
+  console.log("Draft confirmed once in the accessibility tree and the page.");
 }
 
-async function compare(driver, win, fixture, tools, target, binding, steps) {
+async function compare(driver, win, fixture, tools, target, binding) {
   // Alternate order. Exclude fixture loading and initial binding from timings.
   for (const split of [false, true, true, false, false, true]) {
     await win.loadURL("data:text/html," + encodeURIComponent(fixture));
@@ -131,7 +105,10 @@ async function compare(driver, win, fixture, tools, target, binding, steps) {
       return driver.call(tool, ...args);
     };
     const start = performance.now();
-    for (const group of split ? steps.map((step) => [step]) : [steps]) {
+    for (const labels of split
+      ? [["Prepare"], ["Review"]]
+      : [["Prepare", "Review"]]) {
+      const group = clicks(await snapshot(counted, target), ...labels);
       const [input] = actions(tools, "run_steps", { ...target, steps: group });
       let verified = false;
       await modelTool(
@@ -140,13 +117,14 @@ async function compare(driver, win, fixture, tools, target, binding, steps) {
         AbortSignal.timeout(15000),
         () => confirmTarget(counted, binding, AbortSignal.timeout(3000)),
         (ok, report) => {
-          verified = ok && report.checked;
+          verified = ok && report.sent === group.length;
         },
         false,
       );
       assert.equal(verified, true);
     }
     const elapsedMs = Math.round(performance.now() - start);
+    await wait(300);
     const result = await win.webContents.executeJavaScript(
       "[window.first,window.second,document.querySelectorAll('button')[1].textContent]",
     );
@@ -156,15 +134,13 @@ async function compare(driver, win, fixture, tools, target, binding, steps) {
 }
 
 async function checkStop(driver, win, target) {
-  // A second button becomes available only after the first click. Compare
-  // a complete control run with interruptions of the very same native plan.
+  // Make Stop measurable using the native delay between two known controls.
   const source = `<title>Interrupt fixture</title><button onclick="
     window.events.push({label:this.textContent, at:performance.now()});
-    setTimeout(() => document.querySelectorAll('button')[1].textContent='Continue', 400)
   ">Begin</button><button onclick="
     window.events.push({label:this.textContent, at:performance.now()});
     this.textContent='Finished'
-  ">Pending</button>
+  ">Continue</button>
   <script>window.events=[]</script>`;
   const events = () =>
     win.webContents.executeJavaScript("window.events.slice()");
@@ -185,26 +161,19 @@ async function checkStop(driver, win, target) {
     assert.equal(desktop.active(), handle, "Stop fixture must own focus");
     const [plan] = actions(tools, "run_steps", {
       ...target,
-      steps: [
-        {
-          tool: "click",
-          args: { role: "Button", name: "Begin" },
-          wait_for: { role: "Button", name: "Begin", timeout_ms: 1500 },
-        },
-        {
-          tool: "click",
-          args: { role: "Button", name: "Continue" },
-          wait_for: { role: "Button", name: "Continue", timeout_ms: 1200 },
-          // UI Automation can return before the renderer receives the click.
-          // Require its visible effect, then verify both handlers independently.
-          expect: [{ role: "Button", name: "Finished", timeout_ms: 1200 }],
-        },
-      ],
+      steps: clicks(await snapshot(driver, target), "Begin", "Continue"),
     });
+    const delayed = Object.create(driver);
+    delayed.call = (name, args, ...rest) =>
+      driver.call(
+        name,
+        name === "run_steps" ? { ...args, delay_ms: 650 } : args,
+        ...rest,
+      );
     const abort = new AbortController();
     let batch;
     const pending = modelTool(
-      driver,
+      delayed,
       plan,
       AbortSignal.any([abort.signal, AbortSignal.timeout(6000)]),
       async (text) => {
@@ -230,6 +199,7 @@ async function checkStop(driver, win, target) {
     );
     if (!n) {
       assert(await pending);
+      await wait(200);
       const hits = await events();
       console.log("Uninterrupted native control", batch, hits);
       assert.deepEqual(batch, { complete: true, sent: 2 });
@@ -340,7 +310,13 @@ async function run() {
       console.log("Native token reached the intended button once.");
     }
     for (const partial of [true, false]) {
-      await win.loadURL("data:text/html," + encodeURIComponent(fixture));
+      const page = partial
+        ? fixture.replace(
+            "window.first++",
+            "window.first++;document.querySelectorAll('button')[1].remove()",
+          )
+        : fixture;
+      await win.loadURL("data:text/html," + encodeURIComponent(page));
       if (foreground) win.show();
       else win.showInactive();
       await wait(320);
@@ -352,28 +328,9 @@ async function run() {
         (w) => w.window_id === target.window_id,
       );
       assert(binding?.app_name);
-      const [step] = actions(tools, "run_steps", {
-        ...target,
-        steps: [
-          {
-            tool: "click",
-            args: { role: "button", name: "Prepare" },
-            expect: [
-              {
-                role: "Button",
-                name: partial ? "Missing fixture control" : "Ready",
-                timeout_ms: 1200,
-              },
-            ],
-          },
-          {
-            tool: "click",
-            args: { role: "button", name: "Review" },
-            wait_for: { role: "Button", name: "Ready", timeout_ms: 1200 },
-            expect: [{ role: "Button", name: "Complete", timeout_ms: 1200 }],
-          },
-        ],
-      });
+      const steps = clicks(await snapshot(driver, target), "Prepare", "Review");
+      if (partial) steps.push(steps[0]);
+      const [step] = actions(tools, "run_steps", { ...target, steps });
       const recovery = new Recovery();
       const started = performance.now();
       let reviews = 0,
@@ -397,8 +354,8 @@ async function run() {
         },
         (complete, report) => {
           ok = complete;
-          assert.equal(report.checked, !partial);
-          assert.equal(!!report.failedExpectation, partial);
+          console.log("Batch report", report);
+          assert.equal(report.checked, false);
           if (!complete) recovery.partial(step, report);
         },
         foreground,
@@ -406,19 +363,12 @@ async function run() {
       if (foreground) {
         const state = await driver.call("get_agent_cursor_state");
         assert.equal(state.enabled, true);
-        assert.equal(state.motion.idle_hide_ms, 4000);
-        assert.equal(state.theme.id, "app.opendive.halo");
       }
       if (partial) {
         assert.match(out, /Not run: click/);
-        const [remaining] = actions(tools, "run_steps", {
-          ...target,
-          steps: [{ tool: "click", args: { name: "Review", role: "button" } }],
-        });
-        recovery.assertFresh(remaining);
         const [retry] = actions(tools, "run_steps", {
           ...target,
-          steps: [{ tool: "click", args: { name: "Prepare", role: "button" } }],
+          steps: [steps[0]],
         });
         assert.throws(() => recovery.assertFresh(retry), {
           code: "ALREADY_SENT",
@@ -431,31 +381,24 @@ async function run() {
       assert.equal(ok, !partial);
       assert.equal(reviews, 1);
       assert.equal(out.includes("Never replay"), partial);
+      await wait(300);
       const counts = await win.webContents.executeJavaScript(
         "[window.first,window.second]",
       );
       assert.deepEqual(counts, partial ? [1, 0] : [1, 1]);
       assert.equal(
         await win.webContents.executeJavaScript(
-          "document.querySelectorAll('button')[1].textContent",
+          "document.querySelectorAll('button')[1]?.textContent",
         ),
-        partial ? "Review" : "Complete",
+        partial ? undefined : "Complete",
       );
       console.log(
         "Native sequence",
-        partial ? "stopped at failed check" : "finished",
+        partial ? "stopped on stale control" : "finished",
         counts,
       );
       if (!foreground && !partial && process.argv.includes("--compare"))
-        await compare(
-          driver,
-          win,
-          fixture,
-          tools,
-          target,
-          binding,
-          JSON.parse(step.text).arguments.steps,
-        );
+        await compare(driver, win, fixture, tools, target, binding);
     }
   } finally {
     await driver.close();

@@ -113,9 +113,7 @@
           "browser/cua-driver-uia.exe",
           "browser/wayland-helper/**",
           "cua-driver",
-          "cua-cursor-theme",
           "cua-driver.exe",
-          "cua-cursor-theme.exe",
           "cua-driver-uia.exe",
           "wayland-helper/**",
           "opendive-screen.dylib"
@@ -181,7 +179,7 @@
     "@google/genai": "3.11.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@tesseract.js-data/eng": "1.0.0",
-    "@trycua/cua-driver": "0.86.0",
+    "@trycua/cua-driver": "0.87.0",
     "electron-updater": "6.8.11",
     "eventsource-parser": "3.1.1",
     "koffi": "^3.5.0",

@@ -103,7 +103,7 @@ function definitions(
       continue;
     const required = token
       ? [...new Set(["element_token", ...(schema.required || [])])]
-      : schema.required || [];
+      : [...(schema.required || [])];
     const fields = keys
       .split(" ")
       .filter((k) => !bound || !["app", "window"].includes(k));
@@ -119,12 +119,13 @@ function definitions(
           return [k, compact];
         }),
     );
+    let batchDescription;
     if (name === "run_steps") {
       const item = properties.steps?.items?.properties;
       if (!item?.tool?.enum || !item.args) continue;
       // Expand otherwise opaque objects for models that require concrete fields.
       const names = item.tool.enum.filter(
-        (n) => tools.has(n) && !["drag", "move_cursor"].includes(n),
+        (n) => tools.has(n) && !["drag", "move_cursor", "hover"].includes(n),
       );
       if (!names.length) continue;
       const args = {};
@@ -137,64 +138,93 @@ function definitions(
           }
         }
       }
-      const string = { type: "string" },
-        integer = { type: "integer" };
-      const selector = { role: string, name: string };
-      const check = {
-        type: "object",
-        description:
-          "Identify the observed element by role, name or text. A state flag alone is invalid.",
-        properties: {
-          ...selector,
-          text: string,
-          gone: { type: "boolean" },
-          timeout_ms: integer,
-        },
-      };
-      properties.steps = {
-        type: "array",
-        minItems: 1,
-        maxItems: 64,
-        items: {
-          type: "object",
-          required: ["tool", "args"],
-          properties: {
-            tool: { type: item.tool.type, enum: names },
-            args: {
-              type: "object",
-              properties: { ...selector, nth: integer, ...args },
-            },
-            wait_for: check,
-            ...(item.timeout_ms && {
-              timeout_ms: { type: "integer", minimum: 0, maximum: 10000 },
-            }),
-            expect: {
-              type: "array",
-              items: {
+      if (!item.expect) {
+        if (!args.element_token) continue;
+        if (!bound)
+          for (const id of ["pid", "window_id"])
+            if (properties[id] && !required.includes(id)) required.push(id);
+        batchDescription =
+          (bound ? "Stay in the selected background window. " : "") +
+          "Inspect the window with get_window_state first. Use pid and window_id and a fresh args.element_token for each action. Only batch predictable actions on controls already present. Stop before navigation or a decision. Read the resulting observation and check the requested outcome. Never repeat sent steps." +
+          editGuidance(tools);
+        properties.steps = {
+          ...properties.steps,
+          items: {
+            type: "object",
+            additionalProperties: false,
+            required: ["tool", "args"],
+            properties: {
+              tool: { type: "string", enum: names },
+              args: {
                 type: "object",
-                description: check.description,
-                properties: {
-                  ...check.properties,
-                  value_contains: string,
-                  value: string,
-                  selected: { type: "boolean" },
-                  enabled: { type: "boolean" },
-                },
+                required: ["element_token"],
+                additionalProperties: false,
+                properties: args,
               },
-              maxItems: 4,
             },
           },
-        },
-      };
+        };
+      } else {
+        const string = { type: "string" },
+          integer = { type: "integer" };
+        const selector = { role: string, name: string };
+        const check = {
+          type: "object",
+          description:
+            "Identify the observed element by role, name or text. A state flag alone is invalid.",
+          properties: {
+            ...selector,
+            text: string,
+            gone: { type: "boolean" },
+            timeout_ms: integer,
+          },
+        };
+        properties.steps = {
+          type: "array",
+          minItems: 1,
+          maxItems: 64,
+          items: {
+            type: "object",
+            required: ["tool", "args"],
+            properties: {
+              tool: { type: item.tool.type, enum: names },
+              args: {
+                type: "object",
+                properties: { ...selector, nth: integer, ...args },
+              },
+              wait_for: check,
+              ...(item.timeout_ms && {
+                timeout_ms: { type: "integer", minimum: 0, maximum: 10000 },
+              }),
+              expect: {
+                type: "array",
+                items: {
+                  type: "object",
+                  description: check.description,
+                  properties: {
+                    ...check.properties,
+                    value_contains: string,
+                    value: string,
+                    selected: { type: "boolean" },
+                    enabled: { type: "boolean" },
+                  },
+                },
+                maxItems: 4,
+              },
+            },
+          },
+        };
+      }
     }
     result.push({
       type: "function",
       name,
       description:
-        bound && name === "run_steps"
+        batchDescription ??
+        (bound && name === "run_steps"
           ? "Run background steps in the selected window only. Inspect it first. Use a fresh element_token or a role and name. Stop before a decision. Omit expect when the next state is uncertain. Inspect the returned observation to determine the result." +
             editGuidance(tools)
-          : description,
+          : description),
       parameters: {
         type: "object",
         properties,

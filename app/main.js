@@ -1053,11 +1053,6 @@ setupHandler("driverSetting", async (event, key, value) => {
     if (!value) visuals?.clearCaption();
   } else if (key !== "cuaTheme") stop();
   else {
-    if (liveTools.driver.ready) {
-      stop();
-      await liveTools.driver.close();
-    }
-    if (cua.ready) await cua.cursor();
     if (browserAccess.driver?.ready) await browserAccess.driver.cursor();
     if (temporaryBrowser?.ready) await temporaryBrowser.cursor();
   }
@@ -2705,7 +2700,7 @@ function connect(guideOnly = guide) {
   const localModel = ["ollama", "studio", "minicpm"].includes(mode);
   const nativeDesktop = !bound && !localModel && cua.available;
   // Embedded macOS requires AppKit for overlays. Explicit pointer modes,
-  // hidden/slow cursors and scoped sessions retain their dedicated drivers.
+  // hidden cursors and scoped sessions retain their dedicated drivers.
   const packedDesktop =
     nativeDesktop &&
     !guideOnly &&
@@ -2713,7 +2708,6 @@ function connect(guideOnly = guide) {
     !mac &&
     !compositor &&
     config.showCursor !== false &&
-    !config.slow &&
     pointerMode(config.pointerMode) === "adaptive";
   let interruption;
   if (bound && localModel)

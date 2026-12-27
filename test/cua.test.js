@@ -68,13 +68,12 @@ test("desktop coordinates map to physical pixels and always stay inside the disp
         { x: 0.999999, y: 0.5 },
         size,
       );
-      assert.equal(tool, "click");
+      assert.equal(tool, a === "move" ? "hover" : "click");
       assert.deepEqual(args, {
         scope:
           a === "move" && process.platform === "win32" ? "window" : "desktop",
         x: size.width - 1,
         y: size.height / 2,
-        ...(a === "move" && { button: "none" }),
         ...(a === "double_click" && { count: 2 }),
         ...(a === "right_click" && { button: "right" }),
       });
@@ -109,7 +108,7 @@ test("Windows points using the Cua overlay only, with no physical pointer fallba
       { width: 1920, height: 1080 },
       "win32",
     ),
-    ["click", { scope: "window", x: 480, y: 540, button: "none" }],
+    ["hover", { scope: "window", x: 480, y: 540 }],
   );
   await assert.rejects(
     nativeStep(
@@ -661,10 +660,15 @@ test("desktop cursor uses one session update while scoped browser sessions keep 
   assert.equal(name, "set_agent_cursor");
   assert.equal(options.session, "OpenDive");
   assert.equal(options.enabled, true);
-  assert.deepEqual(options.theme, { theme_id: "cua.default" });
-  assert.equal(options.motion.glide_duration_ms, 540);
-  assert.equal(options.motion.timing, "fixed");
+  assert.deepEqual(options, {
+    session: "OpenDive",
+    enabled: true,
+    badge: { show_session_label: true },
+  });
   await browser.cursor();
+  assert.equal(calls[2][1].theme_id, "cua.default");
+  assert.equal(calls[3][1].glide_duration_ms, 540);
+  assert.equal(calls[3][1].timing, "fixed");
   assert.deepEqual(
     calls.slice(1).map(([name]) => name),
     [
