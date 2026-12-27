@@ -306,7 +306,7 @@ function render(slug, title, description, body, options = {}) {
   const styles = ["site.css?v=6", "navigation.css", "guides.css"];
   const lab = slug === "guides/vibe-coding/";
   if (lab) styles.push("draft-lab.css");
-  if (frHome) styles.push("stage.css?v=4", "performance.css");
+  if (frHome) styles.push("stage.css?v=4", "performance.css?v=2");
   if (frHome || options.video) styles.push("players.css");
   if (options.pair) styles.push("lab.css");
   const scripts = [

@@ -1,6 +1,6 @@
 # How fast is OpenDive?
 
-[Latest Windows timings and success rates](#isolated-tasks) · [Selected window with Cua Driver](#live-selected-window-test-on-windows)
+[Latest Windows timings with Cua Driver](#live-selected-window-test-on-windows) · [Archived screenshot tests](#isolated-tasks)
 
 ## OpenDive 1.5.0 recovery timing
 
@@ -200,54 +200,58 @@ npm run test:local -- minicpm
 
 Run `npm run results` to recheck the recorded timings and score the saved points offline. The [20 warm label samples](benchmarks/overlay.jsonl) come from `OPENDIVE_SAMPLE_TIMES=1 npm run smoke`. The median was **7.7 ms** to the overlay DOM and the nearest-rank 95th percentile was **10.1 ms**. A screen refresh adds time.
 
-## Isolated tasks
-
-![Comparison of median click time, total time and correct results for the same ten tasks](benchmarks/performance.svg)
-
-<!-- performance:start -->
-[OpenDive 1.11.24](https://github.com/elreco/opendive/tree/e8d0053b8ea52b976c819ecd5aa57f36f13e4567) · Dec 27, 2026 · Windows x64 · [Per-task results](benchmarks/desktop-1.11.24-win-x64.json)
-
-| Screenshot test | Task IDs | Passed | Median first click (samples) | Median total |
-| --- | --- | ---: | ---: | ---: |
-| Gemini 4 Live | 1–10 | 10/10 | 1.60 s (10) | 4.27 s |
-| GPT-6.3 Astra | 1–10 | 3/10 | 7.17 s (10) | 13.19 s |
-| Gemini 4 Live | 1–50 | 48/50 | 1.33 s (48) | 4.59 s |
-
-**Separate window test.** GPT-6.3 Astra via ChatGPT and Cua Driver 0.87.0 passed **8/10** tasks after a list reorder. Median total time was **24.74 s**. [How window control differs](#live-selected-window-test-on-windows)
-<!-- performance:end -->
-
-The chart compares IDs 1–10. Those ten Gemini tasks are part of the 50-task run. Each trial started a new agent with a 60-second timeout, no warm-up and no control labels. The agent saw screenshots of a private Electron window. A pass required both correct selections in order and the random confirmation code in the reply. Each task ran once per model.
-
-First click measures time to the first click attempt, even if it missed. A run without a click has no first-click time. Total time includes every attempt, including early stops. Both timings include model startup. The chart uses the midpoint of the two middle values for even sample sizes. The CLI's nearest-rank p50 can differ. A fast failure can lower the median, so read speed together with the pass count.
-
-In the 1.11.24 run Astra stopped early five times, selected one wrong target and missed one confirmation. Gemini's two failures were outside the shared ten. Task 20 ended early and task 50 requested an unsupported action. Neither produced a click. The [1.6.0 results](benchmarks/desktop-1.6.0-win-x64.json) remain available for reference. The tasks are unchanged, but timing and recovery logic evolved. These small samples cannot establish a general speedup or predict reliability in a specific app.
-
-Run **npm run bench** to validate 50 two-step scenarios across ten synthetic workspaces on Windows, macOS or Linux. CI repeats this on every PR and main build. This mode checks the fixtures with known coordinates. It provides no model success rate.
-
-Run **npm run bench -- chatgpt gpt-6.3-astra 10** or **npm run bench -- gemini gemini-4-live 50** with the corresponding sign-in or environment key. Live runs consume credits. Inputs are restricted to the private Electron fixture. The test measures visual decisions and adapter execution, excluding native OS dispatch, personal desktop content, microphone recognition and human approval latency. Each JSON line records elapsed time and outcome. The final row groups the result by OS, architecture, connection and model.
-
-The optional Model benchmarks workflow runs manually or on Mondays on main. To enable paid tests set the repository variable OPENDIVE_BENCH_MODELS to a JSON array such as [{"provider":"gemini","model":"gemini-4-live"}] and provide the matching BENCH_GEMINI, BENCH_OPENAI (api) or BENCH_OPENROUTER secret. Each configured model runs 50 tasks on each of three systems. Remove the variable to disable.
-
 ## Live selected-window test on Windows
 
-The separate landing page result uses the same ten item and action pairs with a different prompt and input path. OpenDive reads native controls from a selected window, then the fixture reorders the list. A pass requires the reorder, the exact click sequence and the fresh reference in the reply. The fixture checks the clicks independently. The final test exit status also checks the reply. Native timing starts at command submission, after connecting to the selected window, so keep it separate from screenshot timings.
+![Median times and verified outcomes with Cua Driver on the same ten tasks](benchmarks/performance.svg)
 
-In the 1.11.24 run Astra selected Sketches but never clicked Compress (task 3). It also clicked Start work on Fix scrolling instead of Audit links (task 5). The latter ended with **Reply received**. The independent check caught the wrong ticket and counted it as a failure. See [issue #59](https://github.com/elreco/opendive/issues/59).
+<!-- performance:start -->
+[OpenDive 1.11.24](https://github.com/elreco/opendive/tree/e8d0053b8ea52b976c819ecd5aa57f36f13e4567) · Cua Driver 0.87.0 · Dec 27, 2026 · Windows x64 · [Per-task results](benchmarks/native-1.11.24-win-x64.json)
 
-To reproduce the ten trials, run `npm run driver` first and sign in to ChatGPT. Use an interactive Windows session with GPT-6.3 Astra available. Each trial uses account quota. Leave the two test windows alone during the run.
+| Model | Passed | Both clicks correct | First click (samples) | Total, all attempts | Total, passes only |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-6.2 Astra | 10/10 | 10/10 | 13.78 s (10) | 19.11 s | 19.11 s |
+| Gemini 4 Live | 8/10 | 8/10 | 4.17 s (9) | 11.20 s | 10.63 s |
+| GPT-6 Sol | 7/10 | 8/10 | 11.51 s (8) | 16.51 s | 16.55 s |
+| GPT-6.3 Astra | 7/10 | 8/10 | 14.73 s (10) | 24.34 s | 23.10 s |
+| Gemini 3.8 Live | 5/10 | 7/10 | 2.57 s (10) | 8.02 s | 7.55 s |
+| GPT-6.2 Sol | 2/10 | 3/10 | 16.46 s (3) | 11.26 s | 20.14 s |
+| GPT-6 Astra | 1/10 | 1/10 | 12.29 s (1) | 12.06 s | 18.82 s |
+| GPT-6.1 Sol | 1/10 | 1/10 | 12.91 s (2) | 12.32 s | 17.62 s |
+| GPT-6.1 Terra | 1/10 | 1/10 | 12.32 s (1) | 8.15 s | 17.12 s |
+| GPT-5.6 Luna | 0/10 | 4/10 | 20.49 s (4) | 19.79 s | — |
+| GPT-6 Luna | 0/10 | 0/10 | — (0) | 11.97 s | — |
+<!-- performance:end -->
+
+Each model received the same ten typed requests, once each, in [OpenDive’s selected-window mode](cua-driver.md). The comparison covers the nine vision models available through the signed-in ChatGPT account and both direct Gemini Live models on the test machine. Other gateways had no configured credentials. Local connections do not support this mode in the tested version.
+
+**What happened in each trial.** A fresh OpenDive process started with a disposable profile and automatic review. The harness selected a real Windows window owned by a separate Electron process. Its contents were synthetic. After the first `get_window_state` call the list changed order. All input had to go through the selected-window tools in Cua Driver. The harness never supplied the target coordinates or clicked for the model. The same [ten prompts and controls](../scripts/window-scenarios.js) cover messages, meetings, files, music, tickets, expenses, documents, contacts, photos and bookmarks.
+
+**How we scored it.** The window recorded its own click events. “Both clicks correct” requires a native read, the reorder, the exact two clicks in the requested order and the appearance of a fresh confirmation. A pass also requires that code in the reply and a final status of **Reply received**. If the app ended on **Check result** despite correct clicks and a correct code, the detail says **Needs review**. Clicking the wrong item can still reveal a code. Returning that code never earns a pass.
+
+In the December 27 comparison, all 110 trials read the controls and triggered the reorder. Of these, 42 passed, 52 recorded no click, five selected a wrong item or action, and two stopped after selecting the requested item. The remaining nine had both correct clicks and the code, but OpenDive ended on **Check result**. These measurements cover the whole interaction between OpenDive, the model and Cua Driver. The results alone cannot attribute a failure to one component.
+
+**How we timed it.** All times are medians, averaging the two middle observations for even counts. The clock starts when OpenDive starts the typed task, after selecting the window. First click ends at the first event observed by the window, including a wrong click. Its sample count excludes runs with no click. The first-click median can therefore exceed the total median when many attempts stopped before clicking. Total time ends when OpenDive records a final status. It includes failures and early stops, which can lower the median. The last column isolates successful trials. A dash means no samples. Rows are ordered by passes, then name.
+
+**Limits.** Windows x64, build 10.0.26300, automatic review, no microphone, no spoken replies. Up to four independent windows ran concurrently, with one active trial per model. Resource contention, network conditions and provider variability can affect timings. There were no warm-ups or retries. These ten tasks per model do not predict reliability in a particular third-party app, in full desktop mode, or on macOS and Linux. The version refers to the tagged application source. The [updated harness](../scripts/check-window-task.js) adds model selection and event timing.
+
+### Reproduce a live run
+
+Install dependencies with `npm ci` and fetch the pinned driver with `npm run driver`. Use an interactive Windows session with ChatGPT signed in through Codex. For Gemini, set `GEMINI_API_KEY` in the local environment and choose `gemini` with `gemini-4-live` or `gemini-3.8-live`. Each trial uses provider quota. Leave the disposable windows alone.
 
 ```powershell
+$env:OPENDIVE_BENCH_PROVIDER = "chatgpt"
+$env:OPENDIVE_BENCH_MODEL = "gpt-6.3-astra"
 $env:OPENDIVE_CASE = "move"
 foreach ($number in 1..10) {
   $env:OPENDIVE_CASE_ID = "$number"
   npm run test:window-task
 }
-Remove-Item Env:OPENDIVE_CASE, Env:OPENDIVE_CASE_ID
+Remove-Item Env:OPENDIVE_CASE, Env:OPENDIVE_CASE_ID, Env:OPENDIVE_BENCH_PROVIDER, Env:OPENDIVE_BENCH_MODEL
 ```
 
-Each run of **npm run test:window-task** opens a temporary OpenDive profile with automatic review and selects a disposable test window in a separate process. The model receives the synthetic window controls. The test stops if the window cannot be bound. No user desktop screenshot is needed.
+Repeat for each model ID in the data file. Each trial prints the window audit and exits with zero only for a pass. A missing audit means the trial was interrupted or setup failed. The [report validator](../scripts/window-results.js) rejects missing cases and checks the recorded clicks against the original tasks.
 
-In the default test the window changes the list order after the model inspects it. Success requires exactly two clicks on the intended project and status, followed by the random confirmation code in the reply. A returned message alone cannot pass the test. The timer covers the request from submission through the final response. It excludes launching OpenDive, selecting the window and microphone input.
+The [earlier single-model trial](benchmarks/desktop-1.11.24-win-x64.json) on the same application release scored 8/10 with GPT-6.3 Astra. It is separate from this comparison. See [issue #59](https://github.com/elreco/opendive/issues/59) for the missed compression and wrong ticket.
 
 ### Earlier development runs
 
@@ -267,6 +271,32 @@ To vary the task in PowerShell, set `$env:OPENDIVE_CASE="delay"` and `$env:OPEND
 | stop | 31 | Cancelled after opening Budget draft, no second click during the 4.5 second observation period |
 
 These are synthetic tasks in a real window. The offline suite also tests the scorer with missing, duplicated and incorrect effects across all 50 IDs. Those checks do not run the model. In the activity log **Reply received** means a model turn ended. **Check result** flags missing evidence or unfinished steps. Neither status certifies an arbitrary goal.
+
+## Isolated tasks
+
+These earlier screenshot benchmarks send events directly to an isolated renderer. They do not contribute to the current Cua Driver comparison.
+
+[OpenDive 1.11.24](https://github.com/elreco/opendive/tree/e8d0053b8ea52b976c819ecd5aa57f36f13e4567) · Dec 27, 2026 · Windows x64 · [Per-task results](benchmarks/desktop-1.11.24-win-x64.json)
+
+| Screenshot test | Task IDs | Passed | Median first click (samples) | Median total |
+| --- | --- | ---: | ---: | ---: |
+| Gemini 4 Live | 1–10 | 10/10 | 1.60 s (10) | 4.27 s |
+| GPT-6.3 Astra | 1–10 | 3/10 | 7.17 s (10) | 13.19 s |
+| Gemini 4 Live | 1–50 | 48/50 | 1.33 s (48) | 4.59 s |
+
+**Separate window test.** GPT-6.3 Astra via ChatGPT and Cua Driver 0.87.0 passed **8/10** tasks after a list reorder. Median total time was **24.74 s**. [How window control differs](#live-selected-window-test-on-windows)
+
+The archived comparison covers IDs 1–10. Those ten Gemini tasks are part of the 50-task run. Each trial started a new agent with a 60-second timeout, no warm-up and no control labels. The agent saw screenshots of a private Electron window. A pass required both correct selections in order and the random confirmation code in the reply. Each task ran once per model.
+
+First click measures time to the first click attempt, even if it missed. A run without a click has no first-click time. Total time includes every attempt, including early stops. Both timings include model startup. The archived comparison uses the midpoint of the two middle values for even sample sizes. The CLI's nearest-rank p50 can differ. A fast failure can lower the median, so read speed together with the pass count.
+
+In the 1.11.24 run Astra stopped early five times, selected one wrong target and missed one confirmation. Gemini's two failures were outside the shared ten. Task 20 ended early and task 50 requested an unsupported action. Neither produced a click. The [1.6.0 results](benchmarks/desktop-1.6.0-win-x64.json) remain available for reference. The tasks are unchanged, but timing and recovery logic evolved. These small samples cannot establish a general speedup or predict reliability in a specific app.
+
+Run **npm run bench** to validate 50 two-step scenarios across ten synthetic workspaces on Windows, macOS or Linux. CI repeats this on every PR and main build. This mode checks the fixtures with known coordinates. It provides no model success rate.
+
+Run **npm run bench -- chatgpt gpt-6.3-astra 10** or **npm run bench -- gemini gemini-4-live 50** with the corresponding sign-in or environment key. Live runs consume credits. Inputs are restricted to the private Electron fixture. The test measures visual decisions and adapter execution, excluding native OS dispatch, personal desktop content, microphone recognition and human approval latency. Each JSON line records elapsed time and outcome. The final row groups the result by OS, architecture, connection and model.
+
+The optional Model benchmarks workflow runs manually or on Mondays on main. To enable paid tests set the repository variable OPENDIVE_BENCH_MODELS to a JSON array such as [{"provider":"gemini","model":"gemini-4-live"}] and provide the matching BENCH_GEMINI, BENCH_OPENAI (api) or BENCH_OPENROUTER secret. Each configured model runs 50 tasks on each of three systems. Remove the variable to disable.
 
 ## Recovery tests
 
