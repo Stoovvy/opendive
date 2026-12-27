@@ -82,6 +82,12 @@ function replyVoice(config, provider) {
   const saved = config[provider + "Voice"];
   return choices.includes(saved) ? saved : choices[0];
 }
+// Realtime streams microphone audio, but uses snapshots rather than live video.
+const realtimeModels = [
+  "gpt-realtime-2.1",
+  "gpt-realtime-2.1-mini",
+  "gpt-realtime",
+];
 const liveModels = {
   gemini: ["gemini-4-live", "gemini-3.8-live"],
   routerlive: [
@@ -91,7 +97,7 @@ const liveModels = {
   ],
 };
 const defaults = {
-  api: "gpt-realtime-2.1",
+  api: realtimeModels[0],
   vercel: "google/gemini-4-neon-fast",
   deepseek: "deepseek-flash",
   custom: "",
@@ -259,6 +265,8 @@ function saveConfig(config, prefs, storage, env = process.env) {
     }
   }
   storeCredential(next, id, key, remove, storage, env);
+  if (id === "api" && !realtimeModels.includes(model) && !(remove && !key))
+    throw Error("Choose a model first.");
   next.liveVideo = id === "chatgpt" && prefs.liveVideo === true;
   next.liveReference = next.liveVideo && prefs.liveReference === true;
   if (next.liveVideo) {
@@ -325,6 +333,13 @@ function storeCredential(next, id, key, remove, storage, env) {
     if (remove && !key) next.autoListen = false;
   }
 }
+// Check the draft exactly as Save would. Never write it to the active config.
+function deepseekCatalogKey(draft, config, storage, env = process.env) {
+  if (!draft) return readKey("deepseek", config, storage, env);
+  if (typeof draft !== "string") throw Error("Invalid key.");
+  storeCredential({}, "deepseek", draft, false, storage, env);
+  return draft;
+}
 function usableModel(id) {
   return validModel("chatgpt", id) && !/(?:-|:|\/)batch$/i.test(id);
 }
@@ -381,10 +396,12 @@ module.exports = {
   modelSettings,
   credentials,
   readKey,
+  deepseekCatalogKey,
   saveConfig,
   codexModels,
   routerModels,
   liveModels,
+  realtimeModels,
   defaults,
   reviewModes,
 };

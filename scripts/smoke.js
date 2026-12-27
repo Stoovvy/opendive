@@ -134,19 +134,30 @@ Cua.prototype.call = async (name, args) => {
 require("../app/main");
 assert.equal(process.env.OPENDIVE_CUSTOM_API_KEY, undefined);
 let whisperReady = true;
+let emptyCatalog = false;
 ipcMain.removeHandler("routerModels");
-ipcMain.handle("routerModels", () => [
-  { id: "google/gemini-4-neon", audio: true },
-  { id: "anthropic/claude-haiku-5.5", audio: false },
-]);
+ipcMain.handle("routerModels", () =>
+  emptyCatalog
+    ? []
+    : [
+        { id: "google/gemini-4-neon", audio: true },
+        { id: "anthropic/claude-haiku-5.5", audio: false },
+      ],
+);
 ipcMain.removeHandler("gatewayModels");
-ipcMain.handle("gatewayModels", (_, id) => ({
-  models: [
-    { id: "google/vision" },
-    { id: "google/gemini-4-neon-fast" },
-    { id: "openai/gpt-5.4-mini" },
-    ...(id === "trustedrouter" ? [{ id: "anthropic/claude-haiku-5.5" }] : []),
-  ],
+ipcMain.handle("gatewayModels", (_, id, draft) => ({
+  models:
+    emptyCatalog || (id === "deepseek" && !draft)
+      ? []
+      : [
+          ...(id === "deepseek" ? [{ id: "deepseek-flash" }] : []),
+          { id: "google/vision" },
+          { id: "google/gemini-4-neon-fast" },
+          { id: "openai/gpt-5.4-mini" },
+          ...(id === "trustedrouter"
+            ? [{ id: "anthropic/claude-haiku-5.5" }]
+            : []),
+        ],
   speech:
     id === "custom" ||
     (["chatgpt", "openrouter", "trustedrouter"].includes(id) && whisperReady),
@@ -160,8 +171,9 @@ let guideData = {
 };
 ipcMain.handle("localSetup", () => guideData);
 ipcMain.handle("localModels", (_, id) => ({
-  models:
-    id === "studio"
+  models: emptyCatalog
+    ? []
+    : id === "studio"
       ? ["Qwen Local+adapter"]
       : ["qwen3-vl:4b-instruct", "qwen3-vl:8b-instruct"],
   speech: id === "studio",
@@ -251,12 +263,16 @@ app
       await check('$("workWindow").options.length===2');
       await run('$("workWindow").selectedIndex=1;$("workWindow").onchange()');
       await check('workScope==="Test Editor"');
+      await check(
+        '[...$("provider").options].filter(o=>o.disabled).map(o=>o.value).sort().join() === "minicpm,ollama,studio"',
+      );
       assert.equal(
         await run('$("taskMode").textContent'),
         "Background · Test Editor",
       );
       await run('$("workWindow").selectedIndex=0;$("workWindow").onchange()');
       await check('workScope===""');
+      await check('![...$("provider").options].some(o=>o.disabled)');
       console.log("Background target picker and exit passed");
     }
     if (await run('dive.invoke("activity").then(a=>a.guideSupport)')) {
@@ -591,12 +607,16 @@ app
     await run('$("guideBack").click();$("guideBack").click()');
     assert(await run('selected()==="routerlive" && page==="Connection"'));
     guideData = { ollama: "", studio: "", speech: false };
+    emptyCatalog = true;
     await run('$("chooseSetup").click();suggest("local")');
     await check('!$("guideInstall").hidden');
     await run('$("useSetup").onclick()');
     assert(
-      await run('selected()==="ollama" && !modelId() && !$("model").hidden'),
+      await run(
+        'selected()==="ollama" && !modelId() && $("model").hidden && $("save").disabled',
+      ),
     );
+    emptyCatalog = false;
     await run('$("rescan").onclick()');
     assert.equal(await run("modelId()"), "qwen3-vl:4b-instruct");
     await run('$("chooseSetup").click();suggest("chat")');
@@ -681,6 +701,16 @@ app
     );
     console.log("Setup recommendations, key isolation and consent passed");
     nextPhase("workflows, settings and gateways");
+    emptyCatalog = true;
+    for (const id of ["trustedrouter", "vercel", "openrouter"]) {
+      await run(`$("provider").value="${id}";loadProvider()`);
+      await check(
+        '!modelId() && !canSpeak() && $("model").hidden && $("save").disabled && !$("localPanel").hidden',
+      );
+    }
+    emptyCatalog = false;
+    await run('$("rescan").onclick()');
+    await check('modelId()==="google/gemini-4-neon" && canSpeak()');
     await run('$("provider").value="openrouter";loadProvider()');
     await check('$("codexGuide").hidden && !usesWhisper() && canSpeak()');
     await run(
@@ -713,12 +743,16 @@ app
       '$("setupError").textContent.includes("Vercel AI Gateway API key")',
     );
     await run('$("provider").value="deepseek";loadProvider()');
-    await check('modelId()==="deepseek-flash" && !$("save").disabled');
+    await check('!modelId() && $("save").disabled');
     assert.equal(await run('$("localPanel").hidden'), false);
     assert.equal(await run('$("getKey").hidden'), false);
     assert.equal(await run('$("setupError").textContent'), "");
-    await run('$("settings").requestSubmit()');
-    await check('$("setupError").textContent.includes("DeepSeek API key")');
+    await run(
+      '$("key").value="sk-test";$("key").oninput();$("rescan").onclick()',
+    );
+    await check('modelId()==="deepseek-flash" && !$("save").disabled');
+    await run('$("key").value="";$("key").oninput()');
+    await check('!modelId() && $("save").disabled');
     whisperReady = true;
     await run('$("provider").value="trustedrouter";loadProvider()');
     await check('selected()==="trustedrouter" && canSpeak()');
@@ -732,20 +766,24 @@ app
     await check(
       '$("setupError").textContent.includes("TrustedRouter API key")',
     );
-    // Overlapping refreshes keep the model picked since the last save,
-    // whether it's listed or a custom ID.
+    // Overlapping refreshes keep a listed choice. Unlisted IDs belong
+    // only to a separately configured compatible endpoint.
     for (const id of ["deepseek", "vercel", "trustedrouter"]) {
       await run(`$("provider").value="${id}";loadProvider()`);
+      if (id === "deepseek")
+        await run(
+          '$("key").value="sk-test";$("key").oninput();$("rescan").onclick()',
+        );
       await check('$("modelList").value!==""');
       await run(
         '$("modelList").value="openai/gpt-5.4-mini";$("modelList").onchange();Promise.all([$("rescan").onclick(),$("rescan").onclick()])',
       );
       assert.equal(await run("modelId()"), "openai/gpt-5.4-mini", id);
-      await run(
-        '$("modelList").value="custom";$("modelList").onchange();$("model").value="vendor/next";Promise.all([$("rescan").onclick(),$("rescan").onclick()])',
+      assert(
+        await run(
+          '$("model").hidden && ![...$("modelList").options].some(o=>o.value==="custom")',
+        ),
       );
-      assert.equal(await run("modelId()"), "vendor/next", id);
-      assert.equal(await run('$("model").hidden'), false, id);
     }
     await run('$("provider").value="custom";loadProvider()');
     await check(
@@ -1047,11 +1085,17 @@ app
       );
       assert.equal(await run("canSpeak()"), id !== "ollama");
       if (id === "ollama") {
-        await run(
-          '$("modelList").value="custom";$("modelList").onchange();$("model").value="local";const scan=$("rescan").onclick();$("model").value="local:vision";scan',
+        assert(
+          await run(
+            '$("model").hidden && ![...$("modelList").options].some(o=>o.value==="custom")',
+          ),
         );
-        assert.equal(await run("modelId()"), "local:vision");
-        assert.equal(await run('$("model").hidden'), false);
+        await run(
+          '$("autoListen").checked=true; populate(choices,"removed:vision")',
+        );
+        await check(
+          '!modelId() && $("save").disabled && !$("autoListen").checked',
+        );
         await run(
           '$("modelList").value="qwen3-vl:8b-instruct";$("modelList").onchange();Promise.all([$("rescan").onclick(),$("rescan").onclick()])',
         );

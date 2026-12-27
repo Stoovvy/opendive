@@ -139,6 +139,16 @@ test("identify the running local service before sending input", async () => {
     studioModel(async () => studio(false)),
     /10 GB/,
   );
+  for (const capabilities of [undefined, {}, { vision: "false" }]) {
+    await assert.rejects(
+      studioModel(async () =>
+        ok({
+          data: [{ id: "unknown", owned_by: "monstarx-studio", capabilities }],
+        }),
+      ),
+      /Load a vision model/,
+    );
+  }
   await assert.rejects(
     verifyOllama("vision:cloud", async () => assert.fail()),
     /installed/,

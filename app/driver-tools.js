@@ -230,7 +230,9 @@ function catalog(
   ])
     .then(async ([tools, tabTools]) => {
       if (packed) {
-        const functions = tools && require("./cua-live").definitions(tools);
+        const functions =
+          tools &&
+          require("./cua-live").definitions(tools, !!liveTools.canShare);
         if (functions) {
           // Raw CDP and eval would bypass tab grants and file pickers.
           if (autoBrowser && tabTools?.has("browser_click"))
@@ -240,7 +242,7 @@ function catalog(
           functions.push({
             ...tool,
             description:
-              "Use desktop for opening sites and apps, visual coordinates, drags and annotations. Send one step at a time. Coordinates use 0–1000 across the whole screen. Prefer computer with unique exact names for controls.",
+              "Use desktop for opening sites and apps, annotations, and full-screen fallback. Send one step at a time. Coordinates use 0–1000 across the whole screen. Use computer for work inside a selected window.",
           });
           return functions;
         }

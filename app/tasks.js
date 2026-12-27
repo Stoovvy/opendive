@@ -296,7 +296,7 @@ const beforeInput = (message, cause = "control") =>
   });
 // Keep partial input descriptions for the lifetime of this request only. A model may
 // change checks, reorder keys or send a smaller batch after partial delivery.
-function nativeInputs(step, limit) {
+function nativeInputs(step, limit, completed = 0) {
   if (step.action !== "cua") return [];
   let request;
   try {
@@ -306,10 +306,34 @@ function nativeInputs(step, limit) {
   }
   const { tool, arguments: args = {} } = request ?? {};
   if (tool === "computer")
-    return require("./pending-plan")
-      .liveInputs(args)
-      .slice(0, limit)
-      .filter(Boolean);
+    return (
+      require("./pending-plan")
+        .liveInputs(args)
+        .slice(0, limit)
+        // Completed navigation belongs to that view. Another edit can
+        // legitimately need the same navigation key on its own fresh view.
+        // Retain every uncertain input and all potentially committing keys.
+        .filter(
+          (input, i) =>
+            input &&
+            !(
+              i < completed &&
+              input.tool === "press_key" &&
+              [
+                "escape",
+                "tab",
+                "left",
+                "right",
+                "up",
+                "down",
+                "home",
+                "end",
+                "pageup",
+                "pagedown",
+              ].includes(input.args.key)
+            ),
+        )
+    );
   const actions =
     tool === "run_steps" && Array.isArray(args.steps)
       ? args.steps
@@ -376,7 +400,7 @@ class Recovery {
     // The failed step itself might have delivered input before a check failed.
     const limit =
       report.attempted ?? (report.sent == null ? undefined : report.sent + 1);
-    this.uncertain.push(...nativeInputs(step, limit));
+    this.uncertain.push(...nativeInputs(step, limit, report.sent));
   }
   protect(steps) {
     this.protectedSteps.push(

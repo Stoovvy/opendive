@@ -1,5 +1,6 @@
 function updateScope(name) {
   workScope = name || "";
+  updateProviderScope();
   companion.sync();
   taskStrip();
   refresh();
@@ -154,6 +155,7 @@ function renderActivity({
 }) {
   guiding = !!guide;
   workScope = scope || "";
+  updateProviderScope();
   $("windowOptions").hidden = !windowSupport || !!temporary;
   $("browserOptions").hidden = !temporarySupport;
   const btn = $("temporaryBrowser");
