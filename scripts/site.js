@@ -261,6 +261,7 @@ publish("inside-opendive/", original("inside-opendive/"), {
 function render(slug, title, description, body, options = {}) {
   const rel = "../".repeat(slug.split("/").length - 1);
   const fr = options.lang === "fr";
+  const frHome = slug === "fr/";
   let nav = home
     .slice(
       home.indexOf('<svg class="symbols"'),
@@ -277,23 +278,29 @@ function render(slug, title, description, body, options = {}) {
       .replace(">Downloads<", ">Télécharger<")
       .replace(">Speed<", ">Vitesse<")
       .replace('aria-label="Primary"', 'aria-label="Navigation principale"');
-  else
+  if (!frHome)
     nav = nav
       .replace(
         'data-page="home"',
         'data-page="' + (options.video ? "demo" : "guides") + '"',
       )
-      .replace(/href="#(demo|latency|questions)"/g, 'href="' + rel + '#$1"');
+      .replace(
+        /href="#(demo|latency|questions)"/g,
+        'href="' + rel + (fr ? "fr/" : "") + '#$1"',
+      );
+  if (fr) nav = nav.replace('href="' + rel + '"', 'href="' + rel + 'fr/"');
   const styles = ["site.css?v=6", "navigation.css", "guides.css"];
   const lab = slug === "guides/vibe-coding/";
   if (lab) styles.push("draft-lab.css");
-  if (fr) styles.push("stage.css?v=4", "performance.css");
-  if (fr || options.video) styles.push("players.css");
+  if (frHome) styles.push("stage.css?v=4", "performance.css");
+  if (frHome || options.video) styles.push("players.css");
+  if (options.pair) styles.push("lab.css");
   const scripts = [
     "navigation.js",
     ...(lab ? ["draft-lab.js"] : []),
-    ...(fr ? ["site.js?v=6", "stage.js?v=3"] : []),
-    ...(fr || options.video ? ["players.js?v=2"] : []),
+    ...(frHome ? ["site.js?v=6", "stage.js?v=3"] : []),
+    ...(frHome || options.video ? ["players.js?v=2"] : []),
+    ...(options.pair === "benchmarks/" ? ["lab.js"] : []),
   ];
   const html = `<!doctype html>
 <html lang="${fr ? "fr" : "en"}">
@@ -302,13 +309,13 @@ function render(slug, title, description, body, options = {}) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${base + slug}">
+<link rel="canonical" href="${base + slug}">${options.pair ? ["en", "fr", "x-default"].map((lang) => `\n<link rel="alternate" hreflang="${lang}" href="${base}${lang === "fr" ? "fr/" : ""}${options.pair}">`).join("") : ""}
 <meta name="theme-color" content="#fff8ea">
 <link rel="icon" href="${rel}icon.svg">
 ${styles.map((s) => '<link rel="stylesheet" href="' + rel + s + '">').join("\n")}
 ${scripts.map((s) => '<script defer src="' + rel + s + '"></script>').join("\n")}
 </head>
-<body class="${fr ? "localized" : "reading handbook"}">
+<body class="${frHome ? "localized" : "reading handbook"}">
 <a class="skip" href="#main">${fr ? "Aller au contenu" : "Skip to content"}</a>
 ${nav}
 <main id="main">${body}</main>
@@ -316,7 +323,7 @@ ${nav}
 <a href="${rel}download/">${fr ? "Télécharger" : "Downloads"}</a>
 <a href="${rel}guides/">Guides</a>
 <a href="${rel}privacy/${fr ? "#fr" : ""}">${fr ? "Confidentialité" : "Privacy"}</a>
-${fr ? '<a lang="en" href="../">English</a>' : '<a lang="fr" href="' + rel + 'fr/">Français</a>'}
+${fr ? '<a lang="en" href="' + rel + (options.pair || "") + '">English</a>' : '<a lang="fr" href="' + rel + "fr/" + (options.pair || "") + '">Français</a>'}
 <a href="${repo}">${fr ? "Donner une étoile sur GitHub" : "Star on GitHub"} ↗</a></footer>
 </body>
 </html>
@@ -528,6 +535,7 @@ ${videoHTML(id, "../../")}
     },
   );
 }
+require("./community")({ render, repo, base });
 const sitemap = [...pages].map(([slug, { video }]) => {
   const entry = video
     ? `<video:video><video:thumbnail_loc>${video.thumbnailUrl}</video:thumbnail_loc><video:title>${esc(video.name)}</video:title><video:description>${esc(video.description)}</video:description><video:content_loc>${video.contentUrl}</video:content_loc><video:duration>${parseInt(video.duration.slice(2))}</video:duration></video:video>`
@@ -547,7 +555,9 @@ const map = [...pages]
     ([slug]) =>
       slug.startsWith("guides/") ||
       slug.startsWith("demo/") ||
-      slug === "fr/" ||
+      slug.startsWith("fr/") ||
+      slug === "benchmarks/" ||
+      slug === "community/" ||
       slug === "privacy/",
   )
   .map(

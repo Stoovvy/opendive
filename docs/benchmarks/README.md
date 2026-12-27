@@ -1,5 +1,7 @@
 # Desktop agent benchmarks · data and reproduction
 
+[Compare 72 local Qwen3-VL attempts](https://elreco.github.io/opendive/benchmarks/) · [Reproduce the Windows test](local-vision.md) · [Share results](https://github.com/elreco/opendive/issues/new?template=benchmark.yml)
+
 [Read the experiment](../inside-opendive/README.md) · [Compare screenshot sizes](#smaller-screenshots) · [Measure your setup](../latency.md)
 
 Keep the original input pixels when comparing model predictions. The current [interface examples](../../README.md#inside-opendive) use a different bar and layout.

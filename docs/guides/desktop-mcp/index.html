@@ -78,13 +78,20 @@
       </div>
     </div>
 <main id="main"><div class="wrap guide-body"><aside><nav aria-label="On this page">
-<a class="eyebrow" href="../">← All guides</a><a href="#when-should-you-use-desktop-mcp">When should you use desktop MCP?</a>
+<a class="eyebrow" href="../">← All guides</a><a href="#how-do-i-connect-claude-code">How do I connect Claude Code?</a>
+<a href="#when-should-you-use-desktop-mcp">When should you use desktop MCP?</a>
 <a href="#configure-a-local-client">Configure a local client</a>
 <a href="#try-one-action-in-a-disposable-window">Try one action in a disposable window</a>
 <a href="#what-each-tool-can-do">What each tool can do</a>
 <a href="#why-did-the-action-stop">Why did the action stop?</a><a href="../../download/">Download OpenDive ↓</a>
 </nav></aside>
 <article><div class="eyebrow"><a href="../">OpenDive guides</a> &nbsp; / &nbsp; desktop mcp</div><h1>Give your coding assistant a desktop test with MCP</h1><div class="guide-byline">OpenDive contributors · <time datetime="2026-12-19">December 19, 2026</time> · Written with AI assistance</div><p>OpenDive is an open-source desktop MCP server for Windows, macOS and Linux. It lets an MCP client request a screenshot and a reviewed action through Cua Driver. The server runs locally over standard input and output. Your client can still send the approved screenshot to its model.</p>
+<h2 id="how-do-i-connect-claude-code">How do I connect Claude Code?</h2>
+<p>Prepare the source checkout below first. Quit the desktop app. From your test project, replace the example path with the absolute path to the launcher. Use the <a href="https://code.claude.com/docs/en/mcp">Claude Code stdio command</a>.</p>
+<pre><code class="language-sh">claude mcp add --transport stdio opendive -- node &quot;/path/to/opendive/bin/opendive.cjs&quot; mcp
+claude mcp get opendive
+</code></pre>
+<p>Ask for <code>session_status</code> before sharing your screen. Use an isolated workspace with fictional data for your first test.</p>
 <h2 id="when-should-you-use-desktop-mcp">When should you use desktop MCP?</h2>
 <p>Use it when the question depends on a visible desktop window. For example, after exporting a file from a web app, does the installed viewer show the right page? For pure browser checks, a browser test can inspect elements and make repeatable assertions more directly. For a database write, check storage separately.</p>
 <h2 id="configure-a-local-client">Configure a local client</h2>

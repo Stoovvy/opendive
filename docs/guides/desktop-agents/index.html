@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenDive vs OpenSky | Open-source computer use agents</title>
+<!-- site:start -->
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:site_name" content="OpenDive">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="OpenDive developer guides" href="../../guides/feed.xml">
+<meta property="og:url" content="https://elreco.github.io/opendive/guides/desktop-agents/">
+<meta property="og:title" content="OpenDive vs OpenSky | Open-source computer use agents">
+<meta property="og:description" content="Compare OpenDive and OpenSky for ChatGPT sign-in, offline voice control and first-run setup. Try a local desktop task or connect Claude Code over MCP.">
+<meta property="og:image" content="https://elreco.github.io/opendive/social.png">
+<meta property="og:image:alt" content="OpenDive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenDive vs OpenSky | Open-source computer use agents">
+<meta name="twitter:description" content="Compare OpenDive and OpenSky for ChatGPT sign-in, offline voice control and first-run setup. Try a local desktop task or connect Claude Code over MCP.">
+<meta name="twitter:image" content="https://elreco.github.io/opendive/social.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/dm-sans.woff2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://elreco.github.io/opendive/guides/desktop-agents/#page","url":"https://elreco.github.io/opendive/guides/desktop-agents/","name":"OpenDive vs OpenSky | Open-source computer use agents","description":"Compare OpenDive and OpenSky for ChatGPT sign-in, offline voice control and first-run setup. Try a local desktop task or connect Claude Code over MCP.","inLanguage":"en","isPartOf":{"@id":"https://elreco.github.io/opendive/#site"},"about":{"@id":"https://elreco.github.io/opendive/#app"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenDive","item":"https://elreco.github.io/opendive/"},{"@type":"ListItem","position":2,"name":"OpenDive vs OpenSky","item":"https://elreco.github.io/opendive/guides/desktop-agents/"}]}}]}</script>
+<!-- site:end -->
+<meta name="description" content="Compare OpenDive and OpenSky for ChatGPT sign-in, offline voice control and first-run setup. Try a local desktop task or connect Claude Code over MCP.">
+<link rel="canonical" href="https://elreco.github.io/opendive/guides/desktop-agents/">
+<link rel="alternate" hreflang="en" href="https://elreco.github.io/opendive/guides/desktop-agents/">
+<link rel="alternate" hreflang="fr" href="https://elreco.github.io/opendive/fr/guides/desktop-agents/">
+<link rel="alternate" hreflang="x-default" href="https://elreco.github.io/opendive/guides/desktop-agents/">
+<meta name="theme-color" content="#fff8ea">
+<link rel="icon" href="../../icon.svg">
+<link rel="stylesheet" href="../../site.css?v=6">
+<link rel="stylesheet" href="../../navigation.css">
+<link rel="stylesheet" href="../../guides.css">
+<link rel="stylesheet" href="../../lab.css">
+<script defer src="../../navigation.js"></script>
+</head>
+<body class="reading handbook">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6 4a1 1 0 0 1 1.55-.84l13 8a1 1 0 0 1 0 1.68l-13 8A1 1 0 0 1 6 20Z"
+        />
+      </symbol>
+    </svg>
+    <div class="topbar" data-page="guides">
+      <div class="nav-inner">
+        <a class="brand" href="../../"
+          ><img src="../../sun.svg" width="38" height="38" alt="" />OpenDive</a
+        >
+        <nav aria-label="Primary">
+          <a data-section="demo" href="../../#demo">Demos</a
+          ><a data-section="setup" href="../../download/">Downloads</a
+          ><a data-section="latency" href="../../#latency">Speed</a
+          ><a data-section="questions" href="../../#questions">FAQ</a
+          ><a data-section="blog" href="../../inside-opendive/">Blog</a>
+        </nav>
+        <a class="github" href="https://github.com/elreco/opendive"
+          ><svg aria-hidden="true"><use href="#github" /></svg>GitHub<svg
+            class="out"
+            aria-hidden="true"
+          >
+            <use href="#arrow" /></svg
+        ></a>
+      </div>
+    </div>
+<main id="main"><div class="lab wrap">
+ <nav class="lab-nav" aria-label="Explore OpenDive"><a href="../../benchmarks/">Benchmarks</a><a href="../../community/">Community</a><a href="../../guides/desktop-agents/" aria-current="page">Compare agents</a><a hreflang="fr" href="../../fr/guides/desktop-agents/">Français ↗</a></nav>
+ <h1>OpenDive <em>or OpenSky?</em></h1>
+ <div class="lab-copy"><p>Both are open-source desktop agents for Windows, macOS and Linux. Both support voice, typed requests, ChatGPT sign-in and local vision models. The easiest way to choose is to try the same short task on each.</p>
+ <h2>Which setup fits?</h2>
+ <p><a href="https://github.com/saadkamal/opensky/blob/e21779ec5f86165a6c8312ec4ce0a88df6f061bf/README.md">OpenSky 0.9.18</a> walks through microphone setup and three practice requests. Its documentation lists signed Mac and Windows builds and an integrated local Qwen3-VL 2B option.</p>
+ <p>OpenDive uses Cua Driver for standard desktop actions. Start with a typed local command, sign into ChatGPT through Codex subject to your plan limits, or connect a coding assistant over MCP. To compare screen sharing and offline options with OpenAI’s product, read our <a href="../../openai-skydive-alternative/">OpenAI Skydive comparison</a>.</p>
+ <h2>Can I use Ollama without a dedicated GPU?</h2>
+ <p>After installing Ollama, download a small vision model. Set OLLAMA_NO_CLOUD=1 for the Ollama service and restart it. In OpenDive choose Settings → Connection → Ollama and select the downloaded model.</p>
+ <pre><code>ollama pull qwen3-vl:2b-instruct</code></pre>
+ <p>Show a sample page and ask which buttons are visible. Run <code>ollama ps</code>. Check the PROCESSOR column for CPU use. Response time depends on available memory and processor speed. Our GPU timings cannot predict CPU performance. Add Whisper for local speech after testing vision. <a href="https://docs.ollama.com/faq">Ollama FAQ ↗</a></p>
+ <h2>Connect Claude Code over MCP</h2>
+ <p>Use a trusted checkout with Node.js 24 and npm ci. Quit OpenDive, including its tray process. In your test project, replace the example path with the absolute path to the launcher.</p>
+ <pre><code>claude mcp add --transport stdio opendive -- node "/path/to/opendive/bin/opendive.cjs" mcp
+claude mcp get opendive</code></pre>
+ <p>Ask for session_status first. Clear private windows before approving desktop_observe. Your MCP client may send the screenshot to its provider. Each approved action needs a fresh observation. Use a disposable document and verify the result after reopening it.</p>
+ <div class="lab-links"><a href="https://code.claude.com/docs/en/mcp">Claude Code MCP ↗</a><a href="../../guides/desktop-mcp/">Desktop MCP guide →</a><a href="../../benchmarks/">Compare local models →</a><a href="../../download/">Download OpenDive ↓</a></div></div></div></main>
+<footer class="wrap"><a class="brand" href="../../"><img src="../../sun.svg" width="32" height="32" alt="">OpenDive</a>
+<a href="../../download/">Downloads</a>
+<a href="../../guides/">Guides</a>
+<a href="../../privacy/">Privacy</a>
+<a lang="fr" href="../../fr/guides/desktop-agents/">Français</a>
+<a href="https://github.com/elreco/opendive">Star on GitHub ↗</a></footer>
+</body>
+</html>

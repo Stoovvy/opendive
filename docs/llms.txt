@@ -26,6 +26,12 @@ Assistant replies can appear in a temporary caption only while the bar is minimi
 - [Google Sheets to Excalidraw by voice with GPT-Live 1.2 | OpenDive demo](https://elreco.github.io/opendive/demo/funnel/) — Watch OpenDive use a Google Sheets table to create an editable flowchart in Excalidraw with GPT-Live 1.2 and Cua Driver. Recorded on Windows with sample data, AI voices and shortened pauses.
 - [Play an evening mix | OpenDive demo](https://elreco.github.io/opendive/demo/mix/) — Illustrated demo. Play a record, skip to the next track and pause it. OpenDive turns three spoken commands into keyboard shortcuts for a music player.
 - [Turn Amazon orders into an expense report | OpenDive demo](https://elreco.github.io/opendive/demo/orders/) — Illustrated demo. OpenDive skips a cancelled order, adds two deliveries to an expense sheet and drafts a $348 reimbursement email. You review the changes and the email stays in Drafts.
+- [Qwen3-VL 2B vs 4B for local desktop tasks | OpenDive](https://elreco.github.io/opendive/benchmarks/) — Compare 72 local attempts on six changing screens. Filter by model and button hints, check median times and memory, then reproduce the test on your own hardware.
+- [Contribute to OpenDive | Desktop automation projects](https://elreco.github.io/opendive/community/) — Run three free desktop experiments, see the roadmap and find beginner-friendly issues in an open-source computer use project built with Cua Driver.
+- [OpenDive vs OpenSky | Open-source computer use agents](https://elreco.github.io/opendive/guides/desktop-agents/) — Compare OpenDive and OpenSky for ChatGPT sign-in, offline voice control and first-run setup. Try a local desktop task or connect Claude Code over MCP.
+- [Qwen3-VL 2B ou 4B pour piloter un PC en local | OpenDive](https://elreco.github.io/opendive/fr/benchmarks/) — Comparez 72 essais locaux sur six écrans interactifs. Filtrez les modèles et les indices, consultez la durée et la mémoire, puis reproduisez le test sur votre PC.
+- [Contribuer à OpenDive | Projets de contrôle du bureau](https://elreco.github.io/opendive/fr/community/) — Essayez trois expériences gratuites, découvrez la feuille de route et choisissez une première contribution à cet agent de bureau open source basé sur Cua Driver.
+- [OpenDive ou OpenSky | Agents de bureau open source](https://elreco.github.io/opendive/fr/guides/desktop-agents/) — Comparez OpenDive et OpenSky pour la connexion ChatGPT, la voix hors ligne et le premier démarrage. Essayez Ollama sur CPU ou reliez Claude Code par MCP.
 
 ## Get started
 

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Mark Release as ready using a local 2B model.
+
+00:00:03.500 --> 00:00:07.500
+The list moves. The test stops the stale click.
+
+00:00:07.500 --> 00:00:10.500
+Qwen finds Release on row three.
+
+00:00:10.500 --> 00:00:13.800
+It clicks Ready on the next screen.
+
+00:00:13.800 --> 00:00:17.100
+Two clicks sent. Qwen reads the code in 3.18 s.
+
+00:00:17.100 --> 00:00:21.000
+Compare 72 attempts with 2B and 4B.

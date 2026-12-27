@@ -79,6 +79,7 @@
     </div>
 <main id="main"><div class="wrap guide-body"><aside><nav aria-label="On this page">
 <a class="eyebrow" href="../">← All guides</a><a href="#check-vision-before-adding-voice">1. Check vision before adding voice</a>
+<a href="#can-i-run-ollama-on-a-cpu">Can I run Ollama on a CPU?</a>
 <a href="#connect-local-speech-recognition">2. Connect local speech recognition</a>
 <a href="#verify-offline-operation">3. Verify offline operation</a>
 <a href="#does-local-whisper-make-chatgpt-offline">Does local Whisper make ChatGPT offline?</a><a href="../../download/">Download OpenDive ↓</a>
@@ -90,6 +91,8 @@
 <pre><code class="language-sh">ollama pull qwen3-vl:2b-instruct
 </code></pre>
 <p>In <strong>Settings → Connection</strong>, select <strong>Ollama</strong>, choose the installed model and save. With a visible menu on a test page, type “What options are in this menu?” A screen question exercises vision. A command like <code>scroll down</code> can succeed even when the vision model is unavailable.</p>
+<h2 id="can-i-run-ollama-on-a-cpu">Can I run Ollama on a CPU?</h2>
+<p>Yes. Set <code>OLLAMA_NO_CLOUD=1</code> for the Ollama service and restart it. After your first request, run <code>ollama ps</code> and check the PROCESSOR column. A CPU-only setup relies on system RAM. Try a small model and measure time to the first correct click on your own hardware. See the <a href="https://docs.ollama.com/faq">Ollama FAQ</a> and our <a href="../../benchmarks/">Qwen3-VL comparison on a GPU</a> for the test method.</p>
 <h2 id="connect-local-speech-recognition">2. Connect local speech recognition</h2>
 <p>Use the <a href="https://github.com/elreco/opendive/blob/main/docs/local.md#add-voice-with-whisper">Whisper server setup instructions</a>. The helper requires a separate build and model download. Its build instructions have been tested on Apple silicon. Windows and Linux builds may need extra setup.</p>
 <p>Start the server, choose <strong>Refresh</strong> in OpenDive and check that Whisper is ready. Allow microphone access before starting voice. Try “scroll down” on a long page. If the transcription is wrong, check the selected language and microphone before changing your vision model.</p>
