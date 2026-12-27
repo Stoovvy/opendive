@@ -21,6 +21,19 @@ In Drive, try typing “Where is the Export button?” or “Montre-moi où cliq
 
 End the current task and stop voice before switching modes. Switching out of a temporary browser disconnects it. Guide needs an overlay on a supported foreground desktop. It is unavailable on Wayland. For a first look without sharing your screen, use the offline practice in Connection.
 
+## Choose a model for your task
+
+Open **Settings → Connection**. With a long catalog, **All compatible** expands the six suggestions. A model can understand an image and still make mistakes when selecting a control. Try a short request in a test window before giving it a longer task.
+
+| What you want to do | What to look for |
+| --- | --- |
+| Work in a specific background window | Choose a connection with direct tool calls. Cua limits the task to the selected window. |
+| Act on the foreground desktop locally | Exit Background and select a [vision model in Ollama or MonstarX Studio](local.md). The model returns an action plan that OpenDive passes to Cua. |
+| Ask about a changing screen locally | MiniCPM Live answers questions in read-only mode. |
+| Give spoken instructions | Check for **Voice input**, use a live connection or enable local Whisper where available. A model can accept typed requests even when the microphone is unavailable. |
+
+If a model disappears, refresh the catalog and choose again. For DeepSeek, enter the key and click **Refresh** to list models before saving. Only **OpenAI-compatible API** accepts a manual ID. Check that the server supports both images and tool calls.
+
 ## Build a flowchart with Drive
 
 [Watch the recording](https://elreco.github.io/opendive/demo/funnel/) or [download the editable result](demo/activation.excalidraw). Open an empty canvas on excalidraw.com beside a test spreadsheet. Select **Drive** and ask OpenDive to turn the rows into a Mermaid flowchart. In this example the largest drop is from 960 to 288, a loss of 672 people (70%).

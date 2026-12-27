@@ -24,6 +24,8 @@ Hold **Hold to talk** in the companion or enable **Ctrl + Shift + Space** in **S
 
 Open **Settings → Connection**. Long catalogs start with six suggestions, including your saved model when available. Choose **All compatible** for the rest. OpenDive checks declared capabilities such as vision, tools and audio where the provider supplies them. A custom endpoint still needs a compatible model. Try “Point to the search box” in a test window before enabling input.
 
+If the catalog is empty, select **Refresh**. For DeepSeek, enter your API key first. If your saved model disappears, choose another one. Only the custom OpenAI-compatible connection accepts an unverified model ID.
+
 If you use ChatGPT and Whisper is unavailable, **Help me choose** can suggest an audio-capable model on your account. Review where audio will go before you turn on the microphone.
 
 ## Can I use Claude?
