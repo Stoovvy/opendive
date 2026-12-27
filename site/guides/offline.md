@@ -16,6 +16,8 @@ ollama pull qwen3-vl:2b-instruct
 
 In **Settings → Connection**, select **Ollama**, choose the installed model and save. With a visible menu on a test page, type “What options are in this menu?” A screen question exercises vision. A command like `scroll down` can succeed even when the vision model is unavailable.
 
+If the list is empty, choose **Refresh**. OpenDive checks [model capabilities](https://docs.ollama.com/api-reference/show-model-details) and excludes cloud aliases and models without vision. Exit **Background** to use local action plans on the foreground desktop.
+
 ## Can I run Ollama on a CPU?
 
 Yes. Set `OLLAMA_NO_CLOUD=1` for the Ollama service and restart it. After your first request, run `ollama ps` and check the PROCESSOR column. A CPU-only setup relies on system RAM. Try a small model and measure time to the first correct click on your own hardware. See the [Ollama FAQ](https://docs.ollama.com/faq) and our [Qwen3-VL comparison on a GPU](../../benchmarks/) for the test method.

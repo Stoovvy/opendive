@@ -15,7 +15,7 @@ const click = {
   properties: {
     name: { type: "string" },
     row: integer,
-    point: { type: "array" },
+    point: { type: "array", items: integer, minItems: 2, maxItems: 2 },
   },
 };
 const tools = new Map([
@@ -44,8 +44,28 @@ const tools = new Map([
             items: {
               properties: {
                 click,
+                type: {
+                  type: "object",
+                  properties: {
+                    ...click.properties,
+                    value: { type: "string" },
+                  },
+                  required: ["value"],
+                },
                 script: {},
-                drag: {},
+                drag: {
+                  type: "array",
+                  items: integer,
+                  minItems: 4,
+                  maxItems: 4,
+                },
+                insert: { type: "string", minLength: 1 },
+                hover: click.properties.point,
+                scroll: {
+                  type: "object",
+                  properties: { x: integer, y: integer },
+                  required: ["x", "y"],
+                },
                 key: { type: "string" },
               },
             },
@@ -71,7 +91,7 @@ const meta = (overrides = {}) => ({
     ...overrides,
   },
 });
-function fixture() {
+function fixture(visual = false) {
   const calls = [];
   const driver = {
     client: {},
@@ -89,13 +109,22 @@ function fixture() {
                 ? 'Apps: [{"pid":42,"title":"PID 12"},{"pid":43}]'
                 : "Current control",
           },
-          { type: "image", data: "private image" },
+          {
+            type: "image",
+            mimeType: "image/jpeg",
+            data: args.actions ? "changed image" : "private image",
+          },
         ],
-        _meta: meta({ view: args.actions ? 2 : 1 }),
+        _meta: meta({ window: 99, view: args.actions ? 2 : 1 }),
       };
     },
   };
-  const live = new LiveTools(driver);
+  const live = new LiveTools(
+    driver,
+    visual ? (pid, id) => pid === 42 && id === 99 : undefined,
+    undefined,
+    () => ({ width: 1024, height: 640 }),
+  );
   const controller = new AbortController();
   const call = (name, args, review = () => {}, report = () => {}) =>
     modelTool(
@@ -111,6 +140,126 @@ function fixture() {
     );
   return { live, driver, calls, call, controller };
 }
+async function selected() {
+  const f = fixture(true);
+  await f.call("apps", {});
+  await f.call("apps", { select: 42 });
+  const reply = await f.call("computer", {});
+  assert.doesNotMatch(reply, /private image/);
+  return f;
+}
+test("Cua waits for a bounded repaint after input and honors explicit model waits", async () => {
+  const { live, driver, controller, call, calls } = await selected();
+  const catalog = structuredClone(tools);
+  Object.assign(catalog.get("computer").inputSchema.properties, {
+    wait_for: { type: "string", enum: ["window", "change"] },
+    wait_ms: integer,
+  });
+  driver.connect = async () => catalog;
+  await call("computer", {});
+  assert.deepEqual(calls.at(-1), ["computer", {}]);
+  live.takeFrame(controller.signal);
+  await call("computer", batch);
+  assert.deepEqual(calls.at(-1)[1], {
+    ...batch,
+    wait_for: "change",
+    wait_ms: 180,
+  });
+  const explicit = { ...batch, view: 2, wait_for: "window", wait_ms: 450 };
+  await call("computer", explicit);
+  assert.deepEqual(calls.at(-1)[1], explicit);
+});
+test("window coordinates use the actual Cua JPEG, independently of monitor and DPI", async () => {
+  const { live, controller, call, calls } = await selected();
+  const { signal } = controller;
+  const proposed = {
+    view: 1,
+    actions: [
+      { click: { point: [250, 500] } },
+      { drag: [100, 200, 1000, 900] },
+    ],
+  };
+  await assert.rejects(call("computer", proposed), { code: "MCP_NO_INPUT" });
+  assert.equal(live.takeFrame(signal), "data:image/jpeg;base64,private image");
+  let observed;
+  await call("computer", proposed, undefined, (complete, report, changed) => {
+    assert.ok(complete && !report.checked);
+    observed = changed;
+  });
+  assert.equal(observed, true);
+  assert.deepEqual(calls.at(-1), [
+    "computer",
+    {
+      view: 1,
+      actions: [
+        { click: { point: [256, 320] } },
+        { drag: [102, 128, 1023, 576] },
+      ],
+    },
+  ]);
+  assert.deepEqual(proposed.actions[0].click.point, [250, 500]);
+  assert.equal(live.takeFrame(signal), "data:image/jpeg;base64,changed image");
+  await assert.rejects(call("computer", proposed), { code: "MCP_NO_INPUT" });
+  await call(
+    "computer",
+    { view: 2, actions: [{ insert: "A" }, { key: "escape" }] },
+    undefined,
+    (_, __, changed) => assert.equal(changed, false),
+  );
+  assert.deepEqual(calls.at(-1)[1].actions, [
+    { insert: "A" },
+    { key: "escape" },
+  ]);
+  live.reset();
+  assert.equal(live.takeFrame(signal), undefined);
+});
+test("window gestures are bound to the displayed view across review and cancellation", async () => {
+  const { live, controller, call, calls } = await selected();
+  const input = { view: 1, actions: [{ drag: [10, 20, 30, 40] }] };
+  live.takeFrame(controller.signal);
+  await assert.rejects(
+    call("computer", input, () => {
+      live.canShare = () => false;
+    }),
+    { code: "MCP_NO_INPUT" },
+  );
+  assert.equal(live.takeFrame(controller.signal), undefined);
+  assert.equal(calls.length, 3);
+  const other = await selected();
+  assert.equal(other.live.takeFrame(new AbortController().signal), undefined);
+  await assert.rejects(other.call("computer", input), { code: "MCP_NO_INPUT" });
+  const aborted = await selected();
+  aborted.controller.abort();
+  assert.equal(aborted.live.takeFrame(aborted.controller.signal), undefined);
+});
+test("invalid visual calls never consume a view or reach review", async () => {
+  const { live, controller, call, calls } = await selected();
+  live.takeFrame(controller.signal);
+  for (const action of [
+    { type: { point: [400, 500], value: "no field" } },
+    { click: { point: [3, 4], name: "A" } },
+    { click: { row: 42 } },
+    { drag: [5, 6, 7] },
+    { drag: [-1, 2, 3, 4] },
+    { hover: [3, 1001] },
+    { script: "bad" },
+  ])
+    await assert.rejects(
+      call("computer", { view: 1, actions: [action] }, () =>
+        assert.fail("invalid action reached review"),
+      ),
+      { code: "MCP_NO_INPUT" },
+    );
+  assert.equal(calls.length, 3);
+  await call("computer", {
+    view: 1,
+    actions: [{ hover: [500, 500] }, { scroll: { x: 250, y: 750 } }],
+  });
+  assert.deepEqual(calls.at(-1)[1].actions, [
+    { hover: [512, 320] },
+    { scroll: { x: 256, y: 480 } },
+  ]);
+});
 test("live discovery narrows capabilities without modifying the Cua catalog", async () => {
   const { live } = fixture();
   const host = { available: true, connect: async () => new Map() };
@@ -239,6 +388,28 @@ test("an interrupted live approval cannot send input or revive an old view", asy
     { name: "AbortError" },
   );
   assert.equal(calls.length, 3);
+});
+test("a completed navigation key in a partial batch does not block the next field", () => {
+  const recovery = new Recovery();
+  const edit = (view, value) =>
+    step("computer", { view, actions: [{ insert: value }, { key: "escape" }] });
+  const partial = step("computer", {
+    view: 1,
+    actions: [{ insert: "A" }, { key: "escape" }, first, last],
+  });
+  recovery.partial(partial, { sent: 2, attempted: 3 });
+  recovery.assertFresh(edit(2, "B"));
+  assert.throws(() => recovery.assertFresh(edit(2, "A")), {
+    code: "ALREADY_SENT",
+  });
+  assert.throws(
+    () => recovery.assertFresh(step("computer", { view: 2, actions: [first] })),
+    { code: "ALREADY_SENT" },
+  );
+  recovery.partial(edit(3, "B"), { attempted: 2, sent: 1 });
+  assert.throws(() => recovery.assertFresh(edit(4, "C")), {
+    code: "ALREADY_SENT",
+  });
 });
 test("partial receipts protect attempted input across views and leave the unsent suffix pending", () => {
   const recovery = new Recovery();

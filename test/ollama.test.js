@@ -26,7 +26,13 @@ function setup(replies, overrides = {}) {
         return { ok: true, json: async () => ({ capabilities: ["vision"] }) };
       if (url.endsWith("/v1/models"))
         return Response.json({
-          data: [{ id: "test", owned_by: "monstarx-studio" }],
+          data: [
+            {
+              id: "test",
+              owned_by: "monstarx-studio",
+              capabilities: { vision: true },
+            },
+          ],
         });
       const studio = overrides.provider === "studio";
       assert.equal(

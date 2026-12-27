@@ -105,6 +105,13 @@ function liveInputs(args) {
         return { tool: key, args: value };
       case "type":
         return { tool: "type_text", args: { ...value, text: value?.value } };
+      case "insert":
+        return { tool: "type_text", args: { text: value } };
+      case "drag":
+      case "hover":
+      case "scroll":
+      case "menu":
+        return { tool: key, args: value };
       case "set":
         return { tool: "set_value", args: value };
       case "key":

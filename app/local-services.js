@@ -69,6 +69,7 @@ async function studioModel(request = fetch, signal) {
     throw Error(
       "This Studio model can’t see the screen. For Qwen4, choose 10 GB Memory Saver or turn it off.",
     );
+  if (entry.capabilities?.vision !== true) throw Error(fail);
   return entry.id;
 }
 async function verifyOllama(model, request = fetch, signal) {

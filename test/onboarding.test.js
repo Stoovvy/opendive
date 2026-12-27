@@ -48,6 +48,12 @@ const sample = {
   model: "gpt-realtime",
   autoListen: true,
 };
+test("Realtime cannot save a model outside its supported list", () => {
+  assert.throws(
+    () => saveConfig({}, { ...sample, model: "text-only" }, storage, {}),
+    /Choose a model/,
+  );
+});
 test("ChatGPT local voice is opt-in and survives switching providers", () => {
   const prefs = { provider: "chatgpt", model: "mock", preferences: "" };
   const initial = saveConfig({}, prefs, storage, {});

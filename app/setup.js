@@ -38,6 +38,15 @@ const descriptions = {
     "While listening, MiniCPM receives your mic and a screen image every second, even in silence. It writes temporary files on this computer. Replies are read-only. Type built-in commands to act.",
 };
 const localProviders = ["studio", "minicpm", "ollama"];
+function updateProviderScope() {
+  // Background sessions require direct tools. Local action plans target
+  // the foreground desktop and must never silently break that boundary.
+  const bound = Boolean(workScope);
+  for (const option of $("provider").options) {
+    if (localProviders.includes(option.value)) option.disabled = bound;
+  }
+  $("guideChoices").querySelector('[data-route="local"]').disabled = bound;
+}
 let localSpeech = false;
 let prefs,
   page,
@@ -51,7 +60,8 @@ const tested = new Set();
 const attempted = new Set();
 const selected = () => $("provider").value;
 const modelId = () =>
-  $("model").hidden ? $("modelList").value : $("model").value.trim();
+  selected() === "custom" ? $("model").value.trim() : $("modelList").value;
+const removingKey = () => remove && !$("key").value.trim();
 const chatWhisper = () => selected() === "chatgpt" && $("localVoice").checked;
 const videoSelected = () => selected() === "chatgpt" && $("liveVideo").checked;
 const gatewayProviders = ["trustedrouter", "vercel", "deepseek", "custom"];
@@ -66,13 +76,15 @@ const languageEntry = () =>
   prefs.languages.find(({ id }) => id === $("language").value);
 const speechBlocked = () => usesWhisper() && languageEntry()?.whisper === false;
 const canSpeak = () =>
-  videoSelected() ||
-  (!speechBlocked() &&
-    (chatWhisper() || routerWhisper()
-      ? localSpeech && choices.some((m) => m.id === modelId())
-      : choices.some((m) => m.id === modelId() && m.audio) ||
-        selected() === "api" ||
-        (["ollama", ...gatewayProviders].includes(selected()) && localSpeech)));
+  (selected() === "custom" || !!modelId()) &&
+  (videoSelected() ||
+    (!speechBlocked() &&
+      (chatWhisper() || routerWhisper()
+        ? localSpeech && choices.some((m) => m.id === modelId())
+        : choices.some((m) => m.id === modelId() && m.audio) ||
+          selected() === "api" ||
+          (["ollama", ...gatewayProviders].includes(selected()) &&
+            localSpeech))));
 
 let languageNames;
 function loadLanguages(selectedLanguage = prefs.language) {
@@ -163,16 +175,7 @@ function buttons() {
   $("save").disabled =
     checking ||
     pendingProviderLoad ||
-    (!choices.length &&
-      [
-        "chatgpt",
-        "openrouter",
-        "trustedrouter",
-        "vercel",
-        "deepseek",
-        "studio",
-        "minicpm",
-      ].includes(selected()));
+    (selected() !== "custom" && !modelId() && !removingKey());
   $("secondary").disabled = checking;
 }
 function tabs(name) {
@@ -288,8 +291,8 @@ function refreshVoice() {
   $("liveOptions").hidden = !videoSelected();
   $("localVoice").disabled = videoSelected();
   const id = selected();
-  const known =
-    id !== "custom" && choices.some((m) => m.id === modelId() && !m.unverified);
+  const known = id !== "custom" && choices.some((m) => m.id === modelId());
+  $("capability").hidden = !modelId();
   $("modelPath").textContent = !modelId()
     ? ""
     : modelMode(
@@ -354,7 +357,6 @@ function refreshVoice() {
   buttons();
 }
 let expandedModels = false;
-let allowCustom = false;
 let localStateKey = "";
 let accountStateKey = "";
 let emptyModelKey = "";
@@ -369,6 +371,7 @@ function setAccountState(key) {
 function setEmptyModel(key) {
   emptyModelKey = key || "";
   $("modelList").replaceChildren(new Option(tr(emptyModelKey), ""));
+  $("modelList").disabled = true;
 }
 function providerKeyPlaceholder(id, cred) {
   if (remove) return tr("Key will be removed on save");
@@ -416,8 +419,7 @@ function relabelProvider() {
       : tr("All compatible ({count})", { count: choices.length });
   const choiceMap = new Map(choices.map((m) => [m.id, m]));
   for (const option of Array.from($("modelList").options)) {
-    if (option.value === "custom") option.textContent = tr("Custom model…");
-    else if (option.value === "" && emptyModelKey)
+    if (option.value === "" && emptyModelKey)
       option.textContent = tr(emptyModelKey);
     else {
       const m = choiceMap.get(option.value);
@@ -461,9 +463,9 @@ function shortlist(list, saved) {
     .slice(0, 6)
     .map((id) => index.get(id));
 }
-function populate(list, custom = false, saved = prefs.models[selected()]) {
+function populate(list, picked) {
+  const saved = picked || prefs.models[selected()];
   choices = list;
-  allowCustom = custom;
   emptyModelKey = "";
   const more = $("moreModels");
   more.hidden = list.length <= 6;
@@ -487,33 +489,37 @@ function populate(list, custom = false, saved = prefs.models[selected()]) {
         ),
     ),
   );
-  if (custom) menu.add(new Option(tr("Custom model…"), "custom"));
   menu.hidden = manual;
+  menu.disabled = !list.length;
   if (list.some((m) => m.id === saved)) menu.value = saved;
   else if (
-    custom &&
+    list.length &&
     saved &&
-    (selected() !== "ollama" || !list.length || saved !== prefs.models.ollama)
-  )
-    menu.value = "custom";
-  if (saved && list.length && menu.value !== saved && menu.value !== "custom")
+    (picked || prefs.savedModels.includes(selected()))
+  ) {
+    // A rescan or a provider change must never silently switch a saved model.
+    emptyModelKey = "Choose a model first.";
+    const prompt = new Option(tr(emptyModelKey), "");
+    prompt.disabled = true;
+    menu.prepend(prompt);
+    menu.value = "";
+  }
+  if (!manual && list.length && menu.value !== saved)
     $("autoListen").checked = false;
-  $("model").value = saved || "";
-  $("model").hidden = !manual && menu.value !== "custom";
+  $("model").value = manual ? saved || "" : "";
+  $("model").hidden = !manual;
   capabilities();
 }
 $("moreModels").onclick = () => {
   const picked = modelId(),
     speed = $("speed").value;
   expandedModels = !expandedModels;
-  populate(choices, allowCustom, picked);
+  populate(choices, picked);
   if ([...$("speed").options].some((o) => o.value === speed))
     $("speed").value = speed;
   $("modelList").focus();
 };
 $("modelList").onchange = () => {
-  $("model").hidden = $("modelList").value !== "custom";
-  if (!$("model").hidden) $("model").focus();
   capabilities();
   if (selected() === "openrouter") {
     $("autoListen").checked = false;
@@ -687,6 +693,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     if (videoSelected() || chatWhisper()) $("setupOptions").open = true;
   }
   $("localPanel").hidden = !localProviders.includes(id) && !usesWhisper();
+  $("localGuide").hidden = false;
   localSpeech = false;
   $("notice").textContent = tr(descriptions[id]);
   $("fallback").hidden = true;
@@ -710,14 +717,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     return;
   }
   if (id === "api") {
-    populate(
-      [
-        { id: "gpt-realtime-2.1", audio: true },
-        { id: "gpt-realtime-2.1-mini", audio: true },
-        { id: "gpt-realtime", audio: true },
-      ],
-      true,
-    );
+    populate(prefs.realtimeModels.map((id) => ({ id, audio: true })));
     return;
   }
   if (gatewayProviders.includes(id)) {
@@ -727,7 +727,9 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       populate([]);
       if (id !== "custom") setEmptyModel("Loading vision models…");
     }
-    const result = await dive.invoke("gatewayModels", id);
+    // Only send a draft to its own provider on an explicit refresh.
+    const draft = id === "deepseek" && refresh ? $("key").value.trim() : "";
+    const result = await dive.invoke("gatewayModels", id, draft);
     if (ticket !== generation) return;
     localSpeech = result.speech;
     setLocalState(
@@ -737,8 +739,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       refreshVoice();
       return;
     }
-    // DeepSeek lists models only with a key, so a new user sees the default.
-    const listed = id !== "deepseek" || cred.saved || cred.env;
+    const listed = id !== "deepseek" || keyAvailable(id);
     if (!result.models.length && listed) {
       warning(
         id === "deepseek"
@@ -754,18 +755,18 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     }
     // Read the pick after loading so edits made during Refresh survive.
     const picked = refresh && modelId();
-    populate(
-      result.models.length
-        ? result.models
-        : [{ id: prefs.models[id], unverified: true }],
-      true,
-      picked || undefined,
-    );
+    populate(result.models, picked);
+    if (!result.models.length)
+      setEmptyModel(
+        listed
+          ? "No available models"
+          : "Enter your DeepSeek key, then select Refresh.",
+      );
     return;
   }
   if (localProviders.includes(id)) {
     setLocalState("Checking local services…");
-    const keepModel = refresh && id === "ollama";
+    const keepModel = refresh && id !== "minicpm";
     if (!keepModel) {
       populate([]);
       setEmptyModel("Looking for models…");
@@ -788,10 +789,9 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     const picked = keepModel && modelId();
     populate(
       models.map((id) => ({ id, audio: mini || localSpeech })),
-      id === "ollama",
-      picked || undefined,
+      picked,
     );
-    if (!models.length && id !== "ollama") setEmptyModel("No model connected");
+    if (!models.length) setEmptyModel("No model connected");
     return;
   }
   populate([]);
@@ -833,10 +833,11 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     }
   }
   if (id === "openrouter" && !list.length) {
-    list = [{ id: prefs.defaults.openrouter, audio: true, unverified: true }];
-    warning(
-      tr("Could not load the OpenRouter catalog. Showing the default model."),
-    );
+    setEmptyModel("No available models");
+    $("localPanel").hidden = false;
+    $("localGuide").hidden = true;
+    setLocalState("Catalog unavailable. Refresh to try again.");
+    return;
   }
   populate(list);
   if (id === "openrouter") await checkModelSpeech();
@@ -858,11 +859,21 @@ $("login").onclick = () => loadProvider(true);
 $("getKey").onclick = () =>
   dive.invoke("getKey", selected()).catch((e) => warning(message(e)));
 $("provider").onchange = () => loadProvider();
+$("key").oninput = () => {
+  if (selected() === "deepseek") {
+    generation++;
+    populate([]);
+    setEmptyModel("No available models");
+    setLocalState("Refresh to check available models.");
+  }
+  buttons();
+};
 $("remove").onclick = () => {
   remove = true;
   $("key").value = "";
   $("key").placeholder = tr("Key will be removed on save");
   $("remove").hidden = true;
+  buttons();
 };
 function isReady(name, state) {
   // Never let an old successful media test mask a macOS grant that was revoked.
@@ -1217,7 +1228,12 @@ async function save(listen) {
       return;
     }
   }
-  if (!modelId()) {
+  // Keep credential removal available during a catalog outage.
+  const model = removingKey() && !modelId() ? prefs.models[id] : modelId();
+  if (
+    !model ||
+    (id !== "custom" && !removingKey() && !choices.some((m) => m.id === model))
+  ) {
     tabs("Connection");
     warning(tr("Choose a model first."));
     return;
@@ -1237,7 +1253,7 @@ async function save(listen) {
     prefs = await dive.invoke("save", {
       appNotes: notesEditor.value(),
       provider: id,
-      model: modelId(),
+      model,
       baseUrl: id === "custom" ? customRoot : undefined,
       language: $("language").value,
       speed: $("speed").value,

@@ -10,6 +10,46 @@ class Visibility {
     if (!this.parked && !this.win.isDestroyed() && !this.win.isVisible())
       this.win.showInactive();
   }
+  // Keep Stop clickable even when the driver needs Escape in the same
+  // batch. Only move our own overlay. Cua still owns actual hit testing.
+  avoid(actions, window, area, focused = () => this.win.isFocused()) {
+    const win = this.win;
+    if (win.isDestroyed() || !win.isVisible() || focused()) return;
+    const { x, y, width, height } = win.getBounds();
+    const points = [];
+    for (const a of actions) {
+      const xy =
+        a.drag ||
+        a.hover ||
+        Object.values(a)[0].point ||
+        (a.scroll && [a.scroll.x, a.scroll.y]);
+      if (!xy) continue;
+      for (let i = 0; i < xy.length; i += 2)
+        points.push([
+          window.x + (xy[i] * window.width) / 1000,
+          window.y + (xy[i + 1] * window.height) / 1000,
+        ]);
+    }
+    const covers = (top) =>
+      points.some(
+        ([px, py]) =>
+          px >= x - 16 &&
+          px < x + width + 16 &&
+          py >= top - 16 &&
+          py < top + height + 16,
+      );
+    if (!covers(y)) return;
+    const next = [area.y, area.y + area.height - height].find(
+      (top) => !covers(top),
+    );
+    if (next === undefined) return;
+    win.setPosition(x, next);
+    return () => {
+      if (win.isDestroyed() || focused()) return;
+      const current = win.getBounds();
+      if (current.x === x && current.y === next) win.setPosition(x, y);
+    };
+  }
   park(point) {
     // Leave Stop visible during captures. A physical click behind the bar
     // must still reach its target. Never park an explicitly focused bar.

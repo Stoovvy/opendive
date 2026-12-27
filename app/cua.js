@@ -281,7 +281,7 @@ class Cua {
         ? [
             "mcp",
             "--direct",
-            "--allow-foreground",
+            this.foreground ? "--foreground" : "--allow-foreground",
             "--image-format",
             "jpeg",
             "--image-quality",
@@ -481,9 +481,10 @@ class Cua {
   async apps(signal) {
     return appsFrom(await this.call("list_apps", {}, signal));
   }
-  liveSession() {
+  liveSession({ foreground = false } = {}) {
     const child = new Cua(path.dirname(this.exe), this.themeFile, this.prefs);
     child.packed = true;
+    child.foreground = foreground;
     return child;
   }
   // Never upgrade the shared desktop runtime. A browser grant must not

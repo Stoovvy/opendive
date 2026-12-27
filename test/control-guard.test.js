@@ -52,6 +52,21 @@ function setup({
   return { guard, events };
 }
 
+test("observing a window view clears desktop targets and acknowledges only that view", async () => {
+  const { guard } = setup();
+  await guard.observe("desktop", true);
+  guard.windowTarget = () => ({ pid: 42, window_id: 99 });
+  guard.observedWindow = guard.windowTarget();
+  let received = 0;
+  assert.match(
+    guard.observeWindow(7, () => received++),
+    /view 7/,
+  );
+  assert.equal(received, 1);
+  assert.equal(guard.observation, null);
+  assert.equal(guard.awaitingScreen, false);
+  assert.throws(() => guard.keyboardTarget(), /No shared keyboard target/);
+});
 test("only named, in-bounds controls are eligible and native identities stay private", () => {
   const list = controlMap(
     view(

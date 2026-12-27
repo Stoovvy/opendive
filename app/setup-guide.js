@@ -192,14 +192,9 @@ $("useSetup").onclick = async () => {
     if (model && choices.some((m) => m.id === model)) {
       $("modelList").value = model;
       $("modelList").onchange();
-    } else if (id === "ollama") {
-      // Do not silently replace a missing recommendation with a text-only tag.
-      $("modelList").value = "custom";
-      $("model").value = "";
-      $("modelList").onchange();
-      warning(
-        tr("Install a vision model, then refresh or enter its model ID."),
-      );
+    } else if (id === "ollama" && !choices.length) {
+      warning(tr("Install a local vision model in Ollama."));
+      $("rescan").focus();
       return;
     }
     if (prefs.liveModels[id] && !keyAvailable(id)) $("key").focus();
