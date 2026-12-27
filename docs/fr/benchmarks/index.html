@@ -118,6 +118,16 @@
 <details><summary>Détail des six tâches</summary>
 <div class="lab-task"><strong>Vérifier un reçu de 42</strong><span class="miss">unsupported-action</span><span class="hit">6,71 s</span><span class="hit">3,95 s</span></div><div class="lab-task"><strong>Relier un rectangle à Output</strong><span class="hit">4,74 s</span><span class="hit">4,70 s</span><span class="hit">4,71 s</span></div><div class="lab-task"><strong>Retrouver l’ordre du jour</strong><span class="miss">incomplete</span><span class="miss">incomplete</span><span class="miss">incomplete</span></div><div class="lab-task"><strong>Épingler un fichier après chargement</strong><span class="hit">3,72 s</span><span class="hit">3,69 s</span><span class="hit">3,64 s</span></div><div class="lab-task"><strong>Retrouver Release après un déplacement</strong><span class="hit">3,53 s</span><span class="hit">3,33 s</span><span class="hit">3,31 s</span></div><div class="lab-task"><strong>Prévisualiser un brouillon pour Paris</strong><span class="hit">3,45 s</span><span class="hit">7,00 s</span><span class="hit">6,91 s</span></div>
 </details></section></div>
+ <section class="lab-copy lab-outcome-guide" aria-labelledby="benchmark-outcome-guide-title">
+<h2 id="benchmark-outcome-guide-title">Que signifient ces libellés d’échec ?</h2>
+<dl>
+<dt><code>wrong-target</code></dt>
+<dd>Un clic a sélectionné une autre cible que celle prévue. <strong>Exemple :</strong> La tâche attendait « Paramètres », mais le test a cliqué sur « Aide ».</dd>
+<dt><code>incomplete</code></dt>
+<dd>Le scénario n’a pas terminé la séquence prévue ou n’a pas affiché la confirmation finale. <strong>Exemple :</strong> Il a fait la première de deux sélections requises, puis s’est arrêté.</dd>
+<dt><code>unsupported-action</code></dt>
+<dd>Une action n’était pas autorisée par cette tâche à cette étape, ou le test a atteint sa limite d’actions. <strong>Exemple :</strong> La tâche attendait un clic sur un bouton, mais le test a essayé de faire défiler l’écran. Cette limite appartient au scénario de test, pas aux capacités d’OpenDive.</dd>
+</dl></section>
  <div class="lab-copy"><p>Les indices ajoutent le nom et les coordonnées des boutons visibles ainsi que l’état du champ actif. Le 2B reste à 12/18 mais retrouve la ligne déplacée avec les indices et rate le fichier retardé. Le 4B réussit 18/18 avec les indices et 14/18 sans.</p>
  <p>Les durées comprennent la réponse finale sur les essais réussis. Les tâches réussies peuvent varier selon le groupe. Une cible incorrecte, une action non prise en charge ou un parcours incomplet comptent comme un échec. Six scénarios répétés ne suffisent pas à prédire les performances dans toutes les applications.</p>
  <h2>Le matériel et le protocole</h2>

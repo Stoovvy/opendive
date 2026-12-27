@@ -206,6 +206,38 @@ const attr = (node, name) =>
   node.attrs.find((entry) => entry.name === name)?.value;
 const hasClass = (node, name) =>
   (attr(node, "class") || "").split(/\s+/).includes(name);
+for (const [url, exampleLabel, requiredPhrases] of [
+  [base + "benchmarks/", "Example:", ["at that step", "action limit"]],
+  [base + "fr/benchmarks/", "Exemple :", ["à cette étape", "limite d’actions"]],
+]) {
+  const html = pages.get(url)?.html;
+  assert(html, "Missing benchmark results page: " + url);
+  const guides = findAll(parse(html), (node) =>
+    hasClass(node, "lab-outcome-guide"),
+  );
+  assert.equal(guides.length, 1, url + " needs one visible outcome guide");
+  const terms = findAll(guides[0], (node) => node.nodeName === "dt").map(
+    (node) => pageText(node).trim(),
+  );
+  assert.deepEqual(terms, ["wrong-target", "incomplete", "unsupported-action"]);
+  const definitions = findAll(guides[0], (node) => node.nodeName === "dd");
+  assert.equal(
+    definitions.length,
+    terms.length,
+    url + " needs one definition per label",
+  );
+  for (const definition of definitions)
+    assert(
+      pageText(definition).includes(exampleLabel),
+      url + " needs a plain-language example for each label",
+    );
+  const unsupportedText = pageText(definitions[2]).toLowerCase();
+  for (const phrase of requiredPhrases)
+    assert(
+      unsupportedText.includes(phrase),
+      url + " needs to explain the current-step and action-limit conditions",
+    );
+}
 const play = elements.find((node) => hasClass(node, "dp-play"));
 assert.equal(play?.nodeName, "button", "Demo play control must be a button");
 assert.equal(attr(play, "type"), "button");
