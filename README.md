@@ -105,11 +105,11 @@ In **Settings → Connection**, start with the suggested models. You can save a 
 
 ## Speed and accuracy
 
-Both models ran the same ten tasks in simulated Windows apps. Each task required two correct clicks and a fresh confirmation code.
+Gemini 4 Live and GPT-6.3 Astra attempted the same ten tasks using screenshots of simulated Windows apps. A pass required two correct clicks and a fresh confirmation code. In a separate [Cua Driver test](docs/latency.md#live-selected-window-test-on-windows), Astra used native controls in a window whose list changed order after the first read.
 
 [![Median first click, total time and success rates for ten shared OpenDive tasks](docs/benchmarks/performance.svg)](https://elreco.github.io/opendive/#latency)
 
-[Explore each result](https://elreco.github.io/opendive/#latency) · [50-task benchmark](docs/latency.md#isolated-tasks) · [Recovery and form tests](docs/latency.md#recovery-tests) · [Test a model on a changing screen](docs/latency.md#testing-a-provider-against-a-changing-screen)
+[Explore each result](https://elreco.github.io/opendive/#latency) · [50-task Gemini results and raw data](docs/latency.md#isolated-tasks) · [Recovery and form tests](docs/latency.md#recovery-tests) · [Test a model on a changing screen](docs/latency.md#testing-a-provider-against-a-changing-screen)
 
 ## Local commands
 

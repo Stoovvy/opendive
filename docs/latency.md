@@ -1,5 +1,7 @@
 # How fast is OpenDive?
 
+[Latest Windows timings and success rates](#isolated-tasks) · [Selected window with Cua Driver](#live-selected-window-test-on-windows)
+
 ## OpenDive 1.5.0 recovery timing
 
 A Windows x64 check compared the time spent in `waitForIdle` after a pre-dispatch target change. The same Node 22.16.0 process ran seven trials per version with a fixed pointer, constant foreground ID and real timers. No action was sent.
@@ -202,30 +204,54 @@ Run `npm run results` to recheck the recorded timings and score the saved points
 
 ![Comparison of median click time, total time and correct results for the same ten tasks](benchmarks/performance.svg)
 
-Windows x64, December 18, 2026. Each run used a new agent per task. The first click and total duration include model startup. Medians include unsuccessful runs. [Per-task results](benchmarks/desktop-1.6.0-win-x64.json)
+<!-- performance:start -->
+[OpenDive 1.11.24](https://github.com/elreco/opendive/tree/e8d0053b8ea52b976c819ecd5aa57f36f13e4567) · Dec 27, 2026 · Windows x64 · [Per-task results](benchmarks/desktop-1.11.24-win-x64.json)
 
-| Connection | Tasks | Correct | Median first click | Median total |
+| Screenshot test | Task IDs | Passed | Median first click (samples) | Median total |
 | --- | --- | ---: | ---: | ---: |
-| Gemini 4 Live | 1–10 | 10/10 | 1.91 s | 6.10 s |
-| GPT-6.3 Astra via ChatGPT | 1–10 | 6/10 | 7.17 s | 15.91 s |
-| Gemini 4 Live | 1–50 | 48/50 | 1.66 s | 5.63 s |
+| Gemini 4 Live | 1–10 | 10/10 | 1.60 s (10) | 4.27 s |
+| GPT-6.3 Astra | 1–10 | 3/10 | 7.17 s (10) | 13.19 s |
+| Gemini 4 Live | 1–50 | 48/50 | 1.33 s (48) | 4.59 s |
 
-The first ten Gemini tasks are a subset of the full run. Each scenario requires two choices and reading a random code. Gemini missed two codes or returned an incomplete result. Astra chose one incorrect target and returned three incorrect or incomplete results. The sample is small and uses synthetic tasks. It does not predict general desktop reliability or voice latency.
+**Separate window test.** GPT-6.3 Astra via ChatGPT and Cua Driver 0.87.0 passed **8/10** tasks after a list reorder. Median total time was **24.74 s**. [How window control differs](#live-selected-window-test-on-windows)
+<!-- performance:end -->
 
+The chart compares IDs 1–10. Those ten Gemini tasks are part of the 50-task run. Each trial started a new agent with a 60-second timeout, no warm-up and no control labels. The agent saw screenshots of a private Electron window. A pass required both correct selections in order and the random confirmation code in the reply. Each task ran once per model.
+
+First click measures time to the first click attempt, even if it missed. A run without a click has no first-click time. Total time includes every attempt, including early stops. Both timings include model startup. The chart uses the midpoint of the two middle values for even sample sizes. The CLI's nearest-rank p50 can differ. A fast failure can lower the median, so read speed together with the pass count.
+
+In the 1.11.24 run Astra stopped early five times, selected one wrong target and missed one confirmation. Gemini's two failures were outside the shared ten. Task 20 ended early and task 50 requested an unsupported action. Neither produced a click. The [1.6.0 results](benchmarks/desktop-1.6.0-win-x64.json) remain available for reference. The tasks are unchanged, but timing and recovery logic evolved. These small samples cannot establish a general speedup or predict reliability in a specific app.
 
 Run **npm run bench** to validate 50 two-step scenarios across ten synthetic workspaces on Windows, macOS or Linux. CI repeats this on every PR and main build. This mode checks the fixtures with known coordinates. It provides no model success rate.
 
-Run **npm run bench -- chatgpt gpt-6.3-astra 3** or **npm run bench -- gemini gemini-4-live 50** with the corresponding sign-in or environment key. Live runs consume credits. Each request must pick the right item, apply the requested action, then read a fresh random code. Inputs are restricted to the private Electron fixture. The test measures visual decisions and adapter execution, excluding native OS dispatch, real accounts, microphone recognition and human approval latency. Each JSON line records elapsed time and outcome. The final row groups the result by OS, architecture, connection and model.
+Run **npm run bench -- chatgpt gpt-6.3-astra 10** or **npm run bench -- gemini gemini-4-live 50** with the corresponding sign-in or environment key. Live runs consume credits. Inputs are restricted to the private Electron fixture. The test measures visual decisions and adapter execution, excluding native OS dispatch, personal desktop content, microphone recognition and human approval latency. Each JSON line records elapsed time and outcome. The final row groups the result by OS, architecture, connection and model.
 
 The optional Model benchmarks workflow runs manually or on Mondays on main. To enable paid tests set the repository variable OPENDIVE_BENCH_MODELS to a JSON array such as [{"provider":"gemini","model":"gemini-4-live"}] and provide the matching BENCH_GEMINI, BENCH_OPENAI (api) or BENCH_OPENROUTER secret. Each configured model runs 50 tasks on each of three systems. Remove the variable to disable.
 
 ## Live selected-window test on Windows
 
-Run **npm run driver**, sign in to ChatGPT, and run **npm run test:window-task** in an interactive Windows session with GPT-6.3 Astra available. This opt-in check uses account quota. Leave the two test windows alone during the run. It opens a temporary OpenDive profile with automatic review and selects a disposable test window in a separate process. The model receives the synthetic window controls. The test stops if the window cannot be bound. No user desktop screenshot is needed.
+The separate landing page result uses the same ten item and action pairs with a different prompt and input path. OpenDive reads native controls from a selected window, then the fixture reorders the list. A pass requires the reorder, the exact click sequence and the fresh reference in the reply. The fixture checks the clicks independently. The final test exit status also checks the reply. Native timing starts at command submission, after connecting to the selected window, so keep it separate from screenshot timings.
+
+In the 1.11.24 run Astra selected Sketches but never clicked Compress (task 3). It also clicked Start work on Fix scrolling instead of Audit links (task 5). The latter ended with **Reply received**. The independent check caught the wrong ticket and counted it as a failure. See [issue #59](https://github.com/elreco/opendive/issues/59).
+
+To reproduce the ten trials, run `npm run driver` first and sign in to ChatGPT. Use an interactive Windows session with GPT-6.3 Astra available. Each trial uses account quota. Leave the two test windows alone during the run.
+
+```powershell
+$env:OPENDIVE_CASE = "move"
+foreach ($number in 1..10) {
+  $env:OPENDIVE_CASE_ID = "$number"
+  npm run test:window-task
+}
+Remove-Item Env:OPENDIVE_CASE, Env:OPENDIVE_CASE_ID
+```
+
+Each run of **npm run test:window-task** opens a temporary OpenDive profile with automatic review and selects a disposable test window in a separate process. The model receives the synthetic window controls. The test stops if the window cannot be bound. No user desktop screenshot is needed.
 
 In the default test the window changes the list order after the model inspects it. Success requires exactly two clicks on the intended project and status, followed by the random confirmation code in the reply. A returned message alone cannot pass the test. The timer covers the request from submission through the final response. It excludes launching OpenDive, selecting the window and microphone input.
 
-On Windows x64, Cua Driver 0.77.1, the 1.9.6 code stopped twice at a confirmation question after opening the project. With the updated review guidance, three fresh sessions completed the request without a follow-up (16.1, 16.3 and 13.8 seconds). The checked-in test also passed in 22.4 seconds. These are isolated samples of a single reversible task. A separate [fixture-based trial](#live-chatgpt-on-isolated-tasks) exercises coordinate input without the native driver.
+### Earlier development runs
+
+On Windows x64 with Cua Driver 0.77.1, the 1.9.6 code stopped twice at a confirmation question after opening the project. With the updated review guidance, three fresh sessions completed the request without a follow-up (16.1, 16.3 and 13.8 seconds). The checked-in test also passed in 22.4 seconds. These are isolated samples of a single reversible task. A separate [fixture-based trial](#live-chatgpt-on-isolated-tasks) exercises coordinate input without the native driver.
 
 To vary the task in PowerShell, set `$env:OPENDIVE_CASE="delay"` and `$env:OPENDIVE_CASE_ID="2"` before running the same command. IDs 1–50 select generated lists for move, delay, missing, ambiguous, read and stop. For draft they vary the amounts. Project uses the original French request. The test only passes when the independent window audit agrees with the expected effects. Code checks look for the freshly generated number in the reply. No classifier grades the wording of a clarification or refusal.
 

@@ -2,6 +2,16 @@
 
 [Compare 72 local Qwen3-VL attempts](https://elreco.github.io/opendive/benchmarks/) · [Reproduce the Windows test](local-vision.md) · [Share results](https://github.com/elreco/opendive/issues/new?template=benchmark.yml)
 
+## Windows desktop tests
+
+[Compare the ten shared tasks](https://elreco.github.io/opendive/#latency) · [Measurements and reproduction steps](../latency.md#isolated-tasks) · [Window control with Cua](../latency.md#live-selected-window-test-on-windows)
+
+Each versioned desktop report records the tested source separately from the latest app release. The screenshot trials use a private Electron window. A missing first click is recorded as `null`. The separate window trials use real Cua input on synthetic data. A matching click trace alone cannot pass the test. The answer must also contain the new reference code.
+
+The site generator loads the highest versioned `desktop-<version>-win-x64.json` report and rejects incomplete data. Run `npm run site` to refresh the English and French charts, the README graphic and the table in the latency guide together. Run `npm run site:check` to verify the generated files.
+
+## Historical voice and pointing tests
+
 [Read the experiment](../inside-opendive/README.md) · [Compare screenshot sizes](#smaller-screenshots) · [Measure your setup](../latency.md)
 
 Keep the original input pixels when comparing model predictions. The current [interface examples](../../README.md#inside-opendive) use a different bar and layout.

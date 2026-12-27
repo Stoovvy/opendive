@@ -40,9 +40,23 @@ const version = original("download/").match(
 )[1];
 const performanceReport = require("./performance");
 save("benchmarks/performance.svg", performanceReport.graphic());
+const latency = read("docs/latency.md");
+const resultsBlock =
+  /<!-- performance:start -->[\s\S]*?<!-- performance:end -->/;
+if (!resultsBlock.test(latency))
+  throw Error("Missing performance table in latency.md");
+save(
+  "latency.md",
+  latency.replace(
+    resultsBlock,
+    "<!-- performance:start -->\n" +
+      performanceReport.markdown() +
+      "\n<!-- performance:end -->",
+  ),
+);
 const home = original("")
   .replace(
-    /<!-- performance:start -->[\s\S]*?<!-- performance:end -->/,
+    resultsBlock,
     "<!-- performance:start -->\n" +
       performanceReport.section() +
       "\n<!-- performance:end -->",

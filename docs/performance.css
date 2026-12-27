@@ -137,12 +137,18 @@
   background: linear-gradient(90deg, #ff633f, #ffc078);
   box-shadow: 0 0 16px #fa713e38;
 }
-.perf-times .perf-elapsed,
-.perf-card:has(input[value="elapsed"]:checked) .perf-first {
+.performance .perf-elapsed,
+.performance:has(input[value="elapsed"]:checked) .perf-first {
   display: none;
 }
 .perf-card:has(input[value="elapsed"]:checked) .perf-elapsed {
   display: flex;
+}
+.performance:has(input[value="elapsed"]:checked) .perf-detail .perf-elapsed {
+  display: inline;
+}
+.perf-intro time {
+  white-space: nowrap;
 }
 .perf-score small {
   font-weight: 450;
@@ -203,6 +209,47 @@
   max-width: 84ch;
   font-size: 16px;
 }
+.perf-native {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  margin: 32px 0;
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid #efceba;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #fff5e8, #ffe8d9);
+}
+.perf-native .eyebrow {
+  margin-bottom: 10px;
+}
+.perf-native h3 {
+  font-size: clamp(26px, 2.2vw, 36px);
+}
+.perf-native p {
+  font-size: 16px;
+  margin: 10px 0 0;
+}
+.perf-native dl {
+  display: flex;
+  gap: clamp(24px, 4vw, 64px);
+  margin: 0;
+}
+.perf-native dt {
+  font-size: 15px;
+  color: #594450;
+}
+.perf-native dd {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.perf-native small {
+  color: #815953;
+  font-size: 0.62em;
+}
 .perf-links {
   flex-wrap: wrap;
   gap: 8px 26px;
@@ -225,6 +272,13 @@
   }
 }
 @media (max-width: 980px) {
+  .perf-native {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .perf-native dl {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
   .perf-intro {
     grid-template-columns: 1fr;
     gap: 20px;

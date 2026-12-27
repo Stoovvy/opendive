@@ -110,13 +110,8 @@ test("the public explorer uses OpenDive artwork on the recorded pixel grid", () 
   }
 });
 
-test("performance charts compare matching IDs and include failed attempts in medians", () => {
-  const {
-    compare,
-    graphic,
-    section,
-    seconds,
-  } = require("../scripts/performance");
+test("the historical chart still scores the same IDs regardless of input order", () => {
+  const { compare, seconds } = require("../scripts/performance");
   const runs = structuredClone(
     require("../docs/benchmarks/desktop-1.6.0-win-x64.json"),
   );
@@ -135,13 +130,75 @@ test("performance charts compare matching IDs and include failed attempts in med
     [6, 7165, 15911.5],
   );
   assert.equal(seconds(astra.first, true), "7,17 s");
-  assert.match(graphic(), /15\.91 s/);
+  const short = runs.find((r) => r.rows.length === 10);
+  short.rows[0].id = 12;
+  assert.throws(() => compare(runs), /Missing or invalid timing/);
+  short.rows[0].id = 1;
+  assert.throws(() => compare(runs), /Duplicate task/);
+});
+
+test("the site, README chart and method table use the same measured release", () => {
+  const {
+    compare,
+    file,
+    graphic,
+    markdown,
+    section,
+    seconds,
+  } = require("../scripts/performance");
+  const report = require("../docs/" + file);
+  const results = compare();
+  const hits = results.reduce((sum, item) => sum + item.score, 0);
+  const svg = graphic();
+  assert(svg.includes("v" + report.version));
+  assert.equal(
+    fs
+      .readFileSync("docs/benchmarks/performance.svg", "utf8")
+      .replaceAll("\r\n", "\n"),
+    svg,
+  );
+  assert(
+    fs
+      .readFileSync("docs/latency.md", "utf8")
+      .replaceAll("\r\n", "\n")
+      .includes(markdown()),
+  );
+  assert(markdown().includes(report.revision));
+  const native = report.selectedWindow.rows;
+  const { scenario } = require("../scripts/window-scenarios");
+  for (const trial of native) {
+    if (trial.passed)
+      assert.deepEqual(trial.clicks, scenario("move", trial.id).expected);
+  }
+  const nativeScore = native.filter((r) => r.passed).length;
+  assert(markdown().includes(`**${nativeScore}/${native.length}**`));
   for (const fr of [true, false]) {
     const page = section(fr);
-    assert.equal(page.match(/class="hit"/g).length, 16);
-    assert.equal(page.match(/class="miss"/g).length, 4);
-    assert(page.includes(seconds(gemini.first, fr)));
-    assert(page.includes(seconds(astra.elapsed, fr)));
+    assert.equal((page.match(/class="hit"/g) || []).length, hits);
+    assert.equal((page.match(/class="miss"/g) || []).length, 20 - hits);
+    assert(page.includes(report.measuredOn));
+    assert(page.includes("OpenDive " + report.version));
+    assert(page.includes('href="' + (fr ? "../" : "") + file + '"'));
+    assert(page.includes(seconds(median(native.map((r) => r.elapsedMs)), fr)));
+    for (const result of results) {
+      for (const value of [result.first, result.elapsed]) {
+        assert(page.includes(seconds(value, fr)));
+        assert(svg.includes(seconds(value)));
+        assert(markdown().includes(seconds(value)));
+      }
+      for (const trial of result.shared) {
+        assert(
+          page.includes(
+            '<b class="perf-first">' + seconds(trial.firstMs, fr) + "</b>",
+          ),
+        );
+        assert(
+          page.includes(
+            '<b class="perf-elapsed">' + seconds(trial.elapsedMs, fr) + "</b>",
+          ),
+        );
+      }
+    }
     assert(
       fs
         .readFileSync(fr ? "docs/fr/index.html" : "docs/index.html", "utf8")
@@ -149,11 +206,34 @@ test("performance charts compare matching IDs and include failed attempts in med
         .includes(page),
     );
   }
-  const short = runs.find((r) => r.rows.length === 10);
-  short.rows[0].id = 12;
-  assert.throws(() => compare(runs), /Missing or invalid timing/);
-  short.rows[0].id = 1;
-  assert.throws(() => compare(runs), /Duplicate task/);
+});
+
+test("no-click failures affect total time but do not become instant clicks", () => {
+  const { compare, seconds } = require("../scripts/performance");
+  const data = structuredClone(
+    require("../docs/benchmarks/desktop-1.6.0-win-x64.json"),
+  );
+  const run = data.find((r) => r.summary.provider === "chatgpt");
+  const failed = run.rows.find((r) => r.outcome !== "passed");
+  failed.firstMs = null;
+  failed.elapsedMs = 60000;
+  const [, astra] = compare(data);
+  assert.equal(astra.clickCount, 9);
+  assert.equal(
+    astra.first,
+    median(run.rows.map((r) => r.firstMs).filter(Number.isFinite)),
+  );
+  assert.equal(astra.elapsed, median(run.rows.map((r) => r.elapsedMs)));
+  assert.equal(astra.score, 6);
+  assert.equal(seconds(null), "—");
+  run.rows.find((r) => r.outcome === "passed").firstMs = null;
+  assert.throws(() => compare(data), /Invalid click timing/);
+  for (const trial of run.rows) {
+    trial.firstMs = null;
+    trial.outcome = "timeout";
+  }
+  run.summary.passed = 0;
+  assert.equal(compare(data)[1].first, null);
 });
 
 test("fixture scoring rejects false success and records missing and duplicate effects", () => {
